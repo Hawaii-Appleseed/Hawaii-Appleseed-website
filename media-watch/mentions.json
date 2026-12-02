@@ -2,6 +2,26 @@
  "_generated": "Written by scripts/media_watch.py. `status` is the one field a person may edit (new | added | ignore); the script never overwrites it.",
  "items": [
   {
+   "id": "d38240ae887a",
+   "title": "Honolulu Made A Plan To Make Biking Safer. It’s Mostly Collecting Dust",
+   "outlet": "Honolulu Civil Beat",
+   "url": "https://www.civilbeat.org/2026/12/honolulu-made-a-plan-to-make-biking-safer-its-mostly-collecting-dust/",
+   "published": "2026-12-01T15:15:00Z",
+   "firstSeen": "2026-12-02T07:59:34Z",
+   "confidence": "high",
+   "reasons": [
+    "search engine matched the phrase; article text not checked",
+    "names Hawaiʻi Appleseed",
+    "staff: Abbey Seitz, with Appleseed"
+   ],
+   "sources": [
+    "google",
+    "feed"
+   ],
+   "onSite": "/in-the-news/honolulu-made-a-plan-to-make-biking-safer-its-mostly-collecting-dust",
+   "status": "on-site"
+  },
+  {
    "id": "9328cebf2852",
    "title": "Letter: Free-fare bus brings cost, climate benefits",
    "outlet": "Honolulu Star-Advertiser",
