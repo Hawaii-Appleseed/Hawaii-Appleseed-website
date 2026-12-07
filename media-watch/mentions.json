@@ -2,6 +2,26 @@
  "_generated": "Written by scripts/media_watch.py. `status` is the one field a person may edit (new | added | ignore); the script never overwrites it.",
  "items": [
   {
+   "id": "d6964acf16fc",
+   "title": "Honolulu Crosswalks Are Reappearing After People Got Hit By Cars",
+   "outlet": "Honolulu Civil Beat",
+   "url": "https://www.civilbeat.org/2026/12/honolulu-crosswalks-are-reappearing-after-people-got-hit-by-cars/",
+   "published": "2026-12-07T15:05:00Z",
+   "firstSeen": "2026-12-07T15:23:01Z",
+   "confidence": "high",
+   "reasons": [
+    "search engine matched the phrase; article text not checked",
+    "names Hawaiʻi Appleseed",
+    "staff: Abbey Seitz, with Appleseed"
+   ],
+   "sources": [
+    "google",
+    "feed"
+   ],
+   "onSite": "",
+   "status": "new"
+  },
+  {
    "id": "d38240ae887a",
    "title": "Honolulu Made A Plan To Make Biking Safer. It’s Mostly Collecting Dust",
    "outlet": "Honolulu Civil Beat",
