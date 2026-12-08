@@ -10,7 +10,8 @@
    "firstSeen": "2026-12-08T05:01:38Z",
    "confidence": "high",
    "reasons": [
-    "article text names Hawaiʻi Appleseed"
+    "article text names Hawaiʻi Appleseed",
+    "search engine matched the phrase; article text not checked"
    ],
    "sources": [
     "google"
