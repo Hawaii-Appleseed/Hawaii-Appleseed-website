@@ -2,6 +2,23 @@
  "_generated": "Written by scripts/media_watch.py. `status` is the one field a person may edit (new | added | ignore); the script never overwrites it.",
  "items": [
   {
+   "id": "f6b78a8790bf",
+   "title": "Honolulu to Reinstall Kapiʻolani Crosswalk With Safety Features",
+   "outlet": "Wisevoter",
+   "url": "https://wisevoter.com/world/us/hi/honolulu/2026/12/07/honolulu-reinstall-kapiolani-paani-crosswalk",
+   "published": "2026-12-07T15:26:00Z",
+   "firstSeen": "2026-12-08T05:01:38Z",
+   "confidence": "high",
+   "reasons": [
+    "article text names Hawaiʻi Appleseed"
+   ],
+   "sources": [
+    "google"
+   ],
+   "onSite": "",
+   "status": "new"
+  },
+  {
    "id": "d6964acf16fc",
    "title": "Honolulu Crosswalks Are Reappearing After People Got Hit By Cars",
    "outlet": "Honolulu Civil Beat",
@@ -15,11 +32,11 @@
     "staff: Abbey Seitz, with Appleseed"
    ],
    "sources": [
-    "google",
-    "feed"
+    "feed",
+    "google"
    ],
-   "onSite": "",
-   "status": "new"
+   "onSite": "/in-the-news/honolulu-crosswalks-are-reappearing-after-people-got-hit-by-cars",
+   "status": "on-site"
   },
   {
    "id": "d38240ae887a",
