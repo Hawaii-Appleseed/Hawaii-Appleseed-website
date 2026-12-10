@@ -320,6 +320,16 @@ body:not(.sqs-is-page-editing) section.page-section:has(.tfc-pp-ch) .content-wra
 @container (max-width: 1100px) {
     .tfc-pp-cg .tfc-pp-facts { grid-template-columns: minmax(0, 1fr); gap: 16px; }
 }
+.tfc-pp-cg .tfc-pp-split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 34ch; margin: 20px 0 0; padding-top: 16px; border-top: 1px solid var(--tfc-line); }
+.tfc-pp-cg .tfc-pp-split > div + div { padding-left: 18px; border-left: 1px solid var(--tfc-line); }
+.tfc-pp-cg .tfc-pp-split b { display: block; font-family: var(--tfc-head); font-weight: 700; font-size: 1.7rem; line-height: 1; letter-spacing: -.01em; color: var(--tfc-blue); white-space: nowrap; }
+.tfc-pp-cg .tfc-pp-split span { display: block; margin-top: 6px; font-size: .78rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--tfc-mute); }
+.tfc-pp-cg .tfc-pp-split-note { margin: 14px 0 0; font-size: .95rem; line-height: 1.4; color: var(--tfc-mute); }
+@container (max-width: 760px) {
+    .tfc-pp-cg .tfc-pp-split { grid-template-columns: auto minmax(0, 1fr); }
+    .tfc-pp-cg .tfc-pp-split > div:first-child { padding-right: 18px; }
+    .tfc-pp-cg .tfc-pp-split span { letter-spacing: .05em; white-space: nowrap; }
+}
 .tfc-pp-cg .tfc-pp-table td + td small { display: block; font-size: .8rem; font-weight: 400; color: var(--tfc-muted); white-space: nowrap; }
 @container (max-width: 420px) {
     .tfc-pp-cg .tfc-pp-table td + td small { white-space: normal; }
@@ -342,7 +352,7 @@ body:not(.sqs-is-page-editing) section.page-section:has(.tfc-pp-ch) .content-wra
         <p class="tfc-pp-lede">Hawai&#699;i taxes a nurse&rsquo;s paycheck at higher rates than an investor&rsquo;s profit from selling stock or land. We want to close that gap.</p>
     </header>
 
-    <div class="tfc-pp-stats"><div class="tfc-pp-stat"><div class="tfc-pp-stat-num">$149M+</div><p class="tfc-pp-stat-label">estimated new revenue in 2027 at ordinary rates, residents and nonresidents combined (central estimate $179M, up to $219M)</p></div><div class="tfc-pp-stat"><div class="tfc-pp-stat-num">92%</div><p class="tfc-pp-stat-label">of the revenue from residents would come from the top 1 percent of households</p></div><div class="tfc-pp-stat"><div class="tfc-pp-stat-num">5.75 pts</div><p class="tfc-pp-stat-label">gap between the top income tax rate on wages (13%) and the capital gains rate (7.25%), up from 3.75 points</p></div></div>
+    <div class="tfc-pp-stats"><div class="tfc-pp-stat"><div class="tfc-pp-stat-num">$149M+</div><p class="tfc-pp-stat-label">estimated new revenue in 2027 from taxing gains at ordinary rates</p><div class="tfc-pp-split"><div><b>$113M+</b><span>Residents</span></div><div><b>$37M+</b><span>Nonresidents</span></div></div><p class="tfc-pp-split-note">Central estimate $179M, up to $219M</p></div><div class="tfc-pp-stat"><div class="tfc-pp-stat-num">92%</div><p class="tfc-pp-stat-label">of the revenue from residents would come from the top 1 percent of households</p></div><div class="tfc-pp-stat"><div class="tfc-pp-stat-num">5.75 pts</div><p class="tfc-pp-stat-label">gap between the top income tax rate on wages (13%) and the capital gains rate (7.25%), up from 3.75 points</p></div></div>
 
     <section class="tfc-pp-section tfc-pp-part-lead">
         <h2>The loophole</h2>
