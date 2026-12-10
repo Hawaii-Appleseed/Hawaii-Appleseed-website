@@ -5,9 +5,10 @@
      Squarespace's own button classes.
      Figures and where they come from:
        - Capital gains: 7.25% alternative rate (HRS 235-51(f)) vs Act 24's 13% top bracket.
-         Nov 2026 refresh (Census-Forecaster main c6bf232, site/data/capital-gains/): TY2027, Act 24,
-         with behavioral response. Ordinary rates $130M residents + $49M nonresidents = $179M (range
-         $158M-$214M); 9% cap $48M + $19M = $67M (range $62M-$77M). 92% of resident revenue from the
+         Dec 2026 refresh (Census-Forecaster main b282faa, PR #146, site/data/capital-gains/): TY2027,
+         Act 24, with behavioral response. Ordinary rates $130M residents ($113M-$143M) + $49M
+         nonresidents ($37M-$76M) = $179M ($149M-$219M); 9% cap $48M ($42M-$53M) + $19M ($14M-$28M)
+         = $67M ($56M-$82M). Resident range leaves out TY2019's one-time spike. 92% of resident revenue from the
          top 1% (distribution_ty2027_act24.csv, share_ordinary_behavioral).
        - Credits: Act 163 (2023) is repealed 12/31/2027 (L 2023, c 163, s 5); HB 2306 (2026)
          did not pass. $83.2M = TY2028 loss of EITC 40.3 + food/excise 33.6 + child and
@@ -273,7 +274,7 @@ body:not(.sqs-is-page-editing) .fe-block:has(.tfc-p27) { grid-row: 1 / 2 !import
                 <h3 class="tfc-p27-item-title"><a href="/capital-gains">Tax Profits Like Paychecks</a></h3>
                 <p class="tfc-p27-ask">Tax capital gains at the same rates as ordinary income.</p>
                 <div class="tfc-p27-figure">$179M</div>
-                <p class="tfc-p27-figure-label">estimated new revenue in 2027 at ordinary rates (range $158M&ndash;$214M)</p>
+                <p class="tfc-p27-figure-label">estimated new revenue in 2027 at ordinary rates (range $149M&ndash;$219M)</p>
                 <a class="tfc-p27-more" href="/capital-gains">Read more about taxing profits like paychecks &rarr;</a>
             </div>
             <div class="tfc-p27-body">
@@ -283,8 +284,8 @@ body:not(.sqs-is-page-editing) .fe-block:has(.tfc-p27) { grid-row: 1 / 2 !import
                     <div class="tfc-p27-stat"><b>5.75 pts</b><span>gap between the top rate on wages and on capital gains</span></div>
                 </div>
                 <ul>
-                    <li>Taxing capital gains like wages would raise about <strong>$179 million in 2027</strong>: $130 million from residents and $49 million from nonresidents.</li>
-                    <li>A 9% cap on capital gains would raise about <strong>$67 million</strong>: $48 million from residents and $19 million from nonresidents.</li>
+                    <li>Taxing capital gains like wages would raise about <strong>$179 million in 2027</strong>: $130 million from residents (range $113M&ndash;$143M) and $49 million from nonresidents (range $37M&ndash;$76M).</li>
+                    <li>A 9% cap on capital gains would raise about <strong>$67 million</strong>: $48 million from residents (range $42M&ndash;$53M) and $19 million from nonresidents (range $14M&ndash;$28M).</li>
                     <li>Most local families would pay nothing more.</li>
                 </ul>
             </div>

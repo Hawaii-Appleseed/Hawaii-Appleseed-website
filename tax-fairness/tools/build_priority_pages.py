@@ -371,7 +371,9 @@ CG_EXTRA = """
 @container (max-width: 1100px) {
     .tfc-pp-cg .tfc-pp-facts { grid-template-columns: minmax(0, 1fr); gap: 16px; }
 }
+.tfc-pp-cg .tfc-pp-table td + td small { display: block; font-size: .8rem; font-weight: 400; color: var(--tfc-muted); white-space: nowrap; }
 @container (max-width: 760px) {
+    .tfc-pp-cg .tfc-pp-table td + td small { font-size: .74rem; }
     .tfc-pp-cg .tfc-pp-table.hide3 th:nth-child(3), .tfc-pp-cg .tfc-pp-table.hide3 td:nth-child(3) { display: none; }
     .tfc-pp-cg .tfc-pp-bars li { grid-template-columns: minmax(0, 1fr) 60px; gap: 6px 12px; }
     .tfc-pp-cg .tfc-pp-bars li span { grid-column: 1 / -1; }
@@ -570,12 +572,12 @@ CG_FIG2 = fig("Where the new tax would fall",
   "Averages are across every household in the group, including those who owe nothing more. Income is taxable income. Source: same model as above.")
 
 CG_FIG0 = fig("Two ways to raise revenue from capital gains",
-  "Estimated new revenue in tax year 2027 under Act 24&rsquo;s brackets, accounting for fewer gains being realized at a higher rate, in millions of dollars.",
+  "Estimated new revenue in tax year 2027 under Act 24&rsquo;s brackets, accounting for fewer gains being realized at a higher rate, in millions of dollars. The small figures are the range with lower or higher gains.",
   table(["Option","Residents","Nonresidents","Total"],
-   [["Taxing gains at ordinary rates<small>range $158M&ndash;$214M</small>","$130M","$49M","$179M"],
-    ["9% cap on capital gains<small>range $62M&ndash;$77M</small>","$48M","$19M","$67M"]],
+   [["Taxing gains at ordinary rates","$130M<small>$113M&ndash;$143M</small>","$49M<small>$37M&ndash;$76M</small>","$179M<small>$149M&ndash;$219M</small>"],
+    ["9% cap on capital gains","$48M<small>$42M&ndash;$53M</small>","$19M<small>$14M&ndash;$28M</small>","$67M<small>$56M&ndash;$82M</small>"]],
    hi=0),
-  "These are Hawai&#699;i Appleseed&rsquo;s own estimates from our Census-Forecaster tax model, not Department of Taxation or Legislature figures. Nonresidents are people who sell Hawai&#699;i property or hold Hawai&#699;i business interests while living elsewhere. Most of the range comes from the nonresident share, which swings with out-of-state home sales. In later years the totals are $173M (2028&ndash;2030) and $177M (2031) at ordinary rates, and $64M&ndash;$66M with a 9% cap. The figures are higher than earlier versions because the model now uses the Congressional Budget Office&rsquo;s February 2026 capital-gains forecast. Source: Hawai&#699;i Appleseed estimate, Census-Forecaster tax model.")
+  "These are Hawai&#699;i Appleseed&rsquo;s own estimates from our Census-Forecaster tax model, not Department of Taxation or Legislature figures. Nonresidents are people who sell Hawai&#699;i property or hold Hawai&#699;i business interests while living elsewhere. The ranges reflect how large gains turn out to be: for residents, Hawai&#699;i&rsquo;s share of the nation&rsquo;s gains from 2018 to 2023, leaving out a one-time spike in 2019; for nonresidents, the level of their property sales. In later years the totals are $173M (2028&ndash;2030) and $177M (2031) at ordinary rates, and $64M&ndash;$66M with a 9% cap. The figures are higher than earlier versions because the model now uses the Congressional Budget Office&rsquo;s February 2026 capital-gains forecast. Source: Hawai&#699;i Appleseed estimate, Census-Forecaster tax model.")
 
 # ---------- Capital gains ----------
 cg = page("cg", 2,
@@ -584,15 +586,17 @@ cg = page("cg", 2,
      priorities_2027_squarespace.html. Figures: 7.25% alternative rate (HRS 235-51(f)) vs Act 24's 13% top
      bracket (was 11%, so the gap went 3.75 -> 5.75 points). "$110M+" = Census-Forecaster
      forecast_cg_rate_options.py, option "ordinary", Act 24, TY2027, with behavioral response.
-     Nov 2026 refresh (Census-Forecaster main c6bf232, site/data/capital-gains/): ordinary $130M
-     residents + $49M nonresidents = $179M (range $158M-$214M); 9% cap $48M + $19M = $67M
-     (range $62M-$77M); later years ordinary $173M (2028-30), $177M (2031), cap $64-66M. Residents-only
+     Dec 2026 refresh (Census-Forecaster main b282faa, PR #146, site/data/capital-gains/gains_range.csv
+     and nonresident_addon.csv): ordinary $130M residents ($113M-$143M) + $49M nonresidents
+     ($37M-$76M) = $179M ($149M-$219M); 9% cap $48M ($42M-$53M) + $19M ($14M-$28M) = $67M
+     ($56M-$82M). Resident range = Hawaii's share of national gains in TY2022 (low) to TY2018 (high),
+     TY2019 left out as an outlier; later years ordinary $173M (2028-30), $177M (2031), cap $64-66M. Residents-only
      distribution (table/chart): $130M, top 1% = 92.3%. Higher than earlier versions because the model
      now uses CBO's Feb 2026 capital-gains forecast.""",
  "Tax Profits Like Paychecks",
  "Tax capital gains at the same rates as ordinary income.",
  "Hawai&#699;i taxes a nurse&rsquo;s paycheck at higher rates than a investor&rsquo;s profit from selling stock or land. We want to close that gap.".replace("a investor","an investor"),
- [("$179M","estimated new revenue in 2027 at ordinary rates (range $158M&ndash;$214M)"),("92%","of the revenue from residents would come from the top 1 percent of households"),("5.75 pts","gap between the top income tax rate on wages (13%) and the capital gains rate (7.25%), up from 3.75 points")],
+ [("$179M","estimated new revenue in 2027 at ordinary rates (range $149M&ndash;$219M)"),("92%","of the revenue from residents would come from the top 1 percent of households"),("5.75 pts","gap between the top income tax rate on wages (13%) and the capital gains rate (7.25%), up from 3.75 points")],
  [
   sec("The loophole", """        <p>A nurse or a hotel worker pays Hawai&#699;i&rsquo;s regular income tax rates on every paycheck. But profits from selling stocks, land, and other investments are capped at <strong>7.25 percent</strong>, even for the highest-income households, whose wages are now taxed at up to <strong>13 percent</strong>.</p>
         <ul class="tfc-pp-bars" aria-label="Top rates compared">
