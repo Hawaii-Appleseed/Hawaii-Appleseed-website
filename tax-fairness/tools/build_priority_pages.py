@@ -611,7 +611,7 @@ cg = page("cg", 2,
   sec("What it would do", """        <ul>
             <li>Raise about <strong>$179 million in 2027</strong> ($130 million from residents and $49 million from nonresidents).</li>
             <li>Collect about <strong>92 percent</strong> of the resident revenue from the top 1 percent of households. Most local families would pay nothing more.</li>
-            <li>A 9% cap on capital gains would raise about <strong>$67 million</strong> ($48 million from residents and $19 million from nonresidents).</li>
+            <li>A 9% cap on capital gains would raise <strong>$56 million or more</strong> (central estimate $67 million): $48 million from residents and $19 million from nonresidents.</li>
         </ul>""") + "\n    </section>\n" + '    <div class="tfc-pp-figs">\n' + CG_FIG0 + CG_FIG1 + CG_FIG2 + '    </div>\n' + '    <section class="tfc-pp-section">\n        <p class="tfc-pp-source">Estimate: Hawai&#699;i Appleseed estimate, Census-Forecaster tax model, tax year 2027, Act 24 brackets, accounting for fewer gains being realized at a higher rate.</p>',
  ],
  "Help us close the gap", "Sign up and we&rsquo;ll tell you when this bill is moving and when to submit testimony.",
