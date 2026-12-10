@@ -609,7 +609,7 @@ cg = page("cg", 2,
         <p>Act 24 (2026) raised the top rate on wages but left the capital gains rate alone, so the gap between work and wealth grew from 3.75 to 5.75 percentage points.</p>"""),
   sec("What we are asking for", """        <p>Tax capital gains at the same rates as ordinary income, so income from owning is taxed like income from working.</p>"""),
   sec("What it would do", """        <ul>
-            <li>Raise about <strong>$179 million in 2027</strong> ($130 million from residents and $49 million from nonresidents).</li>
+            <li>Raise <strong>$149 million or more in 2027</strong> (central estimate $179 million): $130 million from residents and $49 million from nonresidents.</li>
             <li>Collect about <strong>92 percent</strong> of the resident revenue from the top 1 percent of households. Most local families would pay nothing more.</li>
             <li>A 9% cap on capital gains would raise <strong>$56 million or more</strong> (central estimate $67 million): $48 million from residents and $19 million from nonresidents.</li>
         </ul>""") + "\n    </section>\n" + '    <div class="tfc-pp-figs">\n' + CG_FIG0 + CG_FIG1 + CG_FIG2 + '    </div>\n' + '    <section class="tfc-pp-section">\n        <p class="tfc-pp-source">Estimate: Hawai&#699;i Appleseed estimate, Census-Forecaster tax model, tax year 2027, Act 24 brackets, accounting for fewer gains being realized at a higher rate.</p>',
