@@ -2,6 +2,43 @@
  "_generated": "Written by scripts/media_watch.py. `status` is the one field a person may edit (new | added | ignore); the script never overwrites it.",
  "items": [
   {
+   "id": "cb9ca998fa03",
+   "title": "Honolulu adopts first food systems action plan",
+   "outlet": "Aloha State Daily",
+   "url": "https://alohastatedaily.com/2026/12/09/city-adopts-first-food-systems-action-plan/",
+   "published": "2026-12-10T03:23:00Z",
+   "firstSeen": "2026-12-10T19:42:27Z",
+   "confidence": "high",
+   "reasons": [
+    "search engine matched the phrase; article text not checked",
+    "names Hawaiʻi Appleseed"
+   ],
+   "sources": [
+    "google",
+    "feed",
+    "search"
+   ],
+   "onSite": "",
+   "status": "new"
+  },
+  {
+   "id": "dbd29a113235",
+   "title": "Honolulu’s Blacked-out, Dangerous Crosswalks Reappearing After Pedestrian Injuries",
+   "outlet": "Carrier Management",
+   "url": "https://www.carriermanagement.com/news/2026/12/09/294630.htm",
+   "published": "2026-12-09T15:06:26Z",
+   "firstSeen": "2026-12-10T19:42:27Z",
+   "confidence": "high",
+   "reasons": [
+    "article text names Hawaiʻi Appleseed"
+   ],
+   "sources": [
+    "google"
+   ],
+   "onSite": "",
+   "status": "new"
+  },
+  {
    "id": "f6b78a8790bf",
    "title": "Honolulu to Reinstall Kapiʻolani Crosswalk With Safety Features",
    "outlet": "Wisevoter",
