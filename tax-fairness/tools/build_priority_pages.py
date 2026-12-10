@@ -372,6 +372,9 @@ CG_EXTRA = """
     .tfc-pp-cg .tfc-pp-facts { grid-template-columns: minmax(0, 1fr); gap: 16px; }
 }
 .tfc-pp-cg .tfc-pp-table td + td small { display: block; font-size: .8rem; font-weight: 400; color: var(--tfc-muted); white-space: nowrap; }
+@container (max-width: 420px) {
+    .tfc-pp-cg .tfc-pp-table td + td small { white-space: normal; }
+}
 @container (max-width: 760px) {
     .tfc-pp-cg .tfc-pp-table td + td small { font-size: .74rem; }
     .tfc-pp-cg .tfc-pp-table.hide3 th:nth-child(3), .tfc-pp-cg .tfc-pp-table.hide3 td:nth-child(3) { display: none; }
