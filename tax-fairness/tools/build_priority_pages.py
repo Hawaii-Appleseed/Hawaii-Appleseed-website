@@ -605,11 +605,11 @@ cg = page("cg", 2,
      ($56M-$82M). Resident range = Hawaii's share of national gains in TY2022 (low) to TY2018 (high),
      TY2019 left out as an outlier; later years ordinary $173M (2028-30), $177M (2031), cap $64-66M. Residents-only
      distribution (table/chart): $130M, top 1% = 92.3%. Higher than earlier versions because the model
-     now uses CBO's Feb 2026 capital-gains forecast.""",
+     now uses CBO's Feb 2026 capital-gains forecast. Stat-card split under $149M+: $112M+ residents + $37M+ nonresidents (unrounded lows $112.68M + $36.71M = $149.38M; residents rounded down so the parts sum to $149M).""",
  "Tax Profits Like Paychecks",
  "Tax capital gains at the same rates as ordinary income.",
  "Hawai&#699;i taxes a nurse&rsquo;s paycheck at higher rates than a investor&rsquo;s profit from selling stock or land. We want to close that gap.".replace("a investor","an investor"),
- [("$149M+","estimated new revenue in 2027 from taxing gains at ordinary rates",'<div class="tfc-pp-split"><div><b>$113M+</b><span>Residents</span></div><div><b>$37M+</b><span>Nonresidents</span></div></div>','<p class="tfc-pp-split-note">Central estimate $179M, up to $219M</p>'),("92%","of the revenue from residents would come from the top 1 percent of households"),("5.75 pts","gap between the top income tax rate on wages (13%) and the capital gains rate (7.25%), up from 3.75 points")],
+ [("$149M+","estimated new revenue in 2027 from taxing gains at ordinary rates",'<div class="tfc-pp-split"><div><b>$112M+</b><span>Residents</span></div><div><b>$37M+</b><span>Nonresidents</span></div></div>','<p class="tfc-pp-split-note">Central estimate $179M, up to $219M</p>'),("92%","of the revenue from residents would come from the top 1 percent of households"),("5.75 pts","gap between the top income tax rate on wages (13%) and the capital gains rate (7.25%), up from 3.75 points")],
  [
   sec("The loophole", """        <p>A nurse or a hotel worker pays Hawai&#699;i&rsquo;s regular income tax rates on every paycheck. But profits from selling stocks, land, and other investments are capped at <strong>7.25 percent</strong>, even for the highest-income households, whose wages are now taxed at up to <strong>13 percent</strong>.</p>
         <ul class="tfc-pp-bars" aria-label="Top rates compared">
