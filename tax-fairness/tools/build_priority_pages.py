@@ -371,6 +371,16 @@ CG_EXTRA = """
 @container (max-width: 1100px) {
     .tfc-pp-cg .tfc-pp-facts { grid-template-columns: minmax(0, 1fr); gap: 16px; }
 }
+.tfc-pp-cg .tfc-pp-split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 34ch; margin: 20px 0 0; padding-top: 16px; border-top: 1px solid var(--tfc-line); }
+.tfc-pp-cg .tfc-pp-split > div + div { padding-left: 18px; border-left: 1px solid var(--tfc-line); }
+.tfc-pp-cg .tfc-pp-split b { display: block; font-family: var(--tfc-head); font-weight: 700; font-size: 1.7rem; line-height: 1; letter-spacing: -.01em; color: var(--tfc-blue); white-space: nowrap; }
+.tfc-pp-cg .tfc-pp-split span { display: block; margin-top: 6px; font-size: .78rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--tfc-mute); }
+.tfc-pp-cg .tfc-pp-split-note { margin: 14px 0 0; font-size: .95rem; line-height: 1.4; color: var(--tfc-mute); }
+@container (max-width: 760px) {
+    .tfc-pp-cg .tfc-pp-split { grid-template-columns: auto minmax(0, 1fr); }
+    .tfc-pp-cg .tfc-pp-split > div:first-child { padding-right: 18px; }
+    .tfc-pp-cg .tfc-pp-split span { letter-spacing: .05em; white-space: nowrap; }
+}
 .tfc-pp-cg .tfc-pp-table td + td small { display: block; font-size: .8rem; font-weight: 400; color: var(--tfc-muted); white-space: nowrap; }
 @container (max-width: 420px) {
     .tfc-pp-cg .tfc-pp-table td + td small { white-space: normal; }
@@ -599,7 +609,7 @@ cg = page("cg", 2,
  "Tax Profits Like Paychecks",
  "Tax capital gains at the same rates as ordinary income.",
  "Hawai&#699;i taxes a nurse&rsquo;s paycheck at higher rates than a investor&rsquo;s profit from selling stock or land. We want to close that gap.".replace("a investor","an investor"),
- [("$149M+","estimated new revenue in 2027 at ordinary rates, residents and nonresidents combined (central estimate $179M, up to $219M)"),("92%","of the revenue from residents would come from the top 1 percent of households"),("5.75 pts","gap between the top income tax rate on wages (13%) and the capital gains rate (7.25%), up from 3.75 points")],
+ [("$149M+","estimated new revenue in 2027 from taxing gains at ordinary rates",'<div class="tfc-pp-split"><div><b>$113M+</b><span>Residents</span></div><div><b>$37M+</b><span>Nonresidents</span></div></div>','<p class="tfc-pp-split-note">Central estimate $179M, up to $219M</p>'),("92%","of the revenue from residents would come from the top 1 percent of households"),("5.75 pts","gap between the top income tax rate on wages (13%) and the capital gains rate (7.25%), up from 3.75 points")],
  [
   sec("The loophole", """        <p>A nurse or a hotel worker pays Hawai&#699;i&rsquo;s regular income tax rates on every paycheck. But profits from selling stocks, land, and other investments are capped at <strong>7.25 percent</strong>, even for the highest-income households, whose wages are now taxed at up to <strong>13 percent</strong>.</p>
         <ul class="tfc-pp-bars" aria-label="Top rates compared">

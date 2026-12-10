@@ -133,6 +133,10 @@
 }
 .tfc-p27-figure-label { margin: 6px 0 0; font-size: .95rem; color: var(--tfc-muted); }
 .tfc-p27-star { font-size: .55em; vertical-align: super; line-height: 0; margin-left: 2px; }
+.tfc-p27-split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 340px; margin: 14px 0 0; padding-top: 12px; border-top: 1px solid var(--tfc-line); }
+.tfc-p27-split > div + div { padding-left: 16px; border-left: 1px solid var(--tfc-line); }
+.tfc-p27-split b { display: block; font-family: var(--heading-font-font-family), sans-serif; font-weight: 700; font-size: 1.45rem; line-height: 1; color: var(--tfc-blue); white-space: nowrap; }
+.tfc-p27-split span { display: block; margin-top: 5px; font-size: .75rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--tfc-muted); }
 .tfc-p27-figure-note { margin: 6px 0 0; font-size: .85rem; color: var(--tfc-muted); }
 .tfc-p27-body p { margin: 0 0 14px; font-size: 1.02rem; }
 .tfc-p27-body ul { margin: 0 0 14px; padding: 0 0 0 20px; list-style: disc; }
@@ -274,7 +278,9 @@ body:not(.sqs-is-page-editing) .fe-block:has(.tfc-p27) { grid-row: 1 / 2 !import
                 <h3 class="tfc-p27-item-title"><a href="/capital-gains">Tax Profits Like Paychecks</a></h3>
                 <p class="tfc-p27-ask">Tax capital gains at the same rates as ordinary income.</p>
                 <div class="tfc-p27-figure">$149M+</div>
-                <p class="tfc-p27-figure-label">estimated new revenue in 2027 at ordinary rates, residents and nonresidents combined (central estimate $179M, up to $219M)</p>
+                <p class="tfc-p27-figure-label">estimated new revenue in 2027 from taxing gains at ordinary rates</p>
+                <div class="tfc-p27-split"><div><b>$113M+</b><span>Residents</span></div><div><b>$37M+</b><span>Nonresidents</span></div></div>
+                <p class="tfc-p27-figure-note">Central estimate $179M, up to $219M</p>
                 <a class="tfc-p27-more" href="/capital-gains">Read more about taxing profits like paychecks &rarr;</a>
             </div>
             <div class="tfc-p27-body">
