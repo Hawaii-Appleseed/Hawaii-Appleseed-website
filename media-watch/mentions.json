@@ -2,6 +2,27 @@
  "_generated": "Written by scripts/media_watch.py. `status` is the one field a person may edit (new | added | ignore); the script never overwrites it.",
  "items": [
   {
+   "id": "278c79edf901",
+   "title": "Council chair proposes expanding access to low-income transit fares",
+   "outlet": "Aloha State Daily",
+   "url": "https://alohastatedaily.com/2026/12/10/council-chair-proposes-expanding-eligibility-to-the-low-income-transit-fare-program/",
+   "published": "2026-12-11T03:06:00Z",
+   "firstSeen": "2026-12-11T11:34:39Z",
+   "confidence": "high",
+   "reasons": [
+    "search engine matched the phrase; article text not checked",
+    "names Hawaiʻi Appleseed",
+    "staff: Malia Boksanski, with Hawaiʻi policy context; the text does not name Appleseed"
+   ],
+   "sources": [
+    "google",
+    "feed",
+    "search"
+   ],
+   "onSite": "",
+   "status": "new"
+  },
+  {
    "id": "cb9ca998fa03",
    "title": "Honolulu adopts first food systems action plan",
    "outlet": "Aloha State Daily",
@@ -14,8 +35,8 @@
     "names Hawaiʻi Appleseed"
    ],
    "sources": [
-    "google",
     "feed",
+    "google",
     "search"
    ],
    "onSite": "",
