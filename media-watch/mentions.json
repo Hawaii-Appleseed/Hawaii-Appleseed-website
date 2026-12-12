@@ -15,8 +15,8 @@
     "staff: Malia Boksanski, with Hawaiʻi policy context; the text does not name Appleseed"
    ],
    "sources": [
-    "google",
     "feed",
+    "google",
     "search"
    ],
    "onSite": "",
@@ -39,8 +39,8 @@
     "google",
     "search"
    ],
-   "onSite": "",
-   "status": "new"
+   "onSite": "/in-the-news/honolulu-adopts-first-food-systems-action-plan",
+   "status": "on-site"
   },
   {
    "id": "dbd29a113235",
@@ -51,7 +51,8 @@
    "firstSeen": "2026-12-10T19:42:27Z",
    "confidence": "high",
    "reasons": [
-    "article text names Hawaiʻi Appleseed"
+    "article text names Hawaiʻi Appleseed",
+    "search engine matched the phrase; article text not checked"
    ],
    "sources": [
     "google"
