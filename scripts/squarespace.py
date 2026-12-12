@@ -15,6 +15,20 @@ Usage:
   python3 scripts/squarespace.py our-team --go      rebuild + push + paste into
                                                     the open Squarespace editor
                                                     + verify the live page
+  python3 scripts/squarespace.py our-team --go --chrome-profile DIR
+                                                    the same, in a Chrome of its
+                                                    own (that profile), with no
+                                                    AppleScript or System Events:
+                                                    for a Mac that publishes
+                                                    with nobody at it
+  python3 scripts/squarespace.py --login --chrome-profile DIR
+                                                    open that Chrome at the admin
+                                                    for a person to log in
+  python3 scripts/squarespace.py our-team --check --chrome-profile DIR
+                                                    log-in check, then open the
+                                                    page's Code Block and stop
+                                                    (no paste, no save); without
+                                                    a page, the log-in check only
 
 Target resolution (first match wins):
 
@@ -50,6 +64,8 @@ original hand-patched snap-medicaid-timeline inject used).
 import json
 import os
 import re
+import select
+import signal
 import subprocess
 import sys
 import time
@@ -531,6 +547,7 @@ def status(targets=None):
 # re-run; every later step still runs.
 
 SITE = "https://hiappleseed.org"
+SITE_HOST = "hiappleseed.org"
 CONFIG_PAGES = SITE + "/config/pages"
 
 # The three navigation steps that used to be manual. All verified live in the
@@ -800,6 +817,404 @@ def open_admin():
         subprocess.run(["open", "-a", "Google Chrome", url], check=False)
 
 
+# ---------------------------------------------------------------------------
+# A Chrome of its own, for a Mac that publishes with nobody at it
+#
+#   python3 scripts/squarespace.py --login --chrome-profile DIR       once
+#   python3 scripts/squarespace.py our-team --go --chrome-profile DIR
+#
+# Everything above drives the Chrome a person browses with: AppleScript runs
+# the page's JS, the payload goes on the clipboard and System Events presses
+# Cmd+V. That needs Chrome's Apple Events setting, Accessibility and Automation
+# grants and, above all, an unlocked screen, so it can't run on an always-on Mac
+# that stays locked. With --chrome-profile, --go starts a separate Chrome on that
+# profile instead (a person logs it in to the admin once, with --login) and
+# drives it over the DevTools pipe: --remote-debugging-pipe, not a port, so no
+# other process on the Mac can drive it. The steps don't change. NAV_JS opens the
+# page's Code Block; the payload goes on the clipboard from inside the page;
+# Cmd+A and Cmd+V go in as browser key events carrying Chrome's own selectAll
+# and paste commands, so Chrome pastes for real (trusted key and paste events,
+# not a dispatched ClipboardEvent, which is what failed on 2026-08-31);
+# VERIFY_JS clicks SAVE; and only the live page counts as evidence.
+
+OWN_CHROME_FLAGS = [
+    "--no-first-run", "--no-default-browser-check",
+    # A locked screen hides every window. Without these Chrome stops painting a
+    # hidden one and the editor stalls.
+    "--disable-backgrounding-occluded-windows",
+    "--disable-renderer-backgrounding",
+    "--disable-background-timer-throttling",
+    "--window-position=0,0", "--window-size=1440,1000",
+]
+
+OWN_STATE_JS = ("JSON.stringify({host: location.hostname, "
+                "frame: !!document.querySelector('#sqs-site-frame'), "
+                "pw: !!document.querySelector('input[type=password]')})")
+
+
+class OwnChromeError(Exception):
+    pass
+
+
+class OwnChrome:
+    """A separate Chrome on its own profile, driven over --remote-debugging-pipe:
+    NUL-terminated JSON on fd 3 (to Chrome) and fd 4 (from Chrome)."""
+
+    def __init__(self, profile, exe=None):
+        self.profile = os.path.abspath(os.path.expanduser(profile))
+        self.exe = exe or CHROME_EXE
+        self.proc = None
+        self.w = self.r = None
+        self.buf = b""
+        self.n = 0
+        self.session = None
+
+    def __enter__(self):
+        self.start()
+        return self
+
+    def __exit__(self, *exc):
+        self.close()
+        return False
+
+    # -- the process
+
+    def running(self):
+        """pids of browser processes already on this profile (helpers left out)."""
+        out = subprocess.run(["ps", "-axo", "pid=,command="], text=True,
+                             capture_output=True).stdout
+        on_it = re.compile(r"(^|\s)--user-data-dir=%s(\s|$)" % re.escape(self.profile))
+        pids = []
+        for line in out.splitlines():
+            pid, _, cmd = line.strip().partition(" ")
+            if pid.isdigit() and (cmd + " ").startswith(self.exe + " ") and "Helper" not in cmd \
+                    and " --type=" not in cmd and on_it.search(cmd):
+                pids.append(int(pid))
+        return pids
+
+    def quit_others(self, wait=20):
+        """A window left open on this profile (the log-in one, say) holds it, and a
+        second Chrome on it would only hand over to that one and exit. SIGTERM lets
+        it quit properly, cookies saved."""
+        pids = self.running()
+        for pid in pids:
+            try:
+                os.kill(pid, signal.SIGTERM)
+            except OSError:
+                pass
+        end = time.time() + wait
+        while pids and time.time() < end:
+            time.sleep(0.5)
+            pids = self.running()
+        if pids:
+            raise OwnChromeError("the Chrome already open on %s would not quit"
+                                 % self.profile)
+
+    def start(self):
+        if not os.path.isdir(self.profile):
+            raise OwnChromeError(
+                "no Chrome profile at %s; log it in first:\n  python3 "
+                "scripts/squarespace.py --login --chrome-profile %s"
+                % (self.profile, self.profile))
+        if not os.path.exists(self.exe):
+            raise OwnChromeError("Google Chrome is not at %s" % self.exe)
+        self.quit_others()
+        to_r, to_w = os.pipe()      # we write commands, Chrome reads fd 3
+        from_r, from_w = os.pipe()  # Chrome writes answers on fd 4, we read
+
+        def child_fds():
+            # Copies first: either end may itself sit on fd 3 or 4.
+            a, b = os.dup(to_r), os.dup(from_w)
+            os.dup2(a, 3)
+            os.dup2(b, 4)
+            os.set_inheritable(3, True)
+            os.set_inheritable(4, True)
+
+        # close_fds would close 3 and 4 after child_fds runs. Nothing else here is
+        # inheritable (Python opens everything close-on-exec), so nothing leaks.
+        self.proc = subprocess.Popen(
+            [self.exe, "--remote-debugging-pipe", "--user-data-dir=" + self.profile]
+            + OWN_CHROME_FLAGS + ["about:blank"],
+            stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL, close_fds=False, preexec_fn=child_fds)
+        os.close(to_r)
+        os.close(from_w)
+        self.w, self.r = to_w, from_r
+        if sys.platform == "darwin" and os.path.exists("/usr/bin/caffeinate"):
+            # A display that has gone to sleep can stop the frames the admin's
+            # panels wait on. -u wakes it (a locked screen stays locked), -d keeps
+            # it awake, -w lets go when this Chrome exits. No setting changes.
+            subprocess.Popen(["/usr/bin/caffeinate", "-d", "-u", "-w", str(self.proc.pid)],
+                             stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+                             stderr=subprocess.DEVNULL)
+        self.attach()
+
+    def close(self):
+        if not self.proc:
+            return
+        try:
+            self.call("Browser.close", timeout=10)
+        except Exception:
+            pass
+        try:
+            self.proc.wait(timeout=20)
+        except subprocess.TimeoutExpired:
+            self.proc.terminate()
+            try:
+                self.proc.wait(timeout=10)
+            except subprocess.TimeoutExpired:
+                self.proc.kill()
+        for fd in (self.w, self.r):
+            try:
+                os.close(fd)
+            except (OSError, TypeError):
+                pass
+        self.proc = None
+
+    # -- the protocol
+
+    def _send(self, msg):
+        data = json.dumps(msg).encode("utf-8") + b"\0"
+        while data:
+            try:
+                n = os.write(self.w, data)
+            except OSError as e:
+                raise OwnChromeError("Chrome went away (%s)" % e)
+            data = data[n:]
+
+    def _read(self, deadline):
+        while b"\0" not in self.buf:
+            left = deadline - time.time()
+            if left <= 0:
+                raise OwnChromeError("Chrome did not answer in time")
+            ready, _, _ = select.select([self.r], [], [], left)
+            if not ready:
+                continue
+            chunk = os.read(self.r, 1 << 16)
+            if not chunk:
+                raise OwnChromeError("Chrome quit")
+            self.buf += chunk
+        msg, _, self.buf = self.buf.partition(b"\0")
+        return json.loads(msg.decode("utf-8"))
+
+    def call(self, method, params=None, session=False, timeout=60):
+        self.n += 1
+        msg = {"id": self.n, "method": method, "params": params or {}}
+        if session:
+            msg["sessionId"] = self.session
+        self._send(msg)
+        deadline = time.time() + timeout
+        while True:
+            r = self._read(deadline)
+            if r.get("id") == self.n:  # anything else is an event: not needed
+                if "error" in r:
+                    raise OwnChromeError("%s: %s" % (
+                        method, (r["error"] or {}).get("message", r["error"])))
+                return r.get("result") or {}
+
+    def attach(self):
+        """Attach to the window's tab (Chrome may take a moment to open it)."""
+        end = time.time() + 30
+        while True:
+            pages = [t for t in self.call("Target.getTargets").get("targetInfos", [])
+                     if t.get("type") == "page"]
+            if pages:
+                break
+            if time.time() > end:
+                tid = self.call("Target.createTarget", {"url": "about:blank"})["targetId"]
+                pages = [{"targetId": tid}]
+                break
+            time.sleep(0.5)
+        self.session = self.call("Target.attachToTarget", {
+            "targetId": pages[0]["targetId"], "flatten": True})["sessionId"]
+        # The page behaves as focused even when the window isn't (a locked
+        # screen): focus(), the clipboard and the editor all depend on it.
+        self.call("Emulation.setFocusEmulationEnabled", {"enabled": True}, session=True)
+
+    def js(self, expr, timeout=60):
+        """Evaluate in the tab, awaiting a Promise; raises with a thrown error's message."""
+        r = self.call("Runtime.evaluate", {
+            "expression": expr, "awaitPromise": True, "returnByValue": True,
+            "userGesture": True}, session=True, timeout=timeout)
+        if r.get("exceptionDetails"):
+            d = r["exceptionDetails"]
+            text = ((d.get("exception") or {}).get("description")
+                    or d.get("text") or "it threw")
+            raise OwnChromeError(text.splitlines()[0].replace("Error: ", "", 1))
+        return (r.get("result") or {}).get("value")
+
+    # -- the admin
+
+    def open_admin(self, wait=90):
+        """Load the Pages panel: 'in' (the site preview is there), 'login'
+        (Squarespace wants a log-in) or 'unknown'."""
+        self.call("Page.navigate", {"url": CONFIG_PAGES}, session=True)
+        end, out_for = time.time() + wait, 0
+        while time.time() < end:
+            time.sleep(2)
+            try:
+                st = json.loads(self.js(OWN_STATE_JS, timeout=20) or "{}")
+            except (OwnChromeError, ValueError):
+                continue  # between pages
+            if st.get("frame"):
+                return "in"
+            off_site = not str(st.get("host", "")).endswith(SITE_HOST)
+            out_for = out_for + 1 if (st.get("pw") or off_site) else 0
+            if out_for >= 5:  # ten seconds on a log-in page, not a redirect
+                return "login"
+        return "unknown"
+
+    def key(self, key, code, vk, command):
+        """Cmd+<key>, carrying Chrome's own editing command for it."""
+        meta = {"key": "Meta", "code": "MetaLeft", "windowsVirtualKeyCode": 91}
+        k = {"key": key, "code": code, "windowsVirtualKeyCode": vk, "modifiers": 4}
+        for ev in (dict(meta, type="rawKeyDown", modifiers=4),
+                   dict(k, type="rawKeyDown", commands=[command]),
+                   dict(k, type="keyUp"),
+                   dict(meta, type="keyUp", modifiers=0)):
+            self.call("Input.dispatchKeyEvent", ev, session=True)
+
+    def paste(self, text):
+        """Put text on the clipboard from inside the page, then Cmd+A, Cmd+V into
+        the focused editor."""
+        origin = self.js("location.origin")
+        self.call("Browser.grantPermissions", {
+            "origin": origin,
+            "permissions": ["clipboardReadWrite", "clipboardSanitizedWrite"]})
+        if self.js("navigator.clipboard.writeText(%s).then(() => 'ok')"
+                   % json.dumps(text), timeout=60) != "ok":
+            raise OwnChromeError("could not put the payload on the clipboard")
+        # cm.focus() last before the keys, as in NAV_JS.
+        if self.js("(() => { const cm = document.querySelector('.cm-content');"
+                   " if (!cm) return 'gone'; cm.focus(); return 'ok'; })()") != "ok":
+            raise OwnChromeError("the Code Block's editor closed before the paste")
+        self.key("a", "KeyA", 65, "selectAll")
+        time.sleep(0.6)
+        self.key("v", "KeyV", 86, "paste")
+        time.sleep(5)
+
+
+OWN_LOGIN_NEEDED = """
+Squarespace wants a log-in in this Chrome (%(profile)s). A person logs it in
+once, on this Mac or over Screen Sharing:
+  python3 scripts/squarespace.py --login --chrome-profile %(profile)s
+then re-run."""
+
+
+def own_chrome_login(profile):
+    """Open the separate Chrome at the admin for a person to log in. No DevTools:
+    it's an ordinary window, and --go quits it when it next publishes."""
+    profile = os.path.abspath(os.path.expanduser(profile))
+    os.makedirs(profile, exist_ok=True)
+    subprocess.run(["open", "-na", "Google Chrome", "--args",
+                    "--user-data-dir=" + profile, "--no-first-run",
+                    "--no-default-browser-check", CONFIG_PAGES], check=False)
+    print("Opened a separate Chrome on %s at %s.\nLog in to the Hawaiʻi Appleseed "
+          "admin there. Close it when you're done, or leave it: --go quits it "
+          "before it publishes." % (profile, CONFIG_PAGES))
+    return 0
+
+
+def own_chrome_check(profile, target=None, rel_out=None):
+    """Logged in? With a page, also open its Code Block, then stop: no paste, no save."""
+    path = title = None
+    if target:
+        path, title = live_path(rel_out), page_title(target)
+        if not (path and title):
+            print("Don't know the live path/sidebar title for %s." % target,
+                  file=sys.stderr)
+            return 1
+    try:
+        with OwnChrome(profile) as c:
+            state = c.open_admin()
+            if state != "in":
+                print(OWN_LOGIN_NEEDED % {"profile": c.profile} if state == "login"
+                      else "could not tell whether this Chrome is logged in (the "
+                      "admin did not load)", file=sys.stderr)
+                return 1
+            print("logged in: %s" % c.profile)
+            if not target:
+                return 0
+            res = c.js(NAV_JS % {"path": path, "title": title}, timeout=180)
+            if not str(res).startswith("ready:"):
+                print("could not open the Code Block: %s" % res, file=sys.stderr)
+                return 1
+            print("opened %s's Code Block (%s); stopped before pasting: nothing "
+                  "was changed" % (title, path))
+            return 0
+    except OwnChromeError as e:
+        print("its own Chrome: %s" % e, file=sys.stderr)
+        return 1
+
+
+def go_own_chrome(target, rel_out, payload, path, title, probe, profile):
+    """--go's browser half, in the separate Chrome."""
+    print("payload : %s (%d KB)" % (rel_out, len(payload) // 1024))
+    print("page    : %s  ->  %s" % (title, path))
+    print("chrome  : its own, on %s" % os.path.abspath(os.path.expanduser(profile)))
+    pasting = False
+    try:
+        with OwnChrome(profile) as c:
+            state = c.open_admin()
+            if state != "in":
+                print(OWN_LOGIN_NEEDED % {"profile": c.profile} if state == "login"
+                      else "the Squarespace admin did not load", file=sys.stderr)
+                return 1
+            try:
+                res = c.js(NAV_JS % {"path": path, "title": title}, timeout=180)
+            except OwnChromeError as e:
+                res = str(e)
+            if not str(res).startswith("ready:"):
+                print("could not open the Code Block: %s" % res, file=sys.stderr)
+                return 1
+            pasting = True
+            c.paste(payload.decode("utf-8"))
+            res = c.js(VERIFY_JS % {"probe": probe}, timeout=90)
+            if not str(res).startswith("saved:"):
+                print("%s" % res, file=sys.stderr)
+                return 1
+    except OwnChromeError as e:
+        if not pasting:
+            print("paste aborted: its own Chrome: %s" % e, file=sys.stderr)
+            return 1
+        # Past this point SAVE may have been clicked: the live page decides.
+        print("its own Chrome stopped partway through the paste and save (%s); "
+              "checking the live page." % e, file=sys.stderr)
+        return verify_live(target, rel_out, tries=3, unsure=True)
+    return verify_live(target, rel_out)
+
+
+def fresh_live_state(rel_out):
+    """live_state, re-fetched: fetch_live caches per run, and the copy cached
+    before a paste would say nothing changed."""
+    path = live_path(rel_out)
+    _LIVE_CACHE.pop(SITE + ("" if path in (None, "/") else path), None)
+    return live_state(rel_out)
+
+
+def verify_live(target, rel_out, tries=6, pause=10, unsure=False):
+    """The only evidence that counts, read fresh, for up to a minute. unsure: the
+    run stopped partway, so SAVE may or may not have been clicked."""
+    state = note = None
+    for i in range(tries):
+        state, note = fresh_live_state(rel_out)
+        if state == "current":
+            print("\nPublished and verified live: %s" % note)
+            return 0
+        if i + 1 < tries:
+            time.sleep(pause)
+    if unsure:
+        print("\nThe live page does not have this payload (%s): it may be unchanged "
+              "or half-saved, so look at it.\nCheck again:  python3 "
+              "scripts/squarespace.py %s --status" % (state or note, target),
+              file=sys.stderr)
+        return 1
+    print("\nSAVE was clicked but the live page does not match yet (%s).\n"
+          "Re-check in a moment:  python3 scripts/squarespace.py %s --status"
+          % (state or note, target), file=sys.stderr)
+    return 1
+
+
 # Pages-sidebar title per target. Filename != live slug != sidebar title, so
 # this is the mapping; anything missing falls back to the live site's title.
 PAGE_TITLES = {
@@ -871,7 +1286,7 @@ def ensure_pushed(rel_out, sources):
     return True
 
 
-def go(target, rel_out, sources, push=True, force=False):
+def go(target, rel_out, sources, push=True, force=False, profile=None):
     why = NOT_PASTE_TARGETS.get(rel_out.replace(os.sep, "/"))
     if why and not force:
         print("\n%s is not a Squarespace paste target:\n  %s\n"
@@ -903,6 +1318,9 @@ def go(target, rel_out, sources, push=True, force=False):
 
     with open(os.path.join(ROOT, rel_out), "rb") as f:
         payload = f.read()
+    probe = "PASTE-READY" if b"PASTE-READY" in payload[:400] else title[:12]
+    if profile:
+        return go_own_chrome(target, rel_out, payload, path, title, probe, profile)
     subprocess.run(["pbcopy"], input=payload, check=True)
     print("payload : %s (%d KB) on the clipboard" % (rel_out, len(payload) // 1024))
     print("page    : %s  ->  %s" % (title, path))
@@ -914,7 +1332,6 @@ def go(target, rel_out, sources, push=True, force=False):
               "re-run this command.")
         return 1
 
-    probe = "PASTE-READY" if b"PASTE-READY" in payload[:400] else title[:12]
     try:
         res = chrome_js(NAV_JS % {"path": path, "title": title})
     except ChromeJSUnavailable:
@@ -943,16 +1360,7 @@ Then check it landed:  python3 scripts/squarespace.py %s --status""" % target)
     if not res.startswith("saved:"):
         print("%s" % res, file=sys.stderr)
         return 1
-
-    # The only evidence that counts.
-    state, note = live_state(rel_out)
-    if state == "current":
-        print("\nPublished and verified live: %s" % note)
-        return 0
-    print("\nSAVE was clicked but the live page does not match yet (%s).\n"
-          "Re-check in a moment:  python3 scripts/squarespace.py %s --status"
-          % (state, target), file=sys.stderr)
-    return 1
+    return verify_live(target, rel_out)
 
 
 def copy_and_report(rel_out):
@@ -975,14 +1383,44 @@ def list_targets():
     print("Anything else: pass a directory with index.html, or any .html path.")
 
 
+def take_value(argv, flag):
+    """(value of `flag X` or `flag=X`, argv without it). The value is None if absent."""
+    out, val, i = [], None, 0
+    while i < len(argv):
+        a = argv[i]
+        if a == flag:
+            if i + 1 >= len(argv) or argv[i + 1].startswith("--"):
+                raise SystemExit("%s needs a directory" % flag)
+            val, i = argv[i + 1], i + 2
+            continue
+        if a.startswith(flag + "="):
+            val = a.split("=", 1)[1]
+        else:
+            out.append(a)
+        i += 1
+    return val, out
+
+
 def main(argv):
+    profile, argv = take_value(argv, "--chrome-profile")
     go_mode = "--go" in argv
     status_mode = "--status" in argv
+    login_mode = "--login" in argv
+    check_mode = "--check" in argv
     force = "--force" in argv
     push = "--no-push" not in argv
     copy = "--no-copy" not in argv and not go_mode
-    argv = [a for a in argv if a not in ("--no-copy", "--go",
-                                         "--no-push", "--status", "--force")]
+    argv = [a for a in argv if a not in ("--no-copy", "--go", "--no-push",
+                                         "--status", "--force", "--login",
+                                         "--check")]
+
+    if (login_mode or check_mode) and not profile:
+        print("--login and --check need --chrome-profile DIR", file=sys.stderr)
+        return 2
+    if login_mode:
+        return own_chrome_login(profile)
+    if check_mode and not argv:
+        return own_chrome_check(profile)
 
     if status_mode and (not argv or argv[0] == "--all"):
         bs.main()
@@ -1029,8 +1467,10 @@ def main(argv):
 
     if status_mode:
         return status([target])
+    if check_mode:
+        return own_chrome_check(profile, target, out)
     if go_mode:
-        return go(target, out, sources, push=push, force=force)
+        return go(target, out, sources, push=push, force=force, profile=profile)
     if copy:
         copy_and_report(out)
     else:
