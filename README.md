@@ -61,8 +61,10 @@ python3 scripts/squarespace.py our-team --go
 Rebuilds, checks the live page and stops if it's already current, commits and
 pushes the payload, puts it on the clipboard, focuses the Squarespace admin tab,
 opens the right page and Code Block, pastes, saves, and then **verifies against
-the live page** before claiming success. `--force` publishes anyway;
-`--no-push` skips the git half.
+the live page** (fetched fresh, retried for up to a minute) before claiming
+success. `--force` publishes anyway; `--no-push` skips the git half.
+`--chrome-profile DIR` does the browser half in a Chrome of its own instead of
+your everyday one, for a Mac nobody is sitting at (below).
 
 Nothing waits on the GitHub Pages deploy any more — the payload travels on the
 clipboard, so there's no ~90s round trip.
@@ -103,6 +105,7 @@ share a title, and the live issue pages sit in the lower sidebar cluster near
 Opening the block needs Chrome's **View > Developer > Allow JavaScript from Apple
 Events** (one-time). Without it `--go` still rebuilds, checks, pushes, copies the
 payload and focuses the tab, then prints the four manual steps and exits non-zero.
+With `--chrome-profile` none of this applies.
 
 #### Two Chrome-scripting gotchas, already handled
 
@@ -122,6 +125,41 @@ rather than paste into a block it can't read. That state can be transient — a
 stray paste into the preview iframe leaves a page looking like this until it's
 reloaded. Re-run before concluding the page is broken; a healthy block reports
 tens of thousands of characters and an "Embedded Scripts" placeholder.
+
+#### On a Mac nobody is sitting at: `--chrome-profile`
+
+```bash
+python3 scripts/squarespace.py --login --chrome-profile ~/squarespace-chrome   # once, by a person
+python3 scripts/squarespace.py --check --chrome-profile ~/squarespace-chrome   # still logged in?
+python3 scripts/squarespace.py housing --check --chrome-profile ~/squarespace-chrome
+python3 scripts/squarespace.py housing --go --chrome-profile ~/squarespace-chrome
+```
+
+With `--chrome-profile`, `--go` starts a Chrome of its own on that profile and
+drives it over Chrome's DevTools pipe (`--remote-debugging-pipe`) rather than the
+admin tab in your everyday Chrome. Nothing goes through System Events, so it needs
+no Apple Events setting, no Accessibility permission and no window in front, and
+it never touches the windows you have open. It is meant for a Mac nobody is
+sitting at: while its Chrome runs it holds the display awake (`caffeinate`),
+because a sleeping display can stop the frames the admin's panels wait on.
+
+The paste is still a real one. The payload is put on the clipboard from inside
+the admin page (clipboard access is granted to that page only), and Chrome then
+receives `Cmd+A` and `Cmd+V` as trusted key events, so CodeMirror gets the
+trusted paste event that survives the save. The same page-driving JS opens the
+block and clicks SAVE, and the live page is still the only evidence.
+
+* **Log in once.** `--login` opens an ordinary Chrome window on the profile at the
+  Squarespace admin. A person logs in there (on that Mac or over Screen Sharing)
+  and quits that window. Keep the profile outside the repo: it holds a logged-in
+  Squarespace session.
+* **`--check`** says whether the profile is still logged in. Given a page, it also
+  opens that page's Code Block and stops: nothing is pasted or saved.
+* **When the log-in expires**, `--go` stops before pasting, exits non-zero and
+  prints the `--login` command to run.
+* `--go` quits any window still open on that profile first, because a second
+  Chrome on the same profile would only hand over to it, and closes its own
+  Chrome when it is done.
 
 ### `--status`: which live pages have drifted
 
