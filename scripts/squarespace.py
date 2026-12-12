@@ -664,6 +664,27 @@ return "saved:" + (s2 ? s2.disabled : "gone");
 ADMIN_MATCH = "/config"
 SITE_NAME = "Appleseed"  # in the admin tab's title; picks this site's admin when several are open
 
+# Which Chrome tab is "the admin", one rule for every step that touches it: an admin tab on this site's own
+# domain, or titled with its name, and never any other. Other sites' admins are often open too (the Tax Fairness
+# Coalition's, for one). Before this rule the focus step picked by title but the page JS ran in the FIRST admin tab
+# in Chrome, which could be the other site's; and with ours missing, both fell back to any admin tab, which could
+# paste this site's payload into another site's page of the same name ("Home").
+PICK_ADMIN_JS = r"""
+function pickAdmin() {
+  var site = new RegExp(%s), hit = null;
+  chrome.windows().forEach(function (win) {
+    var ts = win.tabs();
+    for (var t = 0; t < ts.length && !hit; t++) {
+      var u = ts[t].url();
+      if (u.indexOf(%s) < 0) continue;
+      if (site.test(u) || ts[t].title().indexOf(%s) >= 0) hit = {win: win, index: t, tab: ts[t]};
+    }
+  });
+  return hit;
+}
+""" % (json.dumps("^https://(www\\.)?" + re.escape(SITE.split("://", 1)[1]) + "/"), json.dumps(ADMIN_MATCH),
+       json.dumps(SITE_NAME))
+
 
 class ChromeJSUnavailable(Exception):
     pass
@@ -690,11 +711,11 @@ def chrome_pid():
 
 
 def _osj(js):
-    """Run JXA against the user's Chrome. `chrome` and `pid` are predefined."""
+    """Run JXA against the user's Chrome. `chrome`, `pid` and pickAdmin() are predefined."""
     pid = chrome_pid()
     if pid is None:
         return 1, "", "Chrome is not running (only headless instances, if any)"
-    pre = 'var pid = %d; var chrome = Application(pid);\n' % pid
+    pre = 'var pid = %d; var chrome = Application(pid);\n' % pid + PICK_ADMIN_JS
     p = subprocess.run(["osascript", "-l", "JavaScript", "-"], input=pre + js,
                        text=True, capture_output=True)
     return p.returncode, p.stdout.strip(), p.stderr.strip()
@@ -728,20 +749,16 @@ def chrome_js(js, timeout=90):
 
 
 def _chrome_js_raw(js):
-    # Address the admin tab by URL, never "active tab of front window":
+    # Address the admin tab by pickAdmin(), never "active tab of front window":
     # the front tab can be anything, and running VERIFY_JS (which clicks
     # SAVE) against the wrong page is not a mistake worth risking.
     rc, out, err = _osj(
-        'var js = %s, hit = "NOTAB";\n'
-        'chrome.windows().forEach(function (win) {\n'
-        '  win.tabs().forEach(function (tab) {\n'
-        '    if (hit === "NOTAB" && tab.url().indexOf(%s) >= 0) {\n'
-        '      var r = tab.execute({javascript: js});\n'
-        '      hit = (r === null || r === undefined) ? "" : String(r);\n'
-        '    }\n'
-        '  });\n'
-        '});\n'
-        'hit' % (json.dumps(js), json.dumps(ADMIN_MATCH)))
+        'var js = %s, p = pickAdmin(), hit = "NOTAB";\n'
+        'if (p) {\n'
+        '  var r = p.tab.execute({javascript: js});\n'
+        '  hit = (r === null || r === undefined) ? "" : String(r);\n'
+        '}\n'
+        'hit' % json.dumps(js))
     if rc != 0:
         if "Apple Events" in err or "not running" in err:
             raise ChromeJSUnavailable(err)
@@ -756,27 +773,16 @@ def focus_admin_tab():
     Find + focus + verify must stay in ONE osascript: any tool call in between
     hands focus back to the caller."""
     rc, out, err = _osj('''
-// Other Squarespace sites' admins may be open too (the Tax Fairness
-// Coalition's, for one): prefer the tab whose title names this site, and
-// fall back to the first admin tab only when none does.
-var match = %s, name = %s, pick = null, fallback = null;
-chrome.windows().forEach(function (win) {
-  var ts = win.tabs();
-  for (var t = 0; t < ts.length; t++) {
-    if (ts[t].url().indexOf(match) < 0) continue;
-    if (!pick && ts[t].title().indexOf(name) >= 0) pick = [win, t];
-    if (!fallback) fallback = [win, t];
-  }
-});
-pick = pick || fallback;
-if (pick) {
+// This site's admin only (pickAdmin); with none open, the caller opens it.
+var p = pickAdmin();
+if (p) {
   chrome.activate();
-  pick[0].activeTabIndex = pick[1] + 1;
-  pick[0].index = 1;
+  p.win.activeTabIndex = p.index + 1;
+  p.win.index = 1;
   delay(1.5);
 }
-pick ? chrome.windows[0].activeTab.url() : "";
-''' % (json.dumps(ADMIN_MATCH), json.dumps(SITE_NAME)))
+p ? chrome.windows[0].activeTab.url() : "";
+''')
     return out or None
 
 
@@ -787,11 +793,11 @@ def send_real_paste():
     rc, out, err = _osj('''
 chrome.activate();
 delay(1.5);
-var u = chrome.windows[0].activeTab.url();
+var a = chrome.windows[0].activeTab, p = pickAdmin();
 var se = Application("System Events");
 var front = se.processes.whose({frontmost: true})[0].unixId();
-if (u.indexOf(%s) < 0) {
-  "ABORT:" + u;
+if (!p || a.id() !== p.tab.id()) {
+  "ABORT:front tab is " + a.url() + ", not this site's admin";
 } else if (front !== pid) {
   "ABORT:front process " + front + " is not Chrome " + pid;
 } else {
@@ -801,7 +807,7 @@ if (u.indexOf(%s) < 0) {
   delay(5);
   "pasted";
 }
-''' % json.dumps(ADMIN_MATCH))
+''')
     if rc != 0:
         return "ERROR:" + err
     return out
