@@ -2,6 +2,23 @@
  "_generated": "Written by scripts/media_watch.py. `status` is the one field a person may edit (new | added | ignore); the script never overwrites it.",
  "items": [
   {
+   "id": "babd0d0df438",
+   "title": "Column: We all pay for Hawaii’s weak safety net",
+   "outlet": "Honolulu Star-Advertiser",
+   "url": "https://www.staradvertiser.com/2026/12/13/editorial/island-voices/column-we-all-pay-for-islands-weak-safety-net/",
+   "published": "2026-12-13T10:05:00Z",
+   "firstSeen": "2026-12-13T19:05:52Z",
+   "confidence": "medium",
+   "reasons": [
+    "work: Hawaii Tax Fairness Coalition"
+   ],
+   "sources": [
+    "feed"
+   ],
+   "onSite": "",
+   "status": "new"
+  },
+  {
    "id": "278c79edf901",
    "title": "Council chair proposes expanding access to low-income transit fares",
    "outlet": "Aloha State Daily",
