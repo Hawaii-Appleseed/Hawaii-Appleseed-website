@@ -2,6 +2,26 @@
  "_generated": "Written by scripts/media_watch.py. `status` is the one field a person may edit (new | added | ignore); the script never overwrites it.",
  "items": [
   {
+   "id": "e7fe2f47d9fa",
+   "title": "Hawaiʻi's housing crisis: Is the dream of living here dead?",
+   "outlet": "Hawaii Public Radio",
+   "url": "https://www.hawaiipublicradio.org/the-conversation/2026-12-16/hawaiis-housing-crisis-is-the-dream-of-living-here-dead",
+   "published": "2026-12-17T00:26:00Z",
+   "firstSeen": "2026-12-17T02:26:01Z",
+   "confidence": "high",
+   "reasons": [
+    "search engine matched the phrase; article text not checked",
+    "names Hawaiʻi Appleseed",
+    "staff: Arjuna Heim, with Appleseed"
+   ],
+   "sources": [
+    "google",
+    "feed"
+   ],
+   "onSite": "",
+   "status": "new"
+  },
+  {
    "id": "babd0d0df438",
    "title": "Column: We all pay for Hawaii’s weak safety net",
    "outlet": "Honolulu Star-Advertiser",
