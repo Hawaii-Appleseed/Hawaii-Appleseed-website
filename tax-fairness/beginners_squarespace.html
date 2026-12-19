@@ -2,18 +2,24 @@
      Words: only what the Beginners' Cohort flyer says (staff hub report "beginners-cohort-flyer", the
      version saved 2026-12-12), on Devin's instruction (2026-12-19). To change the wording, change the
      flyer first. The flyer's "Scan to join the cohort" is "Join the cohort" here, because the form is
-     on the page. The one line that is not the flyer's is the small "Open the form in a new tab" link.
+     on the page. Not the flyer's: the form's own words (field labels, "Sending", the line shown after
+     signing up, the error line).
      Figures, as the flyer gives them: 52% of Hawaiʻi households can't afford the basics, up from 40% in
      2024 (Aloha United Way, ALICE in Hawaiʻi, 2026; the hub fact ledger's
      hawaii-households-below-alice-threshold); $95.6B held by 1,245 residents worth $20 million or more,
      and $1.4B a year from a 2% tax on wealth above $20M (Hawaiʻi Appleseed analysis of Altrata data, 2024).
      Look: the flyer's, in the site's own type (halyard-display 300 and 700, Open Sans) and colours (navy
      #253551, logo blue #3c73b9): a blue opening panel with the sign-up form in a white card on its
-     right, so the form is on the first screen; below 900px one column, with a button that jumps to the form.
-     The sign-up is a Google Form owned by devin@hibudget.org ("TFC Beginners' Cohort Sign-Up",
-     responses in the Sheet "TFC Beginners' Cohort Sign-Ups (Responses)"), published to anyone with
-     the link on 2026-12-09. Short link: https://forms.gle/Dq14RsCfxKsaxNKz5 (the printed QR code
-     goes there). Google Forms don't report their height, so the frame has a fixed height per width. -->
+     right; below 900px one column, the card under the words inside the same panel.
+     The sign-up form is this page's own three fields. It sends to a Google Form owned by
+     devin@hibudget.org ("TFC Beginners' Cohort Sign-Up", responses in the Sheet "TFC Beginners' Cohort
+     Sign-Ups (Responses)", published to anyone with the link on 2026-12-09): the form's action is that
+     form's formResponse address and each field's name is the entry id of its question. If a question
+     is added, removed or replaced in the Google Form, update the names here (they are in the form
+     page's FB_PUBLIC_LOAD_DATA_). The script sends in the background, so the answer can't be read
+     back: it shows the thank-you unless the request itself fails. With scripts off the form posts
+     normally and Google's own confirmation page opens. Short link to the Google Form itself:
+     https://forms.gle/Dq14RsCfxKsaxNKz5 (the printed QR code goes there). -->
 
 <style>
 .tfc-bc {
@@ -21,7 +27,7 @@
     --tfc-blue: #3c73b9;
     --tfc-sky: #a9c6ec;
     --tfc-pale: #eef2f9;
-    --tfc-line: #dfe3ea;
+    --tfc-line: #c5cfdf;
     --tfc-muted: #4a5568;
     --tfc-need: #c2410c;
     container-type: inline-size;
@@ -42,24 +48,24 @@
     color: var(--tfc-navy);
 }
 .tfc-bc p, .tfc-bc ul, .tfc-bc ol { margin: 0; padding: 0; list-style: none; }
-.tfc-bc a:focus-visible { outline: 3px solid var(--tfc-navy); outline-offset: 3px; }
+.tfc-bc a:focus-visible, .tfc-bc button:focus-visible { outline: 3px solid var(--tfc-navy); outline-offset: 3px; }
 .tfc-bc .tfc-bc-h2 { margin: 0 0 18px; font-size: 1.7rem; line-height: 1.2; }
 
-/* ---------- The grid: reading on the left, the form card on the right, the blue panel behind row 1 ---------- */
+/* ---------- The grid: row 1 is the blue panel (words left, form card right); the rest runs full width ---------- */
 .tfc-bc-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 468px);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 448px);
     column-gap: 40px;
 }
 .tfc-bc-panel { grid-column: 1 / -1; grid-row: 1; border-radius: 24px; background: var(--tfc-blue); }
-.tfc-bc-hero { grid-column: 1; grid-row: 1; padding: 44px 0 52px 44px; color: #fff; }
-.tfc-bc-why { grid-column: 1; grid-row: 2; padding: 48px 0 0; }
-.tfc-bc-session { grid-column: 1; grid-row: 3; padding: 44px 0 0; }
-.tfc-bc-card { grid-column: 2; grid-row: 1 / span 3; align-self: start; margin: 44px 28px 0 0; }
+.tfc-bc-hero { grid-column: 1; grid-row: 1; align-self: center; padding: 52px 0 56px 48px; color: #fff; }
+.tfc-bc-card { grid-column: 2; grid-row: 1; align-self: center; margin: 40px 40px 40px 0; }
+.tfc-bc-why { grid-column: 1 / -1; padding: 52px 0 0; }
+.tfc-bc-session { grid-column: 1 / -1; padding: 48px 0 0; }
 
 /* ---------- Opening panel ---------- */
-.tfc-bc .tfc-bc-when { margin: 0 0 14px; font-family: var(--heading-font-font-family), sans-serif; font-size: 1.05rem; font-weight: 700; color: #d9e6f8; }
-.tfc-bc .tfc-bc-title { font-size: clamp(2.3rem, 5.6cqi, 3.6rem); line-height: 1.02; letter-spacing: -.01em; color: #fff; white-space: nowrap; }
+.tfc-bc .tfc-bc-when { margin: 0 0 14px; font-family: var(--heading-font-font-family), sans-serif; font-size: 1.05rem; font-weight: 700; color: #fff; }
+.tfc-bc .tfc-bc-title { font-size: clamp(2.3rem, 5.8cqi, 3.75rem); line-height: 1.02; letter-spacing: -.01em; color: #fff; white-space: nowrap; }
 .tfc-bc-title span { display: block; }
 .tfc-bc-title span + span { font-weight: 700; }
 .tfc-bc .tfc-bc-lede { margin: 22px 0 0; max-width: 26em; font-size: 1.15rem; line-height: 1.5; }
@@ -67,39 +73,71 @@
 .tfc-bc .tfc-bc-facts { margin: 26px 0 0; }
 .tfc-bc-facts li { position: relative; padding: 3px 0 3px 30px; font-family: var(--heading-font-font-family), sans-serif; font-size: 1.15rem; font-weight: 700; }
 .tfc-bc-facts li::before { content: ""; position: absolute; left: 3px; top: .55em; width: 14px; height: 8px; border-left: 2.5px solid #fff; border-bottom: 2.5px solid #fff; transform: rotate(-45deg); }
-.tfc-bc .tfc-bc-jump { display: none; }
-.tfc-bc a.tfc-bc-btn { display: inline-block; padding: 14px 26px; border-radius: 12px; background: #fff; color: var(--tfc-navy); font-family: var(--heading-font-font-family), sans-serif; font-size: 1.05rem; font-weight: 700; text-decoration: none; }
-.tfc-bc a.tfc-bc-btn:hover { background: var(--tfc-pale); }
 
 /* ---------- The sign-up card ---------- */
-.tfc-bc-card { overflow: hidden; border-radius: 18px; background: #fff; box-shadow: 0 0 0 1px rgba(37, 53, 81, .08), 0 28px 56px -24px rgba(37, 53, 81, .5); scroll-margin-top: 110px; }
-.tfc-bc-card-head { padding: 26px 28px 18px; }
-.tfc-bc .tfc-bc-card-head h2 { margin: 0 0 6px; font-size: 1.7rem; line-height: 1.15; font-weight: 700; }
-.tfc-bc-card-head p { color: var(--tfc-muted); }
-.tfc-bc-card a { color: var(--tfc-blue); }
-.tfc-bc-form iframe { display: block; width: 100%; height: 1040px; border: 0; background: #fff; }
-.tfc-bc .tfc-bc-card-foot { padding: 12px 28px 16px; border-top: 1px solid var(--tfc-line); font-size: .9rem; }
+.tfc-bc-card { padding: 30px 30px 32px; border-radius: 18px; background: #fff; box-shadow: 0 24px 48px -24px rgba(22, 32, 51, .55); scroll-margin-top: 110px; }
+.tfc-bc .tfc-bc-card h2 { margin: 0 0 6px; font-size: 1.8rem; line-height: 1.15; font-weight: 700; }
+.tfc-bc-card-sub { color: var(--tfc-muted); }
+.tfc-bc-card a { color: #2f62a3; }
+.tfc-bc-form { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px 12px; margin: 22px 0 0; }
+.tfc-bc-form label { display: block; font-size: .92rem; font-weight: 700; }
+.tfc-bc-form label:nth-of-type(3) { grid-column: 1 / -1; }
+.tfc-bc-form input {
+    display: block;
+    width: 100%;
+    margin: 6px 0 0;
+    padding: 12px 14px;
+    border: 1.5px solid var(--tfc-line);
+    border-radius: 10px;
+    background: #fff;
+    font: inherit;
+    font-size: 1rem;
+    font-weight: 400;
+    color: var(--tfc-navy);
+}
+.tfc-bc-form input:focus { outline: 0; border-color: var(--tfc-blue); box-shadow: 0 0 0 3px rgba(60, 115, 185, .25); }
+.tfc-bc-form button {
+    grid-column: 1 / -1;
+    margin: 6px 0 0;
+    padding: 15px 20px;
+    border: 0;
+    border-radius: 12px;
+    background: var(--tfc-navy);
+    font-family: var(--heading-font-font-family), sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #fff;
+    cursor: pointer;
+}
+.tfc-bc-form button:hover { background: #1b2740; }
+.tfc-bc-form button:disabled { opacity: .6; cursor: default; }
+.tfc-bc .tfc-bc-form-msg { grid-column: 1 / -1; font-size: .92rem; color: #a3320b; }
+.tfc-bc-form-msg:empty { display: none; }
+.tfc-bc-done { margin: 22px 0 0; padding: 22px 22px 24px; border-radius: 14px; background: var(--tfc-pale); }
+.tfc-bc-done:focus { outline: 0; }
+.tfc-bc .tfc-bc-done h3 { margin: 0 0 4px; font-size: 1.5rem; line-height: 1.2; font-weight: 700; }
+.tfc-bc [hidden] { display: none; }
 
 /* ---------- Why: three figures ---------- */
-.tfc-bc-stats { display: grid; gap: 12px; }
-.tfc-bc-stats li { display: grid; grid-template-columns: 10.5rem minmax(0, 1fr); gap: 4px 20px; align-items: center; padding: 20px 24px; border-radius: 16px; background: var(--tfc-pale); }
+.tfc-bc-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.tfc-bc-stats li { padding: 24px 26px 26px; border-radius: 18px; background: var(--tfc-pale); }
 .tfc-bc-stats li:last-child { background: var(--tfc-navy); color: #fff; }
-.tfc-bc-stat-label { display: block; font-family: var(--heading-font-font-family), sans-serif; font-size: .95rem; font-weight: 700; color: var(--tfc-blue); }
+.tfc-bc-stat-label { display: block; font-family: var(--heading-font-font-family), sans-serif; font-size: 1rem; font-weight: 700; color: #2f62a3; }
 .tfc-bc-stats li:first-child .tfc-bc-stat-label { color: var(--tfc-need); }
 .tfc-bc-stats li:last-child .tfc-bc-stat-label { color: var(--tfc-sky); }
-.tfc-bc-stat-num { display: block; font-family: var(--heading-font-font-family), sans-serif; font-size: 2.7rem; font-weight: 700; line-height: 1.05; letter-spacing: -.01em; }
+.tfc-bc-stat-num { display: block; margin: 2px 0 10px; font-family: var(--heading-font-font-family), sans-serif; font-size: 3.4rem; font-weight: 700; line-height: 1.05; letter-spacing: -.01em; }
 .tfc-bc-stats li:nth-child(2) .tfc-bc-stat-num { color: var(--tfc-blue); }
-.tfc-bc-stat-text { font-family: var(--heading-font-font-family), sans-serif; font-size: 1.15rem; font-weight: 700; line-height: 1.3; }
-.tfc-bc-stat-text small { display: block; margin: 4px 0 0; font-family: var(--body-font-font-family), sans-serif; font-size: .95rem; font-weight: 400; color: var(--tfc-muted); }
+.tfc-bc-stat-text { font-family: var(--heading-font-font-family), sans-serif; font-size: 1.2rem; font-weight: 700; line-height: 1.3; }
+.tfc-bc-stat-text small { display: block; margin: 6px 0 0; font-family: var(--body-font-font-family), sans-serif; font-size: .95rem; font-weight: 400; color: var(--tfc-muted); }
 .tfc-bc .tfc-bc-sources { margin: 12px 0 0; font-size: .82rem; color: var(--tfc-muted); }
 
 /* ---------- The session: January to May, three stages on one bar ---------- */
-.tfc-bc .tfc-bc-opens { position: relative; margin: 0 0 0 12.6%; padding: 0 0 12px 14px; font-family: var(--heading-font-font-family), sans-serif; font-size: 1rem; font-weight: 700; color: var(--tfc-blue); }
+.tfc-bc .tfc-bc-opens { position: relative; margin: 0 0 0 12.6%; padding: 0 0 12px 14px; font-family: var(--heading-font-font-family), sans-serif; font-size: 1rem; font-weight: 700; color: #2f62a3; }
 .tfc-bc-opens::before { content: ""; position: absolute; left: -5px; top: .35em; width: 11px; height: 11px; border-radius: 50%; background: var(--tfc-blue); }
 .tfc-bc-opens::after { content: ""; position: absolute; left: -1px; top: .6em; bottom: 0; width: 2px; background: var(--tfc-blue); }
 .tfc-bc-bar, .tfc-bc-months { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
 .tfc-bc-bar { overflow: hidden; border-radius: 999px; }
-.tfc-bc-bar li { display: flex; align-items: center; min-height: 52px; padding: 6px 8px 6px 16px; font-family: var(--heading-font-font-family), sans-serif; font-size: .98rem; font-weight: 700; line-height: 1.15; }
+.tfc-bc-bar li { display: flex; align-items: center; min-height: 56px; padding: 6px 10px 6px 24px; font-family: var(--heading-font-font-family), sans-serif; font-size: 1.1rem; font-weight: 700; line-height: 1.15; }
 .tfc-bc-bar li:nth-child(1) { background: var(--tfc-sky); }
 .tfc-bc-bar li:nth-child(2) { background: var(--tfc-blue); color: #fff; }
 .tfc-bc-bar li:nth-child(3) { grid-column: 3 / 6; background: var(--tfc-navy); color: #fff; }
@@ -119,20 +157,24 @@ body:not(.sqs-is-page-editing) .fe-block:has(.tfc-bc) { grid-row: 1 / 2 !importa
 }
 
 @container (max-width: 900px) {
+    /* One column: the card sits under the words, inside the same blue panel */
     .tfc-bc-grid { grid-template-columns: minmax(0, 1fr); }
-    .tfc-bc-hero { padding: 36px 32px 40px; }
-    .tfc-bc .tfc-bc-title { font-size: clamp(2.1rem, 9.5cqi, 3.6rem); }
-    .tfc-bc .tfc-bc-jump { display: block; margin: 28px 0 0; }
-    .tfc-bc-card { grid-column: 1; grid-row: 4; margin: 44px 0 0; }
-    .tfc-bc-form iframe { height: 1100px; }
+    .tfc-bc-panel { grid-row: 1 / span 2; }
+    .tfc-bc-hero { padding: 40px 36px 32px; }
+    .tfc-bc .tfc-bc-title { font-size: clamp(2.1rem, 9.5cqi, 3.75rem); }
+    .tfc-bc-card { grid-column: 1; grid-row: 2; margin: 0 36px 36px; }
+}
+@container (max-width: 700px) {
+    .tfc-bc-stats { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    .tfc-bc-stats li { display: grid; grid-template-columns: 10.5rem minmax(0, 1fr); gap: 4px 20px; align-items: center; padding: 20px 24px; }
+    .tfc-bc-stat-num { margin: 0; font-size: 2.7rem; }
+    .tfc-bc-bar li { padding-left: 16px; font-size: .98rem; }
 }
 @container (max-width: 520px) {
     .tfc-bc-panel { border-radius: 18px; }
-    .tfc-bc-hero { padding: 28px 22px 32px; }
+    .tfc-bc-hero { padding: 28px 22px 26px; }
+    .tfc-bc-card { margin: 0 12px 12px; padding: 24px 20px 24px; border-radius: 14px; }
     .tfc-bc-stats li { grid-template-columns: minmax(0, 1fr); padding: 18px 20px; }
-    .tfc-bc-card-head { padding: 22px 20px 14px; }
-    .tfc-bc .tfc-bc-card-foot { padding: 12px 20px 16px; }
-    .tfc-bc-form iframe { height: 1300px; }
     /* Too narrow for words on a five-month bar: the stages stack, each with its months beside it */
     .tfc-bc .tfc-bc-opens { margin-left: 0; padding: 0 0 12px 18px; }
     .tfc-bc-opens::before { left: 0; }
@@ -142,6 +184,9 @@ body:not(.sqs-is-page-editing) .fe-block:has(.tfc-bc) { grid-row: 1 / 2 !importa
     .tfc-bc-bar li:nth-child(3) { grid-column: auto; }
     .tfc-bc-bar li::after { content: attr(data-months); font-weight: 400; }
     .tfc-bc .tfc-bc-months { display: none; }
+}
+@container (max-width: 380px) {
+    .tfc-bc-form { grid-template-columns: minmax(0, 1fr); }
 }
 </style>
 
@@ -158,8 +203,23 @@ body:not(.sqs-is-page-editing) .fe-block:has(.tfc-bc) { grid-row: 1 / 2 !importa
                 <li>After work hours</li>
                 <li>No background needed</li>
             </ul>
-            <p class="tfc-bc-jump"><a class="tfc-bc-btn" href="#tfc-bc-signup">Join the cohort</a></p>
         </header>
+
+        <section class="tfc-bc-card" id="tfc-bc-signup" aria-labelledby="tfc-bc-signup-title">
+            <h2 id="tfc-bc-signup-title">Join the cohort</h2>
+            <p class="tfc-bc-card-sub">Just your name and email. Questions? <a href="mailto:devin@hiappleseed.org">devin@hiappleseed.org</a></p>
+            <form class="tfc-bc-form" id="tfc-bc-form" method="post" action="https://docs.google.com/forms/d/e/1FAIpQLSdAJo-LkSJ4i-tGAE8siRbL7k8hvggED_yKUj_yidMD1TeqzA/formResponse">
+                <label>First name <input type="text" name="entry.1454139169" autocomplete="given-name" maxlength="80" required></label>
+                <label>Last name <input type="text" name="entry.764986675" autocomplete="family-name" maxlength="80" required></label>
+                <label>Email <input type="email" name="entry.1406571420" autocomplete="email" maxlength="120" required></label>
+                <button type="submit">Join the cohort</button>
+                <p class="tfc-bc-form-msg" role="alert"></p>
+            </form>
+            <div class="tfc-bc-done" tabindex="-1" hidden>
+                <h3>You&rsquo;re in.</h3>
+                <p>We&rsquo;ll be in touch after the New Year.</p>
+            </div>
+        </section>
 
         <section class="tfc-bc-why" aria-labelledby="tfc-bc-why-title">
             <h2 class="tfc-bc-h2" id="tfc-bc-why-title">Why the wealthy should pay their fair share</h2>
@@ -190,16 +250,35 @@ body:not(.sqs-is-page-editing) .fe-block:has(.tfc-bc) { grid-row: 1 / 2 !importa
             </ol>
             <div class="tfc-bc-months" aria-hidden="true"><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span></div>
         </section>
-
-        <section class="tfc-bc-card" id="tfc-bc-signup" aria-labelledby="tfc-bc-signup-title">
-            <div class="tfc-bc-card-head">
-                <h2 id="tfc-bc-signup-title">Join the cohort</h2>
-                <p>Just your name and email. Questions? <a href="mailto:devin@hiappleseed.org">devin@hiappleseed.org</a></p>
-            </div>
-            <div class="tfc-bc-form">
-                <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSdAJo-LkSJ4i-tGAE8siRbL7k8hvggED_yKUj_yidMD1TeqzA/viewform?embedded=true" title="Beginners&rsquo; Cohort sign-up form" loading="lazy">Loading&hellip;</iframe>
-            </div>
-            <p class="tfc-bc-card-foot"><a href="https://forms.gle/Dq14RsCfxKsaxNKz5" target="_blank" rel="noopener">Open the form in a new tab</a></p>
-        </section>
     </div>
 </div>
+
+<script>
+(function () {
+    var form = document.getElementById('tfc-bc-form');
+    if (!form || form.dataset.ready || !window.fetch) return;
+    form.dataset.ready = '1';
+    var button = form.querySelector('button');
+    var msg = form.querySelector('.tfc-bc-form-msg');
+    var done = form.parentNode.querySelector('.tfc-bc-done');
+    form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var label = button.textContent;
+        button.disabled = true;
+        button.textContent = 'Sending…';
+        msg.textContent = '';
+        // Google answers a cross-site post with a page this script may not read, so "sent" is all it learns.
+        fetch(form.action, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(new FormData(form)) })
+            .then(function () {
+                form.hidden = true;
+                done.hidden = false;
+                done.focus();
+            })
+            .catch(function () {
+                button.disabled = false;
+                button.textContent = label;
+                msg.innerHTML = 'That didn’t send. Try again, or <a href="https://forms.gle/Dq14RsCfxKsaxNKz5" target="_blank" rel="noopener">sign up on the Google Form</a>.';
+            });
+    });
+})();
+</script>
