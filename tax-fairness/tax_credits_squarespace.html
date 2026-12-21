@@ -4,7 +4,7 @@
      EITC and food/excise credits. Act 163 (2023) is repealed 12/31/2027 (L 2023, c 163, s 5); HB 2306
      (2026) did not pass. $83.2M = EITC 40.3 + food/excise 33.6 + CDCTC 9.2, TY2028, Census-Forecaster main c6bf232
      site/data/working-family-credits/by_credit_ty2028.csv (Nov 25 2026 refresh; replaced the
-     older $76M, which was EITC + food/excise only). CDCTC ~16,300 claimants (revenue_by_year.csv,
+     older $76M, which was EITC + food/excise only). HEADLINE IS A RANGE (Dec 2026): $83M = that figure, $94M = ITEP, December 2026 (EITC 43.5 + food/excise 50.8 = 94.2, 2027 incomes, those two credits only; workbook from Miles Trinidad, 26.12.17 HI EITC and Food Credit Analysis.xlsx). Race chart = ITEP Results Master tab, combined block (share of returns col J, share of loss col AK, avg per return col S). Deep-dive link: Census-Forecaster itep-comparison page. CDCTC ~16,300 claimants (revenue_by_year.csv,
      cdcc_claimants 2028), $1,031 = average loss per household that loses it. 78,000 = DOTAX TY2024 EITC report. The poverty estimate was dropped from this page and from
      /2027-priorities on request; do not restore it without asking. The CTC ($650,
      ages 0-18) and RxKids note carries over from the previous version of this page. The child and dependent
@@ -329,6 +329,28 @@ body:not(.sqs-is-page-editing) section.page-section:has(.tfc-pp-ch) .content-wra
 .tfc-pp-seg-key li { display: flex; align-items: center; gap: 8px; margin: 0; font-size: .92rem; color: var(--tfc-mute); }
 .tfc-pp-seg-key b { flex: none; width: 10px; height: 10px; border-radius: 50%; }
 .tfc-pp-seg-key em { font-style: normal; font-weight: 700; color: var(--tfc-navy); }
+.tfc-pp-star { font-size: .45em; vertical-align: super; line-height: 0; margin-left: 2px; }
+.tfc-pp-stat-note, .tfc-pp-fig-note { position: relative; }
+.tfc-pp-cr .tfc-pp-stat-note { margin: 22px 0 0; max-width: 60ch; font-size: .85rem; line-height: 1.55; color: var(--tfc-muted); }
+.tfc-pp-why { display: inline-block; white-space: nowrap; }
+.tfc-pp-why a { color: #2f62a3; font-weight: 600; text-decoration: underline; }
+.tfc-pp-why-tip { display: none; position: absolute; left: 0; top: calc(100% + 6px); z-index: 20; width: min(340px, 100%); padding: 12px 14px; border-radius: 8px; background: var(--tfc-navy); color: #fff; font-size: .82rem; font-weight: 400; line-height: 1.45; white-space: normal; box-shadow: 0 6px 20px rgba(37, 53, 81, .3); }
+.tfc-pp-why:hover .tfc-pp-why-tip, .tfc-pp-why:focus-within .tfc-pp-why-tip { display: block; }
+.tfc-pp-itep { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; padding: 0 0 28px; }
+.tfc-pp-pair { display: grid; grid-template-columns: 220px minmax(0, 1fr); align-items: center; gap: 6px 14px; margin: 0 0 6px; padding: 10px 12px; border-radius: 8px; }
+.tfc-pp-pair.hi { background: var(--tfc-soft); }
+.tfc-pp-pair.hi .tfc-pp-hb-lbl { font-weight: 700; }
+.tfc-pp-pair-rows { display: grid; gap: 4px; }
+.tfc-pp-pair-row { display: grid; grid-template-columns: minmax(0, 1fr) 52px; align-items: center; gap: 10px; }
+.tfc-pp-pair .tfc-pp-track { height: 16px; border-radius: 4px; background: transparent; }
+.tfc-pp-pair .tfc-pp-track i { border-radius: 4px; background: #b8c6e0; opacity: 1; }
+.tfc-pp-itep .tfc-pp-legend span:not(.hi) { background: #b8c6e0; opacity: 1; }
+.tfc-pp-pair .tfc-pp-track i.loss { background: var(--tfc-blue); opacity: 1; }
+.tfc-pp-pair-row b { text-align: right; font-size: .9rem; }
+.tfc-pp-itep .tfc-pp-legend { margin: 0 0 14px; }
+@container (max-width: 760px) {
+    .tfc-pp-pair { grid-template-columns: minmax(0, 1fr); padding: 10px 8px; }
+}
 .tfc-pp-cr .tfc-pp-tl { padding: 20px 44px 40px; border: 1px solid #d6e2f2; border-radius: 24px; background: #fff; }
 .tfc-pp-cr .tfc-pp-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; border-left: 0; }
 .tfc-pp-cr .tfc-pp-steps li { margin: 0; padding: 46px 40px 0 0; font-size: 1.05rem; line-height: 1.5; color: #3d4c68; }
@@ -377,7 +399,7 @@ body:not(.sqs-is-page-editing) section[data-section-id="691b795a3409972cbc5443fa
         <p class="tfc-pp-lede">Two credits that help Hawai&#699;i families afford groceries and other basics are set to shrink after 2027 unless the Legislature acts. The child and dependent care tax credit also helps working parents with the cost of childcare.</p>
     </header>
 
-    <div class="tfc-pp-stats"><div class="tfc-pp-stat"><div class="tfc-pp-stat-num">$83.2M</div><p class="tfc-pp-stat-label">that working families would lose in 2028 if the three credits expire</p><div class="tfc-pp-seg" aria-hidden="true"><i style="flex:40.3"></i><i style="flex:33.6"></i><i style="flex:9.2"></i></div><ul class="tfc-pp-seg-key"><li><b></b>Earned Income Tax Credit <em>$40.3M</em></li><li><b></b>Food/excise tax credit <em>$33.6M</em></li><li><b></b>Child and dependent care tax credit <em>$9.2M</em></li></ul></div><div class="tfc-pp-stat"><div class="tfc-pp-stat-num">78,000</div><p class="tfc-pp-stat-label">households claim the state EITC each year</p></div></div>
+    <div class="tfc-pp-stats"><div class="tfc-pp-stat"><div class="tfc-pp-stat-num">$83M&ndash;$94M<span class="tfc-pp-star" aria-hidden="true">*</span></div><p class="tfc-pp-stat-label">that working families would lose in 2028 if the credits expire</p><div class="tfc-pp-seg" aria-hidden="true"><i style="flex:40.3"></i><i style="flex:33.6"></i><i style="flex:9.2"></i></div><ul class="tfc-pp-seg-key"><li><b></b>Earned Income Tax Credit <em>$40.3M</em></li><li><b></b>Food/excise tax credit <em>$33.6M</em></li><li><b></b>Child and dependent care tax credit <em>$9.2M</em></li></ul><p class="tfc-pp-stat-note"><span aria-hidden="true">*</span>Estimates range from $83.2 million (Hawai&#699;i Appleseed, the three credits above, tax year 2028) to $94.2 million (Institute on Taxation and Economic Policy, 2027 incomes; earned income and refundable food/excise credits only). Most of the difference is how many eligible families are assumed to claim the credits. <span class="tfc-pp-why"><a href="https://hawaii-appleseed.github.io/Census-Forecaster/itep-comparison/" target="_blank" rel="noopener" aria-describedby="tfc-pp-why-note">Why the estimates differ &rarr;</a><span class="tfc-pp-why-tip" id="tfc-pp-why-note" role="tooltip">Most of the gap is claim rates. Our model assumes the share of eligible families that actually claim each credit, matched to Department of Taxation data (71% of food/excise dollars). ITEP does not state a claim rate, but its figures look like full participation. If every eligible family claimed, our estimate for the two credits would rise to about $91 million at 2027 incomes.</span></span></p></div><div class="tfc-pp-stat"><div class="tfc-pp-stat-num">78,000</div><p class="tfc-pp-stat-label">households claim the state EITC each year</p></div></div>
 
     <section class="tfc-pp-section tfc-pp-part-lead">
         <h2>What is at stake</h2>
@@ -395,7 +417,7 @@ body:not(.sqs-is-page-editing) section[data-section-id="691b795a3409972cbc5443fa
                 <li><b>2023</b>Act 163 doubles the EITC and the food/excise credit.</li>
                 <li><b>2026</b>The Legislature does not extend them (HB 2306 did not pass).</li>
                 <li><b>December 31, 2027</b>The expansions are repealed.</li>
-                <li class="end"><b>2028</b>First tax year without them: an estimated $83.2 million less for working families.</li>
+                <li class="end"><b>2028</b>First tax year without them: an estimated $83 million to $94 million less for working families, depending on the estimate.</li>
             </ol>
         </div>
     </section>
@@ -424,8 +446,23 @@ body:not(.sqs-is-page-editing) section[data-section-id="691b795a3409972cbc5443fa
 <p class="tfc-pp-fig-note">Source: same model as above.</p>
     </figure>
     </div>
+    <div class="tfc-pp-itep">
+    <figure class="tfc-pp-fig" style="margin-left:0;margin-right:0">
+        <h3>Two estimates of the same loss</h3>
+        <p class="tfc-pp-fig-sub">Both estimate what working families would lose in the first year after the expansions end. The Hawai&#699;i Appleseed model also counts the child and dependent care credit, which ITEP did not model. On the two credits both modeled, ITEP&rsquo;s estimate is higher.</p>
+<div class="tfc-pp-tablewrap"><table class="tfc-pp-table "><thead><tr><th>Credit</th><th>Hawai&#699;i Appleseed<small>tax year 2028</small></th><th>ITEP<small>2027 incomes</small></th></tr></thead><tbody><tr><td>Earned Income Tax Credit</td><td>$40.3M</td><td>$43.5M</td></tr><tr><td>Food/excise tax credit</td><td>$33.6M</td><td>$50.8M</td></tr><tr class=hi><td>Those two credits<small>the only ones ITEP modeled</small></td><td>$73.9M</td><td>$94.2M</td></tr><tr><td>Child and dependent care tax credit</td><td>$9.2M</td><td>Not modeled</td></tr><tr class="tot"><td>All three credits</td><td>$83.2M</td><td>&mdash;</td></tr></tbody></table></div>
+<p class="tfc-pp-fig-note">ITEP (the Institute on Taxation and Economic Policy) models 2027 incomes in 2027 dollars and does not project future years. On those same 2027 incomes, our estimate for the two credits is $74.1 million. Sources: Hawai&#699;i Appleseed tax model; ITEP, December 2026. <span class="tfc-pp-why"><a href="https://hawaii-appleseed.github.io/Census-Forecaster/itep-comparison/" target="_blank" rel="noopener" aria-describedby="tfc-pp-why-fig">Why the estimates differ &rarr;</a><span class="tfc-pp-why-tip" id="tfc-pp-why-fig" role="tooltip">Most of the gap is claim rates. Our model assumes the share of eligible families that actually claim each credit, matched to Department of Taxation data (71% of food/excise dollars). ITEP does not state a claim rate, but its figures look like full participation. If every eligible family claimed, our estimate for the two credits would rise to about $91 million at 2027 incomes.</span></span></p>
+    </figure>
+    <figure class="tfc-pp-fig" style="margin-left:0;margin-right:0">
+        <h3>Native Hawaiian and Pacific Islander filers would lose the most</h3>
+        <p class="tfc-pp-fig-sub">ITEP&rsquo;s estimate of who would lose if the earned income and food/excise credit expansions end, using 2027 incomes. Native Hawaiian and Pacific Islander filers are 9.5% of tax returns but would bear 14% of the loss: $182 per return on average, against $123 statewide.</p>
+<ul class="tfc-pp-legend" aria-hidden="true"><li><span></span>Share of all tax returns</li><li><span class="hi"></span>Share of the loss</li></ul>
+<div class="tfc-pp-pair hi" title="Native Hawaiian or Pacific Islander: 9.5% of tax returns, 14.0% of the loss, $182 average loss per return"><span class="tfc-pp-hb-lbl">Native Hawaiian or Pacific Islander<small>average loss $182 per tax return</small></span><span class="tfc-pp-pair-rows"><span class="tfc-pp-pair-row"><span class="tfc-pp-track"><i style="width:21.1%"></i></span><b>9.5%</b></span><span class="tfc-pp-pair-row"><span class="tfc-pp-track"><i class="loss" style="width:31.1%"></i></span><b>14.0%</b></span></span></div><div class="tfc-pp-pair" title="Hispanic (any race): 7.2% of tax returns, 9.0% of the loss, $154 average loss per return"><span class="tfc-pp-hb-lbl">Hispanic (any race)<small>average loss $154 per tax return</small></span><span class="tfc-pp-pair-rows"><span class="tfc-pp-pair-row"><span class="tfc-pp-track"><i style="width:16.0%"></i></span><b>7.2%</b></span><span class="tfc-pp-pair-row"><span class="tfc-pp-track"><i class="loss" style="width:20.0%"></i></span><b>9.0%</b></span></span></div><div class="tfc-pp-pair" title="Two or more races: 19.5% of tax returns, 21.7% of the loss, $137 average loss per return"><span class="tfc-pp-hb-lbl">Two or more races<small>average loss $137 per tax return</small></span><span class="tfc-pp-pair-rows"><span class="tfc-pp-pair-row"><span class="tfc-pp-track"><i style="width:43.3%"></i></span><b>19.5%</b></span><span class="tfc-pp-pair-row"><span class="tfc-pp-track"><i class="loss" style="width:48.2%"></i></span><b>21.7%</b></span></span></div><div class="tfc-pp-pair" title="Other single race: 1.7% of tax returns, 1.7% of the loss, $124 average loss per return"><span class="tfc-pp-hb-lbl">Other single race<small>average loss $124 per tax return</small></span><span class="tfc-pp-pair-rows"><span class="tfc-pp-pair-row"><span class="tfc-pp-track"><i style="width:3.8%"></i></span><b>1.7%</b></span><span class="tfc-pp-pair-row"><span class="tfc-pp-track"><i class="loss" style="width:3.8%"></i></span><b>1.7%</b></span></span></div><div class="tfc-pp-pair" title="Asian: 41.1% of tax returns, 37.8% of the loss, $113 average loss per return"><span class="tfc-pp-hb-lbl">Asian<small>average loss $113 per tax return</small></span><span class="tfc-pp-pair-rows"><span class="tfc-pp-pair-row"><span class="tfc-pp-track"><i style="width:91.3%"></i></span><b>41.1%</b></span><span class="tfc-pp-pair-row"><span class="tfc-pp-track"><i class="loss" style="width:84.0%"></i></span><b>37.8%</b></span></span></div><div class="tfc-pp-pair" title="White: 21.0% of tax returns, 15.8% of the loss, $93 average loss per return"><span class="tfc-pp-hb-lbl">White<small>average loss $93 per tax return</small></span><span class="tfc-pp-pair-rows"><span class="tfc-pp-pair-row"><span class="tfc-pp-track"><i style="width:46.7%"></i></span><b>21.0%</b></span><span class="tfc-pp-pair-row"><span class="tfc-pp-track"><i class="loss" style="width:35.1%"></i></span><b>15.8%</b></span></span></div>
+<p class="tfc-pp-fig-note">Earned income and refundable food/excise credits only; ITEP did not model the child and dependent care credit. Groups are non-Hispanic and one race alone, except Hispanic (any race) and two or more races, so Native Hawaiians who also report another race are counted under two or more races. Source: ITEP, December 2026.</p>
+    </figure>
+    </div>
     <section class="tfc-pp-section tfc-pp-part-src">
-        <p class="tfc-pp-source">Estimates: Hawai&#699;i Appleseed tax model, tax year 2028; EITC claims from the Department of Taxation, tax year 2024.</p>
+        <p class="tfc-pp-source">Estimates: Hawai&#699;i Appleseed tax model, tax year 2028; Institute on Taxation and Economic Policy (ITEP), December 2026; EITC claims from the Department of Taxation, tax year 2024.</p>
     </section>
 
     <section class="tfc-pp-section tfc-pp-part-agenda">

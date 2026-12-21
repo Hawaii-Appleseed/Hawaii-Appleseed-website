@@ -11,7 +11,7 @@
          = $67M ($56M-$82M). Resident range leaves out TY2019's one-time spike. 92% of resident revenue from the
          top 1% (distribution_ty2027_act24.csv, share_ordinary_behavioral).
        - Credits: Act 163 (2023) is repealed 12/31/2027 (L 2023, c 163, s 5); HB 2306 (2026)
-         did not pass. $83.2M = TY2028 loss of EITC 40.3 + food/excise 33.6 + child and
+         did not pass. HEADLINE IS A RANGE (Dec 2026): $83M-$94M; $94.2M = ITEP, EITC + food/excise only, 2027 incomes (Miles Trinidad workbook 2026-12-17). $83.2M = TY2028 loss of EITC 40.3 + food/excise 33.6 + child and
          dependent care 9.2 (site/data/working-family-credits/by_credit_ty2028.csv, Census-Forecaster
          main c6bf232; replaced the older $76M, which left out the CDCTC). CDCTC ~16,300 claimants,
          $1,031 average loss per household that loses it. 78,000 = DOTAX TY2024 EITC report. The poverty estimate was dropped
@@ -138,7 +138,11 @@
 .tfc-p27-split > div + div { padding-left: 16px; border-left: 1px solid var(--tfc-line); }
 .tfc-p27-split b { display: block; font-family: var(--heading-font-font-family), sans-serif; font-weight: 700; font-size: 1.45rem; line-height: 1; color: var(--tfc-blue); white-space: nowrap; }
 .tfc-p27-split span { display: block; margin-top: 5px; font-size: .75rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--tfc-muted); }
-.tfc-p27-figure-note { margin: 6px 0 0; font-size: .85rem; color: var(--tfc-muted); }
+.tfc-p27-figure-note { position: relative; margin: 6px 0 0; font-size: .85rem; color: var(--tfc-muted); }
+.tfc-p27-why { display: inline-block; white-space: nowrap; }
+.tfc-p27 .tfc-p27-why a { color: var(--tfc-sand-ink); font-weight: 600; text-decoration: underline; }
+.tfc-p27-why-tip { display: none; position: absolute; left: 0; top: calc(100% + 6px); z-index: 20; width: min(340px, 100%); padding: 12px 14px; border-radius: 8px; background: var(--tfc-navy); color: #fff; font-size: .82rem; font-weight: 400; line-height: 1.45; white-space: normal; box-shadow: 0 6px 20px rgba(37, 53, 81, .3); }
+.tfc-p27-why:hover .tfc-p27-why-tip, .tfc-p27-why:focus-within .tfc-p27-why-tip { display: block; }
 .tfc-p27-body p { margin: 0 0 14px; font-size: 1.02rem; }
 .tfc-p27-body ul { margin: 0 0 14px; padding: 0 0 0 20px; list-style: disc; }
 .tfc-p27-body li { margin: 0 0 8px; }
@@ -308,8 +312,9 @@ body:not(.sqs-is-page-editing) .fe-block:has(.tfc-p27) { grid-row: 1 / 2 !import
                 <span class="tfc-p27-num" aria-hidden="true">3</span>
                 <h3 class="tfc-p27-item-title"><a href="/tax-credits-2">Preserve Working Families&rsquo; Tax Credits</a></h3>
                 <p class="tfc-p27-ask">Extend the earned income and food/excise tax credits before they expire, and protect the child and dependent care tax credit.</p>
-                <div class="tfc-p27-figure">$83.2M</div>
-                <p class="tfc-p27-figure-label">that working families would lose in 2028 if the three credits expire</p>
+                <div class="tfc-p27-figure">$83M&ndash;$94M<span class="tfc-p27-star" aria-hidden="true">*</span></div>
+                <p class="tfc-p27-figure-label">that working families would lose in 2028 if the credits expire</p>
+                <p class="tfc-p27-figure-note"><span aria-hidden="true">*</span>Hawai&#699;i Appleseed estimates $83.2M for the three credits below. The Institute on Taxation and Economic Policy (ITEP) estimates $94.2M for the earned income and refundable food/excise credits only. <span class="tfc-p27-why"><a href="https://hawaii-appleseed.github.io/Census-Forecaster/itep-comparison/" target="_blank" rel="noopener" aria-describedby="tfc-p27-why-tip">Why the estimates differ &rarr;</a><span class="tfc-p27-why-tip" id="tfc-p27-why-tip" role="tooltip">Most of the gap is claim rates. Our model assumes the share of eligible families that actually claim each credit, matched to Department of Taxation data (71% of food/excise dollars). ITEP does not state a claim rate, but its figures look like full participation. If every eligible family claimed, our estimate for the two credits would rise to about $91 million at 2027 incomes.</span></span></p>
                 <a class="tfc-p27-more" href="/tax-credits-2">Read more about working families&rsquo; tax credits &rarr;</a>
             </div>
             <div class="tfc-p27-body">
@@ -323,7 +328,7 @@ body:not(.sqs-is-page-editing) .fe-block:has(.tfc-p27) { grid-row: 1 / 2 !import
                     <li>The <strong>child and dependent care tax credit</strong> also helps working parents with the cost of childcare: about 16,300 claimants, and an average loss of $1,031 for each household that would lose it.</li>
                 </ul>
             </div>
-            <p class="tfc-p27-source">Estimates: Hawai&#699;i Appleseed estimate, Census-Forecaster tax model, tax year 2028; EITC claims from the Department of Taxation, tax year 2024; credit totals from the Department of Taxation&rsquo;s Tax Credits Claimed report, tax year 2023.</p>
+            <p class="tfc-p27-source">Estimates: Hawai&#699;i Appleseed estimate, Census-Forecaster tax model, tax year 2028; ITEP, December 2026 (2027 incomes); EITC claims from the Department of Taxation, tax year 2024; credit totals from the Department of Taxation&rsquo;s Tax Credits Claimed report, tax year 2023.</p>
         </li>
 
     </ol>
