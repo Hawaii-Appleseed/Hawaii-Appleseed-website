@@ -260,3 +260,11 @@ pipeline, so stop at the first one that shows a problem:
 5. **Is the published JSON fresh?**
    `curl -s https://hawaii-appleseed.github.io/Hawaii-Appleseed-website/tax-fairness/data/bill-status.json | jq .generatedAt`
 6. **Force a refresh**: `gh workflow run fetch-bill-status.yml`
+
+## Live estimates
+
+`estimates.js` fills any element with a `data-est` attribute inside `[data-est-page]` from
+`data/estimates.json`, so the numbers on a pasted Squarespace page change without a new paste. The number in
+the HTML is the fallback when the file cannot load or lacks a key the page uses. The tax credits page uses it
+(built by `tools/build_priority_pages.py`). `data/estimates.json` is written by a script from the
+Census-Forecaster tax model and ITEP; do not edit it by hand.
