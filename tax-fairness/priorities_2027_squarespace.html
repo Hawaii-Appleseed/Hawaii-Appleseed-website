@@ -148,10 +148,6 @@
 .tfc-p27-body li { margin: 0 0 8px; }
 .tfc-p27-body > :last-child { margin-bottom: 0; }
 .tfc-p27-setup { margin: 0 0 20px !important; font-size: 1.08rem !important; line-height: 1.55; }
-.tfc-p27-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 0 0 20px; }
-.tfc-p27-stat { background: #fff; border: 1px solid var(--tfc-line); border-top: 3px solid var(--tfc-blue); border-radius: 6px; padding: 12px 14px; }
-.tfc-p27-stat b { display: block; font-family: var(--heading-font-font-family), sans-serif; font-weight: 700; font-size: 1.7rem; line-height: 1.1; color: var(--tfc-blue); }
-.tfc-p27-stat span { display: block; margin-top: 4px; font-size: .88rem; line-height: 1.35; color: var(--tfc-muted); }
 .tfc-p27 a.tfc-p27-more { display: inline-block; margin-top: 18px; font-weight: 700; font-size: .98rem; color: #2f62a3; text-decoration: none; }
 .tfc-p27 a.tfc-p27-more:hover, .tfc-p27 a.tfc-p27-more:focus-visible { text-decoration: underline; }
 /* Source line runs the full width of the card, under a hairline. */
@@ -172,8 +168,6 @@
 .tfc-p27-item--families { background: var(--tfc-sand); border-color: var(--tfc-sand-line); }
 .tfc-p27-item--families .tfc-p27-num { background: var(--tfc-sand-ink); }
 .tfc-p27-item--families .tfc-p27-figure { color: var(--tfc-sand-ink); }
-.tfc-p27-item--families .tfc-p27-stat { border-color: var(--tfc-sand-line); border-top-color: var(--tfc-sand-ink); }
-.tfc-p27-item--families .tfc-p27-stat b { color: var(--tfc-sand-ink); }
 .tfc-p27 .tfc-p27-item--families a.tfc-p27-more { color: var(--tfc-sand-ink); }
 .tfc-p27 .tfc-p27-item--families .tfc-p27-source { border-top-color: var(--tfc-sand-line); }
 
@@ -239,7 +233,50 @@ body:not(.sqs-is-page-editing) .fe-block:has(.tfc-p27) { grid-row: 1 / 2 !import
     .tfc-p27-fact { grid-template-columns: minmax(0, 1fr); }
     .tfc-p27-fact-thumb { max-width: 160px; }
     .tfc-p27 .tfc-p27-fact h2 { font-size: 1.2rem; margin-bottom: 14px; }
-    .tfc-p27-stats { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+}
+
+/* ---------- Number tiles, the 14% panel and the credit mix (Dec 2026, option C1) ---------- */
+.tfc-p27-item { --ac: var(--tfc-blue); --ln: #cfdcec; --tint: #e6eefa; --deep: var(--tfc-navy); }
+.tfc-p27-item--families { --ac: var(--tfc-sand-ink); --ln: #e2cfa6; --tint: #f3e2bd; --deep: #5f3f0c; }
+.tfc-p27 .tfc-p27-figure { font-size: clamp(2.5rem, 4.6cqi, 3.3rem); line-height: 1; letter-spacing: -.025em; }
+.tfc-p27 .tfc-p27-figure-label { margin-top: 10px; font-size: 1.08rem; font-weight: 600; color: var(--tfc-navy); }
+.tfc-p27-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0 0 24px; }
+.tfc-p27-tile { padding: 22px 22px 24px; border-radius: 10px; }
+.tfc-p27-tile-n { display: block; font-family: var(--heading-font-font-family), sans-serif; font-weight: 700; font-size: clamp(2.1rem, 3.8cqi, 2.7rem); line-height: 1; letter-spacing: -.025em; white-space: nowrap; color: var(--ac); }
+.tfc-p27 .tfc-p27-tile p, .tfc-p27 .tfc-p27-share p { margin: 10px 0 0; font-size: .98rem; line-height: 1.4; color: #3d4658; }
+.tfc-p27-tile strong, .tfc-p27-share strong { font-weight: 700; color: var(--tfc-navy); }
+.tfc-p27-tile--solid { background: var(--ac); }
+.tfc-p27-tile--solid .tfc-p27-tile-n, .tfc-p27-tile--solid strong { color: #fff; }
+.tfc-p27 .tfc-p27-tile--solid p { color: rgba(255, 255, 255, .94); }
+.tfc-p27-tile--tint { background: var(--tint); }
+.tfc-p27-tile--tint .tfc-p27-tile-n { color: var(--deep); }
+.tfc-p27-tiles + .tfc-p27-share { margin-top: -12px; }
+.tfc-p27-share { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 28px; align-items: center; margin: 0 0 24px; padding: 22px 24px; border-radius: 10px; background: #fff; }
+.tfc-p27-share .tfc-p27-tile-n { align-self: end; font-size: 3.8rem; }
+.tfc-p27-share > div:nth-child(2) { grid-column: 1; align-self: start; }
+.tfc-p27 .tfc-p27-share a { display: inline-block; margin-top: 8px; font-size: .95rem; font-weight: 700; text-decoration: underline; color: var(--ac); }
+.tfc-p27-dots { grid-column: 2; grid-row: 1 / 3; display: grid; grid-template-columns: repeat(10, 11px); gap: 4px; }
+.tfc-p27-dots i { height: 11px; border-radius: 2px; background: #ecdcb9; }
+.tfc-p27-dots i.on { background: var(--ac); }
+.tfc-p27-mix { margin: 0 0 20px; }
+.tfc-p27 .tfc-p27-mix-h { margin: 0 0 8px; color: var(--tfc-navy); }
+.tfc-p27-mix-bar { display: flex; gap: 3px; height: 16px; }
+.tfc-p27-mix-bar i { border-radius: 3px; }
+.tfc-p27-mix-a { background: #5f3f0c; } .tfc-p27-mix-b { background: #b27a22; } .tfc-p27-mix-c { background: #dcb873; }
+.tfc-p27 .tfc-p27-mix-key { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 10px 0 0; padding: 0; list-style: none; font-size: .92rem; }
+.tfc-p27 .tfc-p27-mix-key li { margin: 0; }
+.tfc-p27-mix-key i { display: inline-block; width: 10px; height: 10px; margin-right: 7px; border-radius: 50%; }
+.tfc-p27 .tfc-p27-split--est { max-width: none; margin-top: 20px; padding-top: 16px; border-top-color: var(--ln); }
+.tfc-p27-split--est > div + div { border-left-color: var(--ln); }
+.tfc-p27-split--est b { font-size: 1.55rem; letter-spacing: -.02em; color: var(--ac); }
+.tfc-p27-split--est strong { display: block; margin-top: 8px; font-size: .95rem; line-height: 1.35; color: var(--tfc-navy); }
+.tfc-p27-split--est em, .tfc-p27-split--est i { font-style: normal; }
+.tfc-p27-split--est em { display: block; font-size: .88rem; line-height: 1.35; color: var(--tfc-muted); }
+.tfc-p27-split--est + .tfc-p27-figure-note { margin-top: 14px; font-size: .9rem; }
+@container (max-width: 520px) {
+    .tfc-p27-tiles, .tfc-p27-share { grid-template-columns: minmax(0, 1fr); }
+    .tfc-p27-share { gap: 12px; }
+    .tfc-p27-dots { grid-column: 1; grid-row: auto; }
 }
 </style>
 
@@ -265,10 +302,7 @@ body:not(.sqs-is-page-editing) .fe-block:has(.tfc-p27) { grid-row: 1 / 2 !import
             </div>
             <div class="tfc-p27-body">
                 <p class="tfc-p27-setup">The conveyance tax is paid when real estate changes hands. Its rates haven&rsquo;t changed since 2009, and none of its revenue goes to the Department of Hawaiian Home Lands (DHHL).</p>
-                <div class="tfc-p27-stats">
-                    <div class="tfc-p27-stat"><b>29,589</b><span>applicants on DHHL&rsquo;s homestead waitlist (Nov. 2025)</span></div>
-                    <div class="tfc-p27-stat"><b>$303M</b><span>total conveyance tax revenue by FY2031 under the House proposal</span></div>
-                </div>
+                <div class="tfc-p27-tiles"><div class="tfc-p27-tile tfc-p27-tile--solid"><b class="tfc-p27-tile-n">29,589</b><p><strong>applicants waiting</strong> for a DHHL homestead (Nov. 2025)</p></div><div class="tfc-p27-tile tfc-p27-tile--tint"><b class="tfc-p27-tile-n">$303M</b><p><strong>total conveyance tax revenue</strong> by FY2031 under the House proposal</p></div></div>
                 <ul>
                     <li><strong>Ask more of high-value and investment property sales</strong>, while protecting local families buying a home to live in.</li>
                     <li><strong>Dedicate the new revenue to DHHL</strong>, so the trust can build homes for its beneficiaries.</li>
@@ -290,10 +324,7 @@ body:not(.sqs-is-page-editing) .fe-block:has(.tfc-p27) { grid-row: 1 / 2 !import
             </div>
             <div class="tfc-p27-body">
                 <p class="tfc-p27-setup">Wages are taxed at up to 13 percent. Profits from selling stocks, land, and other investments are capped at 7.25 percent.</p>
-                <div class="tfc-p27-stats">
-                    <div class="tfc-p27-stat"><b>92%</b><span>of the revenue from residents would come from the top 1 percent</span></div>
-                    <div class="tfc-p27-stat"><b>5.75 pts</b><span>gap between the top rate on wages and on capital gains</span></div>
-                </div>
+                <div class="tfc-p27-tiles"><div class="tfc-p27-tile tfc-p27-tile--solid"><b class="tfc-p27-tile-n">92%</b><p><strong>from the top 1 percent:</strong> their share of the revenue from residents</p></div><div class="tfc-p27-tile tfc-p27-tile--tint"><b class="tfc-p27-tile-n">5.75 pts</b><p><strong>between wages and capital gains,</strong> comparing the top tax rates</p></div></div>
                 <ul>
                     <li>A 9% cap on capital gains would raise <strong>$56 million or more</strong> (central estimate $67 million): $48 million from residents (range $42M&ndash;$53M) and $19 million from nonresidents (range $14M&ndash;$28M).</li>
                     <li>Most local families would pay nothing more.</li>
@@ -314,21 +345,19 @@ body:not(.sqs-is-page-editing) .fe-block:has(.tfc-p27) { grid-row: 1 / 2 !import
                 <p class="tfc-p27-ask">Extend the earned income and food/excise tax credits before they expire, and protect the child and dependent care tax credit.</p>
                 <div class="tfc-p27-figure">$83M&ndash;$94M<span class="tfc-p27-star" aria-hidden="true">*</span></div>
                 <p class="tfc-p27-figure-label">that working families would lose in 2028 if the credits expire</p>
-                <p class="tfc-p27-figure-note"><span aria-hidden="true">*</span>Hawai&#699;i Appleseed estimates $83.2M for the three credits below. The Institute on Taxation and Economic Policy (ITEP) estimates $94.2M for the earned income and refundable food/excise credits only. <span class="tfc-p27-why"><a href="https://hawaii-appleseed.github.io/Census-Forecaster/itep-comparison/" target="_blank" rel="noopener" aria-describedby="tfc-p27-why-tip">Why the estimates differ &rarr;</a><span class="tfc-p27-why-tip" id="tfc-p27-why-tip" role="tooltip">Most of the gap is claim rates. Our model assumes the share of eligible families that actually claim each credit, matched to Department of Taxation data (71% of food/excise dollars). ITEP does not state a claim rate, but its figures look like full participation. If every eligible family claimed, our estimate for the two credits would rise to about $91 million at 2027 incomes.</span></span></p>
+                <div class="tfc-p27-split tfc-p27-split--est"><div><b>$83.2M</b><strong>Hawai&#699;i Appleseed</strong><em>All three credits</em></div><div><b>$94.2M</b><strong>ITEP</strong><em><i aria-hidden="true">*</i>EITC and food/excise only</em></div></div>
+                <p class="tfc-p27-figure-note"><span class="tfc-p27-why"><a href="https://hawaii-appleseed.github.io/Census-Forecaster/itep-comparison/" target="_blank" rel="noopener" aria-describedby="tfc-p27-why-tip">Why the estimates differ &rarr;</a><span class="tfc-p27-why-tip" id="tfc-p27-why-tip" role="tooltip">Most of the gap is claim rates. Our model assumes the share of eligible families that actually claim each credit, matched to Department of Taxation data (71% of food/excise dollars). ITEP does not state a claim rate, but its figures look like full participation. If every eligible family claimed, our estimate for the two credits would rise to about $91 million at 2027 incomes.</span></span></p>
                 <a class="tfc-p27-more" href="/tax-credits-2">Read more about working families&rsquo; tax credits &rarr;</a>
             </div>
             <div class="tfc-p27-body">
                 <p class="tfc-p27-setup">Act 163 (2023) doubled the state Earned Income Tax Credit and the refundable food/excise tax credit. Those expansions end after the 2027 tax year unless lawmakers act.</p>
-                <div class="tfc-p27-stats">
-                    <div class="tfc-p27-stat"><b>78,000</b><span>Hawai&#699;i households claim the state EITC each year</span></div>
-                    <div class="tfc-p27-stat"><b>$156M</b><span>claimed through the EITC, food/excise, and child and dependent care credits in 2023</span></div>
-                </div>
+                <div class="tfc-p27-tiles"><div class="tfc-p27-tile tfc-p27-tile--solid"><b class="tfc-p27-tile-n">78,000</b><p><strong>Hawai&#699;i households</strong> claim the state EITC each year</p></div><div class="tfc-p27-tile tfc-p27-tile--tint"><b class="tfc-p27-tile-n">$156M</b><p><strong>claimed in 2023</strong> through the EITC, food/excise, and child and dependent care credits</p></div></div><div class="tfc-p27-share"><b class="tfc-p27-tile-n">14%</b><div><p><strong>of the loss would fall on Native Hawaiian and Pacific Islander filers,</strong> who are 9.5% of tax returns.</p><a href="/tax-credits-2#tfc-pp-race">See who loses, by race and ethnicity &rarr;</a></div><div class="tfc-p27-dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+                <div class="tfc-p27-mix"><p class="tfc-p27-mix-h"><strong>Where the $83.2M comes from</strong></p><div class="tfc-p27-mix-bar"><i class="tfc-p27-mix-a" style="flex:40.3"></i><i class="tfc-p27-mix-b" style="flex:33.6"></i><i class="tfc-p27-mix-c" style="flex:9.2"></i></div><ul class="tfc-p27-mix-key"><li><i class="tfc-p27-mix-a"></i>Earned income <b>$40.3M</b></li><li><i class="tfc-p27-mix-b"></i>Food/excise <b>$33.6M</b></li><li><i class="tfc-p27-mix-c"></i>Child and dependent care <b>$9.2M</b></li></ul></div>
                 <ul>
-                    <li>Earned Income Tax Credit <strong>$40.3M</strong>, food/excise credit <strong>$33.6M</strong>, and child and dependent care credit <strong>$9.2M</strong>.</li>
                     <li>The <strong>child and dependent care tax credit</strong> also helps working parents with the cost of childcare: about 16,300 claimants, and an average loss of $1,031 for each household that would lose it.</li>
                 </ul>
             </div>
-            <p class="tfc-p27-source">Estimates: Hawai&#699;i Appleseed estimate, Census-Forecaster tax model, tax year 2028; ITEP, December 2026 (2027 incomes); EITC claims from the Department of Taxation, tax year 2024; credit totals from the Department of Taxation&rsquo;s Tax Credits Claimed report, tax year 2023.</p>
+            <p class="tfc-p27-source">Estimates: Hawai&#699;i Appleseed estimate, Census-Forecaster tax model, tax year 2028; Institute on Taxation and Economic Policy (ITEP), December 2026 (2027 incomes), including the breakdown by race and ethnicity, which covers the earned income and food/excise credits only; EITC claims from the Department of Taxation, tax year 2024; credit totals from the Department of Taxation&rsquo;s Tax Credits Claimed report, tax year 2023.</p>
         </li>
 
     </ol>
