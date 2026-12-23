@@ -1,9 +1,23 @@
 # Generates the three 2027 priority page files (capital_gains / tax_credits / conveyance_tax _squarespace.html).
 # Run: python3 tax-fairness/tools/build_priority_pages.py   Then paste each output file into its page's Code Block.
+import json
 import sys
 import os
 import re
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..") + os.sep
+
+# ---- live estimates (tax credits page). The numbers come from data/estimates.json, written by the numbers
+# registry on the Mac mini, never typed here. They are built into the HTML as the fallback, and estimates.js
+# refreshes them in the browser, so a new estimate needs no new paste.
+EST = json.load(open(OUT + "data/estimates.json", encoding="utf-8"))["pages"]["tax-credits"]
+EST_JS = "https://hawaii-appleseed.github.io/Hawaii-Appleseed-website/tax-fairness/estimates.js"
+
+def E(key):
+    return f'<span data-est="{key}">{EST["text"][key]}</span>'
+
+def est_title(tpl):
+    """title="..." whose {key}s follow the estimates."""
+    return f'title="{tpl.format(**EST["text"])}" data-est-title="{tpl}"'
 
 CSS = """<style>
 .tfc-pp {
@@ -535,7 +549,7 @@ OTHERS = {
  "cv": ("/conveyance-tax", "Increase the Tax on Luxury Homes"),
 }
 
-def page(key, n, head_comment, title, ask, lede, stats, sections, cta_h, cta_p, root_cls=""):
+def page(key, n, head_comment, title, ask, lede, stats, sections, cta_h, cta_p, root_cls="", est_page=""):
     others = "".join(f'<a class="tfc-pp-more-card" href="{OTHERS[k][0]}"><span>Priority {PRIORITY_NO[k]} of 3</span><b>{OTHERS[k][1]}</b></a>' for k in ("cv","cg","cr") if k != key)
     st = "".join(f'<div class="tfc-pp-stat"><div class="tfc-pp-stat-num">{a}</div><p class="tfc-pp-stat-label">{b}</p>{"".join(x)}</div>' for a,b,*x in stats)
     body = "\n".join(f'    <section class="tfc-pp-section">\n{s}\n    </section>\n' for s in sections)
@@ -543,7 +557,7 @@ def page(key, n, head_comment, title, ask, lede, stats, sections, cta_h, cta_p, 
 
 {CSS}
 
-<div class="tfc-pp{root_cls and " " + root_cls}">
+<div class="tfc-pp{root_cls and " " + root_cls}"{est_page and f' data-est-page="{est_page}"'}>
 
     <header class="tfc-pp-hero">
         <span class="tfc-pp-eyebrow">2027 priority {n} of 3</span>
@@ -573,9 +587,14 @@ def page(key, n, head_comment, title, ask, lede, stats, sections, cta_h, cta_p, 
     </nav>
 
 </div>
-"""
+{est_page and f'<script defer src="{EST_JS}"></script>' + chr(10)}"""
 
 def sec(h, inner): return f"        <h2>{h}</h2>\n{inner}"
+
+def hb_est(lbl, sub, size, val, hi=False, tip=""):
+    """hb() with a live width, value and tooltip."""
+    return (f'<div class="tfc-pp-hb{" hi" if hi else ""}" {est_title(tip)}><span class="tfc-pp-hb-lbl">{lbl}<small>{sub}</small></span>'
+            f'<span class="tfc-pp-track"><i data-est-w="{size}" style="width:{EST["size"][size]}%"></i></span><b>{E(val)}</b></div>')
 
 def hb(lbl, sub, pct, val, hi=False, tip=""):
     s = f"<small>{sub}</small>" if sub else ""
@@ -658,69 +677,65 @@ cg = page("cg", 2,
  root_cls="tfc-pp-ch tfc-pp-cg")
 
 
-CR_AMTS = [("Earned Income Tax Credit", 40.3), ("Food/excise tax credit", 33.6), ("Child and dependent care tax credit", 9.2)]
-CR_SEG = ('<div class="tfc-pp-seg" aria-hidden="true">' + "".join(f'<i style="flex:{v}"></i>' for _, v in CR_AMTS) + '</div>'
-          '<ul class="tfc-pp-seg-key">' + "".join(f'<li><b></b>{n} <em>${v}M</em></li>' for n, v in CR_AMTS) + '</ul>')
+CR_AMTS = [("Earned Income Tax Credit", "eitc"), ("Food/excise tax credit", "food"), ("Child and dependent care tax credit", "cdcc")]
+CR_SEG = ('<div class="tfc-pp-seg" aria-hidden="true">' + "".join(f'<i data-est-flex="{k}_seg" style="flex:{EST["size"][k + "_seg"]}"></i>' for _, k in CR_AMTS) + '</div>'
+          '<ul class="tfc-pp-seg-key">' + "".join(f'<li><b></b>{n} <em>{E(k + "_total")}</em></li>' for n, k in CR_AMTS) + '</ul>')
 
 CR_FIG0 = fig("What each credit is worth",
   "Cost of keeping the expansions in tax year 2028, in millions of dollars.",
   table(["Credit","Households losing","Average loss per household that loses it","Total in 2028"],
-   [["Earned Income Tax Credit","13%","$618",f"${CR_AMTS[0][1]}M"],
-    ["Food/excise tax credit","34%","$200",f"${CR_AMTS[1][1]}M"],
-    ["Child and dependent care tax credit<small>about 16,300 claimants</small>","2%","$1,031",f"${CR_AMTS[2][1]}M"]],
-   hi=0, total=["All three","38%","$439","$83.2M"], cls="hide2"),
-  "Source: Hawai&#699;i Appleseed estimate, Census-Forecaster tax model, tax year 2028.")
+   [["Earned Income Tax Credit",E("eitc_pct"),E("eitc_avg"),E("eitc_total")],
+    ["Food/excise tax credit",E("food_pct"),E("food_avg"),E("food_total")],
+    [f"Child and dependent care tax credit<small>about {E('cdcc_claimants')} claimants</small>",E("cdcc_pct"),E("cdcc_avg"),E("cdcc_total")]],
+   hi=0, total=["All three",E("all_pct"),E("all_avg"),E("all_total")], cls="hide2"),
+  "Amounts may not add to the total because of rounding. Source: Hawai&#699;i Appleseed estimate, Census-Forecaster tax model, tax year 2028.")
 CR_FIG1 = fig("The lowest-income families lose the most",
-  "Average loss per household in 2028 if the three credits expire, by household income group. Three in four households in the lowest-income fifth would be affected, losing $396 on average.",
-  hb("Lowest 20%","income under $44,700",100,"$301",True,"Lowest 20%: $301 average, 76% of households lose")
-  + hb("Second 20%","$44,700&ndash;$83,200",59.8,"$180",False,"Second 20%: $180")
-  + hb("Middle 20%","$83,300&ndash;$130,400",40.4,"$122",False,"Middle 20%: $122")
-  + hb("Fourth 20%","$130,400&ndash;$203,800",38.5,"$116",False,"Fourth 20%: $116")
-  + hb("Top 20%","over $203,900",41.5,"$125",False,"Top 20%: $125"),
+  f"Average loss per household in 2028 if the three credits expire, by household income group. In the lowest-income fifth, {E('q1_pct')} of households would be affected, losing {E('q1_loser')} on average.",
+  hb_est("Lowest 20%",f"income under {E('q2_lo')}","q1_bar","q1_avg",True,"Lowest 20%: {q1_avg} average, {q1_pct} of households lose")
+  + hb_est("Second 20%",f"{E('q2_lo')}&ndash;{E('q2_hi')}","q2_bar","q2_avg",False,"Second 20%: {q2_avg}")
+  + hb_est("Middle 20%",f"{E('q3_lo')}&ndash;{E('q3_hi')}","q3_bar","q3_avg",False,"Middle 20%: {q3_avg}")
+  + hb_est("Fourth 20%",f"{E('q4_lo')}&ndash;{E('q4_hi')}","q4_bar","q4_avg",False,"Fourth 20%: {q4_avg}")
+  + hb_est("Top 20%",f"over {E('q5_lo')}","q5_bar","q5_avg",False,"Top 20%: {q5_avg}"),
   "Average across all households in each group, including those who do not claim the credits. Source: Hawai&#699;i Appleseed tax model, tax year 2028.")
 CR_FIG2 = fig("Single parents take the biggest hit",
   "Loss in 2028 if the three credits expire, by family type.",
   table(["Family type","Households","Households losing","Average loss per household","Total loss"],
-   [["Single parent","63,900","67%","$526","$33.6M"],
-    ["Couple with children","110,300","40%","$312","$34.4M"],
-    ["Single, no children","185,200","37%","$48","$8.9M"],
-    ["Couple, no children","133,800","25%","$47","$6.2M"]],
-   hi=0, total=["All households","493,000","","","$83.2M"], cls="hide2"),
+   [[n] + [E(f"{k}_{c}") for c in ("n","pct","avg","total")] for n, k in
+    (("Single parent","sp"),("Couple with children","ck"),("Single, no children","s"),("Couple, no children","c"))],
+   hi=0, total=["All households",E("hh_n"),"","",E("all_total")], cls="hide2"),
   "Source: same model as above.")
 
 WHY_URL = "https://hawaii-appleseed.github.io/Census-Forecaster/itep-comparison/"
 WHY_TIP = ("Most of the gap is claim rates. Our model assumes the share of eligible families that actually claim each credit, "
-           "matched to Department of Taxation data (71% of food/excise dollars). ITEP does not state a claim rate, but its figures look like "
-           "full participation. If every eligible family claimed, our estimate for the two credits would rise to about $91 million at 2027 incomes.")
+           f"matched to Department of Taxation data ({E('food_claim_rate')} of food/excise dollars). ITEP does not state a claim rate, but its figures look like "
+           f"full participation. If every eligible family claimed, our estimate for the two credits would rise to about {E('two_2027_full')} at 2027 incomes.")
 def why(i):
     return (f'<span class="tfc-pp-why"><a href="{WHY_URL}" target="_blank" rel="noopener" aria-describedby="tfc-pp-why-{i}">Why the estimates differ &rarr;</a>'
             f'<span class="tfc-pp-why-tip" id="tfc-pp-why-{i}" role="tooltip">{WHY_TIP}</span></span>')
-CR_NOTE = ('<p class="tfc-pp-stat-note"><span aria-hidden="true">*</span>Estimates range from $83.2 million (Hawai&#699;i Appleseed, the three credits above, tax year 2028) '
-           'to $94.2 million (Institute on Taxation and Economic Policy, 2027 incomes; earned income and refundable food/excise credits only). '
+CR_NOTE = (f'<p class="tfc-pp-stat-note"><span aria-hidden="true">*</span>Estimates range from {E("low_m1w")} (Hawai&#699;i Appleseed, the three credits above, tax year 2028) '
+           f'to {E("high_m1w")} (Institute on Taxation and Economic Policy, 2027 incomes; earned income and refundable food/excise credits only). '
            'Most of the difference is how many eligible families are assumed to claim the credits. ' + why("note") + '</p>')
 
 CR_FIG_EST = fig("Two estimates of the same loss",
   "Both estimate what working families would lose in the first year after the expansions end. The Hawai&#699;i Appleseed model also counts the child and dependent care credit, which ITEP did not model. On the two credits both modeled, ITEP&rsquo;s estimate is higher.",
   table(["Credit","Hawai&#699;i Appleseed<small>tax year 2028</small>","ITEP<small>2027 incomes</small>"],
-   [["Earned Income Tax Credit","$40.3M","$43.5M"],
-    ["Food/excise tax credit","$33.6M","$50.8M"],
-    ["Those two credits<small>the only ones ITEP modeled</small>","$73.9M","$94.2M"],
-    ["Child and dependent care tax credit","$9.2M","Not modeled"]],
-   hi=2, total=["All three credits","$83.2M","&mdash;"]),
-  "ITEP (the Institute on Taxation and Economic Policy) models 2027 incomes in 2027 dollars and does not project future years. On those same 2027 incomes, our estimate for the two credits is $74.1 million. Sources: Hawai&#699;i Appleseed tax model; ITEP, December 2026. " + why("fig"))
+   [["Earned Income Tax Credit",E("eitc_total"),E("itep_eitc")],
+    ["Food/excise tax credit",E("food_total"),E("itep_food")],
+    ["Those two credits<small>the only ones ITEP modeled</small>",E("two_total"),E("itep_two")],
+    ["Child and dependent care tax credit",E("cdcc_total"),"Not modeled"]],
+   hi=2, total=["All three credits",E("all_total"),"&mdash;"]),
+  f"ITEP (the Institute on Taxation and Economic Policy) models 2027 incomes in 2027 dollars and does not project future years. On those same 2027 incomes, our estimate for the two credits is {E('two_2027')}. Sources: Hawai&#699;i Appleseed tax model; ITEP, December 2026. " + why("fig"))
 
-RACE = [  # label, share of returns, share of EITC loss, share of food/excise loss, avg loss per return (both credits), highlight
- ("Native Hawaiian or Pacific Islander",9.5,16.0,12.3,182,True),("Hispanic (any race)",7.2,10.1,8.0,154,False),
- ("Two or more races",19.5,23.0,20.6,137,False),("Other single race",1.7,1.8,1.5,124,False),
- ("Asian",41.1,34.8,40.4,113,False),("White",21.0,14.2,17.2,93,False)]
-def pair(lbl, ret, e, f, avg, hi):
-    w = lambda v: round(v/45*100,1)
-    row = lambda cls, v: f'<span class="tfc-pp-pair-row"><span class="tfc-pp-track"><i class="{cls}" style="width:{w(v)}%"></i></span><b>{v}%</b></span>'
-    return (f'<div class="tfc-pp-pair{" hi" if hi else ""}" title="{lbl}: {ret}% of tax returns, {e}% of the EITC loss, {f}% of the food/excise loss, ${avg} average loss per return">'
-            f'<span class="tfc-pp-hb-lbl">{lbl}<small>average loss ${avg} per tax return</small></span>'
-            f'<span class="tfc-pp-pair-rows">' + row("ret", ret) + row("eitc", e) + row("food", f) + '</span></div>')
+RACE = [("Native Hawaiian or Pacific Islander","nhpi",True),("Hispanic (any race)","hispanic",False),("Two or more races","multiple",False),
+        ("Other single race","other",False),("Asian","asian",False),("White","white",False)]
+def pair(lbl, k, hi):
+    row = lambda cls, c: f'<span class="tfc-pp-pair-row"><span class="tfc-pp-track"><i class="{cls}" data-est-w="{k}_{c}" style="width:{EST["size"][k + "_" + c]}%"></i></span><b>{E(k + "_" + c)}</b></span>'
+    tip = f"{lbl}: {{{k}_ret}} of tax returns, {{{k}_eitc}} of the EITC loss, {{{k}_food}} of the food/excise loss, {{{k}_avg}} average loss per return"
+    return (f'<div class="tfc-pp-pair{" hi" if hi else ""}" {est_title(tip)}>'
+            f'<span class="tfc-pp-hb-lbl">{lbl}<small>average loss {E(k + "_avg")} per tax return</small></span>'
+            f'<span class="tfc-pp-pair-rows">' + row("ret", "ret") + row("eitc", "eitc") + row("food", "food") + '</span></div>')
 CR_FIG_RACE = fig("Native Hawaiian and Pacific Islander filers would lose the most",
-  "ITEP&rsquo;s estimate of who would lose if the expansions end, using 2027 incomes. Native Hawaiian and Pacific Islander filers are 9.5% of tax returns but would bear 16% of the earned income credit loss and 12% of the food/excise credit loss: $182 per return on average, against $123 statewide.",
+  f"ITEP&rsquo;s estimate of who would lose if the expansions end, using 2027 incomes. Native Hawaiian and Pacific Islander filers are {E('nhpi_ret')} of tax returns but would bear {E('nhpi_eitc0')} of the earned income credit loss and {E('nhpi_food0')} of the food/excise credit loss: {E('nhpi_avg')} per return on average, against {E('race_all_avg')} statewide.",
   '<ul class="tfc-pp-legend" aria-hidden="true"><li><span></span>Share of all tax returns</li><li><span class="e"></span>Share of the earned income credit loss</li><li><span class="f"></span>Share of the food/excise credit loss</li></ul>\n'
   + "".join(pair(*r) for r in RACE),
   "Earned income and refundable food/excise credits only; ITEP did not model the child and dependent care credit. Groups are non-Hispanic and one race alone, except Hispanic (any race) and two or more races, so Native Hawaiians who also report another race are counted under two or more races. Source: ITEP, December 2026.").replace('<figure class="tfc-pp-fig"','<figure id="tfc-pp-race" class="tfc-pp-fig"',1)
@@ -731,10 +746,10 @@ cr = page("cr", 3,
      file into that block; the page's newsletter section stays hidden (its form had no storage; the panel
      at the end sends people to /subscribe). Rewritten for the 2027 priority: extend Act 163's expiring
      EITC and food/excise credits. Act 163 (2023) is repealed 12/31/2027 (L 2023, c 163, s 5); HB 2306
-     (2026) did not pass. $83.2M = EITC 40.3 + food/excise 33.6 + CDCTC 9.2, TY2028, Census-Forecaster main c6bf232
-     site/data/working-family-credits/by_credit_ty2028.csv (Nov 25 2026 refresh; replaced the
-     older $76M, which was EITC + food/excise only). HEADLINE IS A RANGE (Dec 2026): $83M = that figure, $94M = ITEP, December 2026 (EITC 43.5 + food/excise 50.8 = 94.2, 2027 incomes, those two credits only; workbook from Miles Trinidad, 26.12.17 HI EITC and Food Credit Analysis.xlsx). Race chart = ITEP Results Master tab, combined block (share of returns col J, share of loss col AK, avg per return col S). Deep-dive link: Census-Forecaster itep-comparison page. CDCTC ~16,300 claimants (revenue_by_year.csv,
-     cdcc_claimants 2028), $1,031 = average loss per household that loses it. 78,000 = DOTAX TY2024 EITC report. The poverty estimate was dropped from this page and from
+     (2026) did not pass. ESTIMATES ARE LIVE (Dec 2026): every element with a data-est attribute is refreshed by
+     tax-fairness/estimates.js from tax-fairness/data/estimates.json; the numbers in this file are the
+     fallback from the day it was built, so a new estimate needs no new paste. Do not type over them.
+     HEADLINE IS A RANGE (Dec 2026): low end = our three-credit total, high end = ITEP, December 2026 (2027 incomes, those two credits only; workbook from Miles Trinidad, 26.12.17 HI EITC and Food Credit Analysis.xlsx). Race chart = ITEP Results Master tab, combined block (share of returns col J, share of loss col AK, avg per return col S). Deep-dive link: Census-Forecaster itep-comparison page. 78,000 = DOTAX TY2024 EITC report. The poverty estimate was dropped from this page and from
      /2027-priorities on request; do not restore it without asking. The CTC ($650,
      ages 0-18) and RxKids note carries over from the previous version of this page. The child and dependent
      care credit sentence in the intro mirrors the Top Three fact sheet's page 1 bullet: no figure and no
@@ -742,7 +757,7 @@ cr = page("cr", 3,
      (Nov 2026, Devin picked it from three mockups, then asked for the other two pages to match): pale-sky hero
      flush under the site header, full-width bands per section (pale-blue timeline, brand-blue ask), cards for
      the figures. Hero is pale sky (#e2eefb) with navy text; Devin picked it over navy, brand blue and a gradient. The three credit amounts
-     (CR_AMTS in tools/build_priority_pages.py) feed the segmented bar and the credits table. The section's own
+     (CR_AMTS in tools/build_priority_pages.py, from the data file) feed the segmented bar and the credits table. The section's own
      top and bottom padding is removed by the CSS at the end so the hero touches the header; its background is
      white. Sections carry tfc-pp-part-* classes (added by the generator) so the CSS does not depend on order.
      Text style (Nov 2026): the site's own fonts only. Devin first picked a serif, then asked whether it fit the
@@ -751,24 +766,24 @@ cr = page("cr", 3,
  "Preserve Working Families&rsquo; Tax Credits",
  "Extend the earned income and food/excise tax credits before they expire.",
  "Two credits that help Hawai&#699;i families afford groceries and other basics are set to shrink after 2027 unless the Legislature acts. The child and dependent care tax credit also helps working parents with the cost of childcare.",
- [("$83M&ndash;$94M<span class=\"tfc-pp-star\" aria-hidden=\"true\">*</span>","that working families would lose in 2028 if the credits expire", CR_SEG, CR_NOTE),("78,000","households claim the state EITC each year",'<div class="tfc-pp-stat-race"><b>14%</b><p>of the loss would fall on Native Hawaiian and Pacific Islander filers, who are 9.5% of tax returns. <a href="#tfc-pp-race">See who loses, by race and ethnicity &darr;</a></p></div>')],
+ [(f"{E('low_m0')}&ndash;{E('high_m0')}<span class=\"tfc-pp-star\" aria-hidden=\"true\">*</span>","that working families would lose in 2028 if the credits expire", CR_SEG, CR_NOTE),("78,000","households claim the state EITC each year",'<div class="tfc-pp-stat-race"><b>' + E("nhpi_both") + '</b><p>of the loss would fall on Native Hawaiian and Pacific Islander filers, who are ' + E("nhpi_ret") + ' of tax returns. <a href="#tfc-pp-race">See who loses, by race and ethnicity &darr;</a></p></div>')],
  [
-  sec("What is at stake", """        <p>In 2023, Act 163 doubled two of Hawai&#699;i&rsquo;s most important credits for working families: the state <strong>Earned Income Tax Credit</strong> (to 40 percent of the federal credit) and the refundable <strong>food/excise tax credit</strong>, which helps offset the general excise tax on groceries and other basics.</p>
+  sec("What is at stake", f"""        <p>In 2023, Act 163 doubled two of Hawai&#699;i&rsquo;s most important credits for working families: the state <strong>Earned Income Tax Credit</strong> (to 40 percent of the federal credit) and the refundable <strong>food/excise tax credit</strong>, which helps offset the general excise tax on groceries and other basics.</p>
         <p>Those expansions end after the 2027 tax year.</p>
-        <p>Our estimate also counts the <strong>child and dependent care tax credit</strong>. About 16,300 households claim it, and a household that would lose it would lose $1,031 on average.</p>"""),
-  sec("The timeline", """        <div class="tfc-pp-tl">
+        <p>Our estimate also counts the <strong>child and dependent care tax credit</strong>. About {E('cdcc_claimants')} households claim it, and a household that would lose it would lose {E('cdcc_avg')} on average.</p>"""),
+  sec("The timeline", f"""        <div class="tfc-pp-tl">
             <ol class="tfc-pp-steps">
                 <li><b>2023</b>Act 163 doubles the EITC and the food/excise credit.</li>
                 <li><b>2026</b>The Legislature does not extend them (HB 2306 did not pass).</li>
                 <li><b>December 31, 2027</b>The expansions are repealed.</li>
-                <li class="end"><b>2028</b>First tax year without them: an estimated $83 million to $94 million less for working families, depending on the estimate.</li>
+                <li class="end"><b>2028</b>First tax year without them: an estimated {E('low_m0w')} to {E('high_m0w')} less for working families, depending on the estimate.</li>
             </ol>
         </div>"""),
   sec("What we are asking for", """        <p>Extend these credits at their current levels, so families do not take a pay cut from the tax code in 2028.</p>""") + "\n    </section>\n" + '    <div class="tfc-pp-figs">\n' + CR_FIG0 + CR_FIG1 + CR_FIG2 + '    </div>\n' + '    <div class="tfc-pp-itep">\n' + CR_FIG_RACE + CR_FIG_EST + '    </div>\n' + '    <section class="tfc-pp-section">\n        <p class="tfc-pp-source">Estimates: Hawai&#699;i Appleseed tax model, tax year 2028; Institute on Taxation and Economic Policy (ITEP), December 2026; EITC claims from the Department of Taxation, tax year 2024.</p>',
   sec("Also on our agenda", """        <p>We also support a refundable state Child Tax Credit of $650 per child aged 0&ndash;18, and RxKids, which would give cash payments to mothers in the first months of a child&rsquo;s life. We will post updates here as those proposals move.</p>"""),
  ],
  "Help us keep these credits", "Sign up and we&rsquo;ll tell you when these bills are moving and when to submit testimony.",
- root_cls="tfc-pp-ch tfc-pp-cr")
+ root_cls="tfc-pp-ch tfc-pp-cr", est_page="tax-credits")
 
 # (the Chapters CSS and section classes for all three pages are applied just before the files are written, below)
 

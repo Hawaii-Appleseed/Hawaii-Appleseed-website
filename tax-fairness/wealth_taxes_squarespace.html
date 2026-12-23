@@ -12,7 +12,9 @@
      hbNumbers/sbNumbers pairs in the option scripts, so keep both formats.
      The session-wide "Bill Status Tracker" table came off after the 2026 session. For 2027,
      restore its markup and CSS from git history; bill-tracker.js still renders it into
-     #bill-status-content whenever that element exists. -->
+     #bill-status-content whenever that element exists.
+     The Act 24 figure is live: estimates.js refreshes every data-est element from
+     data/estimates.json, and the number typed here is the fallback. -->
 
 <style>
 .tfc-container {
@@ -600,19 +602,19 @@
 }
 </style>
 
-<div class="tfc-container">
+<div class="tfc-container" data-est-page="act-24">
 
     <section class="tfc-panel tfc-summary" aria-labelledby="tfc-summary-title">
         <div class="tfc-summary-lead">
             <span class="tfc-status tfc-status--passed">Passed &middot; 2026 session</span>
             <h2 class="tfc-summary-title" id="tfc-summary-title">Stop Tax Cuts for the Wealthy</h2>
             <p class="tfc-summary-bill">SB 3125, signed into law as Act 24 on May 21, 2026</p>
-            <div class="tfc-summary-figure" data-count-to="680">$680 million</div>
-            <p class="tfc-summary-label">estimated savings over the next five years (initial projections)</p>
+            <div class="tfc-summary-figure" data-count-up data-est="total_m0w">$731 million</div>
+            <p class="tfc-summary-label">estimated savings over five years, tax years 2027&ndash;2031</p>
             <a class="tfc-btn sqs-block-button-element--medium sqs-button-element--primary sqs-block-button-element" href="/sb-3125">Read the SB 3125 FAQ</a>
         </div>
         <div class="tfc-summary-body">
-            <p>In total, all of the changes in SB 3125 could save Hawai&#699;i an estimated <strong>$680 million over the next five years</strong> (according to initial projections). This revenue will be crucial for preserving the common goods in our state budget&mdash;priorities like Medicaid and SNAP. Here are a few of the specific provisions in the bill:</p>
+            <p>In total, all of the changes in SB 3125 could save Hawai&#699;i an estimated <strong><span data-est="total_m0w">$731 million</span> over five years</strong> (Hawai&#699;i Appleseed estimate, tax years 2027&ndash;2031). This revenue will be crucial for preserving the common goods in our state budget&mdash;priorities like Medicaid and SNAP. Here are a few of the specific provisions in the bill:</p>
             <ul>
                 <li><strong>Halts planned income tax cuts for the highest-income households.</strong></li>
                 <li><strong>Preserves the income tax cut schedule from Act 46 (2024)</strong> for joint filers under about $350,000 in income, heads of household under about $262,500, and single filers under about $175,000.</li>
@@ -655,7 +657,7 @@
             </div>
         </div>
 
-        <p class="tfc-chart-note">Bars show each bill&rsquo;s estimate during the session. SB 3125 was amended before it passed; the final version (Act 24) is projected to save about $680 million over five years.</p>
+        <p class="tfc-chart-note">Bars show each bill&rsquo;s estimate during the session. SB 3125 was amended before it passed; the final version (Act 24) is projected to save about <span data-est="total_m0w">$731 million</span> over five years.</p>
     </section>
 
     <div class="tfc-grid">
@@ -665,7 +667,7 @@
                 <h3 class="tfc-card-title">Stop Tax Cuts for the Wealthy</h3>
                 <div class="tfc-card-revenue">
                     <span class="tfc-card-revenue-label">Projected savings</span>
-                    <span class="tfc-card-figure">$680M <small>over 5 years (Act 24)</small></span>
+                    <span class="tfc-card-figure"><span data-est="total_m0">$731M</span> <small>over 5 years (Act 24)</small></span>
                 </div>
                 <p class="tfc-card-desc">The State passed huge tax breaks with Act 46 in 2024, and the top 1% of taxpayers would have benefited the most. SB 3125 halts those planned cuts for the highest-income households and adds a new 13% rate on the very top earners.</p>
             </div>
@@ -910,11 +912,12 @@ function switchMillionairesTaxPolicy(policy) {
 
 // Count the headline figure up from $0 the first time it scrolls into view.
 (function () {
-    const figure = document.querySelector('.tfc-summary-figure[data-count-to]');
+    const figure = document.querySelector('.tfc-summary-figure[data-count-up]');
     if (!figure || !('IntersectionObserver' in window)) return;
     if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const end = Number(figure.dataset.countTo);
-    const finalText = figure.textContent;
+    const built = figure.textContent;
+    // estimates.js may swap in a newer figure before or during the count; it leaves it in data-est-value.
+    const finalText = function () { return figure.dataset.estValue || built; };
     const observer = new IntersectionObserver(function (entries) {
         if (!entries[0].isIntersecting) return;
         observer.disconnect();
@@ -924,7 +927,7 @@ function switchMillionairesTaxPolicy(policy) {
             // precede it, which made the first value negative ("$-2 million").
             if (start === null) start = now;
             const p = Math.min((now - start) / 1200, 1);
-            figure.textContent = p < 1 ? '$' + Math.round(end * (1 - Math.pow(1 - p, 3))) + ' million' : finalText;
+            figure.textContent = p < 1 ? '$' + Math.round(parseInt(finalText().replace(/\D/g, ''), 10) * (1 - Math.pow(1 - p, 3))) + ' million' : finalText();
             if (p < 1) requestAnimationFrame(step);
         };
         requestAnimationFrame(step);
@@ -932,3 +935,4 @@ function switchMillionairesTaxPolicy(policy) {
     observer.observe(figure);
 })();
 </script>
+<script defer src="https://hawaii-appleseed.github.io/Hawaii-Appleseed-website/tax-fairness/estimates.js"></script>
