@@ -5,12 +5,16 @@
   "act-24": {
    "text": {
     "total_m0": "$865M",
-    "total_m0w": "$865 million"
+    "total_m0w": "$865 million",
+    "low_m0w": "$649 million",
+    "high_m0w": "$1,139 million"
    },
    "size": {},
    "raw": {
     "total_m0": 864.6,
-    "total_m0w": 864.6
+    "total_m0w": 864.6,
+    "low_m0w": 649.3,
+    "high_m0w": 1138.7
    }
   },
   "tax-credits": {
