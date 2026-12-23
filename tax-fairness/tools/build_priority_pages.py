@@ -1,23 +1,31 @@
 # Generates the three 2027 priority page files (capital_gains / tax_credits / conveyance_tax _squarespace.html).
 # Run: python3 tax-fairness/tools/build_priority_pages.py   Then paste each output file into its page's Code Block.
+import html
 import json
 import sys
 import os
 import re
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..") + os.sep
 
-# ---- live estimates (tax credits page). The numbers come from data/estimates.json, written by the numbers
+# ---- live estimates (all three pages). The numbers come from data/estimates.json, written by the numbers
 # registry on the Mac mini, never typed here. They are built into the HTML as the fallback, and estimates.js
 # refreshes them in the browser, so a new estimate needs no new paste.
-EST = json.load(open(OUT + "data/estimates.json", encoding="utf-8"))["pages"]["tax-credits"]
+PAGES = json.load(open(OUT + "data/estimates.json", encoding="utf-8"))["pages"]
+EST, CG, CV = PAGES["tax-credits"], PAGES["capital-gains"], PAGES["conveyance"]
 EST_JS = "https://hawaii-appleseed.github.io/Hawaii-Appleseed-website/tax-fairness/estimates.js"
 
-def E(key):
-    return f'<span data-est="{key}">{EST["text"][key]}</span>'
+def E(key, est=EST):
+    # <bdi> where the page styles bare spans inside its figures, which would restyle the number
+    tag = "span" if est is EST else "bdi"
+    return f'<{tag} data-est="{key}">{html.escape(est["text"][key])}</{tag}>'
 
-def est_title(tpl):
+def est_title(tpl, est=EST):
     """title="..." whose {key}s follow the estimates."""
-    return f'title="{tpl.format(**EST["text"])}" data-est-title="{tpl}"'
+    return f'title="{html.escape(tpl.format(**est["text"]))}" data-est-title="{tpl}"'
+
+def fill(tpl, est):
+    """{{key}} in a template becomes that estimate, live."""
+    return re.sub(r"\{\{(\w+)\}\}", lambda m: E(m.group(1), est), tpl)
 
 CSS = """<style>
 .tfc-pp {
@@ -591,15 +599,10 @@ def page(key, n, head_comment, title, ask, lede, stats, sections, cta_h, cta_p, 
 
 def sec(h, inner): return f"        <h2>{h}</h2>\n{inner}"
 
-def hb_est(lbl, sub, size, val, hi=False, tip=""):
+def hb_est(lbl, sub, size, val, hi=False, tip="", est=EST):
     """hb() with a live width, value and tooltip."""
-    return (f'<div class="tfc-pp-hb{" hi" if hi else ""}" {est_title(tip)}><span class="tfc-pp-hb-lbl">{lbl}<small>{sub}</small></span>'
-            f'<span class="tfc-pp-track"><i data-est-w="{size}" style="width:{EST["size"][size]}%"></i></span><b>{E(val)}</b></div>')
-
-def hb(lbl, sub, pct, val, hi=False, tip=""):
-    s = f"<small>{sub}</small>" if sub else ""
-    return (f'<div class="tfc-pp-hb{" hi" if hi else ""}" title="{tip}"><span class="tfc-pp-hb-lbl">{lbl}{s}</span>'
-            f'<span class="tfc-pp-track"><i style="width:{pct}%"></i></span><b>{val}</b></div>')
+    return (f'<div class="tfc-pp-hb{" hi" if hi else ""}" {est_title(tip, est)}><span class="tfc-pp-hb-lbl">{lbl}<small>{sub}</small></span>'
+            f'<span class="tfc-pp-track"><i data-est-w="{size}" style="width:{est["size"][size]}%"></i></span><b>{E(val, est)}</b></div>')
 
 def fig(title, sub, inner, note=""):
     n = f'<p class="tfc-pp-fig-note">{note}</p>' if note else ""
@@ -615,31 +618,35 @@ def table(head, rows, hi=0, total=None, cls=''):
     return f'<div class="tfc-pp-tablewrap"><table class="tfc-pp-table {cls}"><thead><tr>{th}</tr></thead><tbody>{tr}</tbody></table></div>'
 
 
+def cg_bar(lbl, sub, key, hi=False):
+    return hb_est(lbl, fill(sub, CG), key + "_share", key + "_share", hi, f"{lbl}: {{{key}_share}}", CG)
+
 CG_FIG1 = fig("The 7.25% rate mostly benefits the top 1 percent",
   "Share of the new tax if gains were taxed like wages. Hawai&#699;i resident households ranked by taxable income, tax year 2027.",
-  hb("Top 1%","income over $656,000",92.3,"92.3%",True,"Top 1%: 92.3%")
-  + hb("Next 4%","$373,000&ndash;$656,000",6.9,"6.9%",False,"Next 4%: 6.9%")
-  + hb("Next 15%","$204,000&ndash;$372,000",0.8,"0.8%",False,"Next 15%: 0.8%")
-  + hb("Bottom 80%","income under $204,000",0.04,"&lt;0.1%",False,"Bottom 80%: under 0.1%"),
+  cg_bar("Top 1%", "income over {{top1_lo}}", "top1", True)
+  + cg_bar("Next 4%", "{{next4_lo}}&ndash;{{next4_hi}}", "next4")
+  + cg_bar("Next 15%", "{{next15_lo}}&ndash;{{next15_hi}}", "next15")
+  + cg_bar("Bottom 80%", "income under {{fourth20_hi}}", "bottom80"),
   "Source: Hawai&#699;i Appleseed estimate, Census-Forecaster tax model, Act 24 brackets, tax year 2027, residents only, with a realization response.")
 CG_FIG2 = fig("Where the new tax would fall",
   "Taxing capital gains like ordinary income, by resident household income group, tax year 2027. Nonresidents are shown in the table above.",
-  table(["Household group","Average new tax per household","Households paying more","Total new revenue"],
-   [["Top 1%<small>over $656,000</small>","$24,320","99%","$120.1M"],
-    ["Next 4%<small>$373,000&ndash;$656,000</small>","$454","86%","$9.0M"],
-    ["Next 15%<small>$204,000&ndash;$372,000</small>","$14","26%","$1.1M"],
-    ["Next 20%<small>$130,000&ndash;$204,000</small>","under $1","9%","&lt;$0.1M"],
-    ["Bottom 60%<small>under $130,000</small>","$0","0%","$0"]],
-   hi=0, total=["All resident households","","","$130M"], cls="hide3"),
+  fill(table(["Household group","Average new tax per household","Households paying more","Total new revenue"],
+   [["Top 1%<small>over {{top1_lo}}</small>","{{top1_avg}}","{{top1_up}}","{{top1_total}}"],
+    ["Next 4%<small>{{next4_lo}}&ndash;{{next4_hi}}</small>","{{next4_avg}}","{{next4_up}}","{{next4_total}}"],
+    ["Next 15%<small>{{next15_lo}}&ndash;{{next15_hi}}</small>","{{next15_avg}}","{{next15_up}}","{{next15_total}}"],
+    ["Next 20%<small>{{fourth20_lo}}&ndash;{{fourth20_hi}}</small>","{{fourth20_avg}}","{{fourth20_up}}","{{fourth20_total}}"],
+    ["Bottom 60%<small>under {{fourth20_lo}}</small>","$0","0%","$0"]],     # the registry checks that this stays true
+   hi=0, total=["All resident households","","","{{ord_res_central}}"], cls="hide3"), CG),
   "Averages are across every household in the group, including those who owe nothing more. Income is taxable income. Source: same model as above.")
 
+def cg_range(k): return "{{%s_central}}<small>{{%s_low}}&ndash;{{%s_high}}</small>" % (k, k, k)
 CG_FIG0 = fig("Two ways to raise revenue from capital gains",
   "Estimated new revenue in tax year 2027 under Act 24&rsquo;s brackets, accounting for fewer gains being realized at a higher rate, in millions of dollars. The small figures are the range with lower or higher gains.",
-  table(["Option","Residents","Nonresidents","Total"],
-   [["Taxing gains at ordinary rates","$130M<small>$112.7M&ndash;$143M</small>","$49M<small>$37M&ndash;$76M</small>","$179M<small>$149M&ndash;$219M</small>"],
-    ["9% cap on capital gains","$48M<small>$42M&ndash;$53M</small>","$19M<small>$14M&ndash;$28M</small>","$67M<small>$56M&ndash;$82M</small>"]],
-   hi=0),
-  "These are Hawai&#699;i Appleseed&rsquo;s own estimates from our Census-Forecaster tax model, not Department of Taxation or Legislature figures. Nonresidents are people who sell Hawai&#699;i property or hold Hawai&#699;i business interests while living elsewhere. The ranges reflect how large gains turn out to be: for residents, Hawai&#699;i&rsquo;s share of the nation&rsquo;s gains from 2018 to 2023, leaving out a one-time spike in 2019; for nonresidents, the level of their property sales. In later years the totals are $173M (2028&ndash;2030) and $177M (2031) at ordinary rates, and $64M&ndash;$66M with a 9% cap. The figures are higher than earlier versions because the model now uses the Congressional Budget Office&rsquo;s February 2026 capital-gains forecast. Source: Hawai&#699;i Appleseed estimate, Census-Forecaster tax model.")
+  fill(table(["Option","Residents","Nonresidents","Total"],
+   [["Taxing gains at ordinary rates","{{ord_res_central}}<small>{{ord_res_low1}}&ndash;{{ord_res_high}}</small>",cg_range("ord_non"),cg_range("ord_all")],
+    ["9% cap on capital gains",cg_range("cap_res"),cg_range("cap_non"),cg_range("cap_all")]],
+   hi=0), CG),
+  fill("These are Hawai&#699;i Appleseed&rsquo;s own estimates from our Census-Forecaster tax model, not Department of Taxation or Legislature figures. Nonresidents are people who sell Hawai&#699;i property or hold Hawai&#699;i business interests while living elsewhere. The ranges reflect how large gains turn out to be: for residents, Hawai&#699;i&rsquo;s share of the nation&rsquo;s gains from 2018 to 2023, leaving out a one-time spike in 2019; for nonresidents, the level of their property sales. In later years (2028&ndash;2031) the totals are {{ord_later_min}}&ndash;{{ord_later_max}} at ordinary rates, and {{cap_later_min}}&ndash;{{cap_later_max}} with a 9% cap. The figures are higher than earlier versions because the model now uses the Congressional Budget Office&rsquo;s February 2026 capital-gains forecast. Source: Hawai&#699;i Appleseed estimate, Census-Forecaster tax model.", CG))
 
 # ---------- Capital gains ----------
 cg = page("cg", 2,
@@ -654,11 +661,12 @@ cg = page("cg", 2,
      ($56M-$82M). Resident range = Hawaii's share of national gains in TY2022 (low) to TY2018 (high),
      TY2019 left out as an outlier; later years ordinary $173M (2028-30), $177M (2031), cap $64-66M. Residents-only
      distribution (table/chart): $130M, top 1% = 92.3%. Higher than earlier versions because the model
-     now uses CBO's Feb 2026 capital-gains forecast. Stat-card split under $149M+: $112.7M+ residents + $36.7M+ nonresidents (unrounded lows $112.68M + $36.71M = $149.38M; one decimal so the parts match the total without rounding either down).""",
+     now uses CBO's Feb 2026 capital-gains forecast. Stat-card split under $149M+: $112.7M+ residents + $36.7M+ nonresidents (unrounded lows $112.68M + $36.71M = $149.38M; one decimal so the parts match the total without rounding either down).
+     LIVE: every estimate is a data-est element refreshed by estimates.js; the values above are a dated record.""",
  "Tax Profits Like Paychecks",
  "Tax capital gains at the same rates as ordinary income.",
  "Hawai&#699;i taxes a nurse&rsquo;s paycheck at higher rates than a investor&rsquo;s profit from selling stock or land. We want to close that gap.".replace("a investor","an investor"),
- [("$149M+","estimated new revenue in 2027 from taxing gains at ordinary rates",'<div class="tfc-pp-split"><div><b>$112.7M+</b><span>Residents</span></div><div><b>$36.7M+</b><span>Nonresidents</span></div></div>','<p class="tfc-pp-split-note">Central estimate $179M, up to $219M</p>'),("92%","of the revenue from residents would come from the top 1 percent of households"),("5.75 pts","gap between the top income tax rate on wages (13%) and the capital gains rate (7.25%), up from 3.75 points")],
+ [(fill("{{ord_all_low}}+", CG),"estimated new revenue in 2027 from taxing gains at ordinary rates",fill('<div class="tfc-pp-split"><div><b>{{ord_res_low1}}+</b><span>Residents</span></div><div><b>{{ord_non_low1}}+</b><span>Nonresidents</span></div></div>', CG),fill('<p class="tfc-pp-split-note">Central estimate {{ord_all_central}}, up to {{ord_all_high}}</p>', CG)),(E("top1_pct", CG),"of the revenue from residents would come from the top 1 percent of households"),("5.75 pts","gap between the top income tax rate on wages (13%) and the capital gains rate (7.25%), up from 3.75 points")],
  [
   sec("The loophole", """        <p>A nurse or a hotel worker pays Hawai&#699;i&rsquo;s regular income tax rates on every paycheck. But profits from selling stocks, land, and other investments are capped at <strong>7.25 percent</strong>, even for the highest-income households, whose wages are now taxed at up to <strong>13 percent</strong>.</p>
         <ul class="tfc-pp-bars" aria-label="Top rates compared">
@@ -667,14 +675,14 @@ cg = page("cg", 2,
         </ul>
         <p>Act 24 (2026) raised the top rate on wages but left the capital gains rate alone, so the gap between work and wealth grew from 3.75 to 5.75 percentage points.</p>"""),
   sec("What we are asking for", """        <p>Tax capital gains at the same rates as ordinary income, so income from owning is taxed like income from working.</p>"""),
-  sec("What it would do", """        <ul>
-            <li>Raise <strong>$149 million or more in 2027</strong> (central estimate $179 million): $130 million from residents and $49 million from nonresidents.</li>
-            <li>Collect about <strong>92 percent</strong> of the resident revenue from the top 1 percent of households. Most local families would pay nothing more.</li>
-            <li>A 9% cap on capital gains would raise <strong>$56 million or more</strong> (central estimate $67 million): $48 million from residents and $19 million from nonresidents.</li>
-        </ul>""") + "\n    </section>\n" + '    <div class="tfc-pp-figs">\n' + CG_FIG0 + CG_FIG1 + CG_FIG2 + '    </div>\n' + '    <section class="tfc-pp-section">\n        <p class="tfc-pp-source">Estimate: Hawai&#699;i Appleseed estimate, Census-Forecaster tax model, tax year 2027, Act 24 brackets, accounting for fewer gains being realized at a higher rate.</p>',
+  sec("What it would do", fill("""        <ul>
+            <li>Raise <strong>{{ord_all_low_w}} or more in 2027</strong> (central estimate {{ord_all_central_w}}): {{ord_res_central_w}} from residents and {{ord_non_central_w}} from nonresidents.</li>
+            <li>Collect about <strong>{{top1_pctw}}</strong> of the resident revenue from the top 1 percent of households. Most local families would pay nothing more.</li>
+            <li>A 9% cap on capital gains would raise <strong>{{cap_all_low_w}} or more</strong> (central estimate {{cap_all_central_w}}): {{cap_res_central_w}} from residents and {{cap_non_central_w}} from nonresidents.</li>
+        </ul>""", CG)) + "\n    </section>\n" + '    <div class="tfc-pp-figs">\n' + CG_FIG0 + CG_FIG1 + CG_FIG2 + '    </div>\n' + '    <section class="tfc-pp-section">\n        <p class="tfc-pp-source">Estimate: Hawai&#699;i Appleseed estimate, Census-Forecaster tax model, tax year 2027, Act 24 brackets, accounting for fewer gains being realized at a higher rate.</p>',
  ],
  "Help us close the gap", "Sign up and we&rsquo;ll tell you when this bill is moving and when to submit testimony.",
- root_cls="tfc-pp-ch tfc-pp-cg")
+ root_cls="tfc-pp-ch tfc-pp-cg", est_page="capital-gains")
 
 
 CR_AMTS = [("Earned Income Tax Credit", "eitc"), ("Food/excise tax credit", "food"), ("Child and dependent care tax credit", "cdcc")]
@@ -827,9 +835,9 @@ CV_FIG2 = fig("What one sale would owe",
    hi=-1),
   "Amounts follow the SD2 HD2 rate schedule and today&rsquo;s law (HRS 247-2) and are illustrations, not revenue estimates. The revenue estimate above assumes HB 2049 HD3&rsquo;s steeper rates. Source: Hawai&#699;i Appleseed conveyance model (Census-Forecaster).")
 CV_FIG3 = fig("Most buyers would pay less or the same",
-  "Share of Maui County sales that would owe less, the same, or more under the draft. Maui is the one county that publishes every recorded sale with its price and tax paid. In the model, 88 percent of the statewide increase would come from buyers who do not live in the home.",
-  """        <div class="tfc-pp-stack"><span>Maui</span><div class="tfc-pp-stack-bar" title="43% pay less, 42% pay the same, 15% pay more"><i class="mid" style="width:43%"></i><i style="width:42.3%"></i><i class="hi" style="width:14.7%"></i></div><b></b></div>
-        <ul class="tfc-pp-legend"><li><span class="mid"></span>Pay less, 43%</li><li><span></span>Pay the same, 42%</li><li><span class="hi"></span>Pay more, 15%</li></ul>""",
+  "Share of Maui County sales that would owe less, the same, or more under the draft. Maui is the one county that publishes every recorded sale with its price and tax paid. In the model, " + E("nonowner_pctw", CV) + " of the statewide increase would come from buyers who do not live in the home.",
+  f'''        <div class="tfc-pp-stack"><span>Maui</span><div class="tfc-pp-stack-bar" {est_title("{maui_less} pay less, {maui_same} pay the same, {maui_more} pay more", CV)}><i class="mid" data-est-w="maui_less" style="width:{CV["size"]["maui_less"]}%"></i><i data-est-w="maui_same" style="width:{CV["size"]["maui_same"]}%"></i><i class="hi" data-est-w="maui_more" style="width:{CV["size"]["maui_more"]}%"></i></div><b></b></div>
+        <ul class="tfc-pp-legend"><li><span class="mid"></span>Pay less, {E("maui_less", CV)}</li><li><span></span>Pay the same, {E("maui_same", CV)}</li><li><span class="hi"></span>Pay more, {E("maui_more", CV)}</li></ul>''',
   "Source: Hawai&#699;i Appleseed conveyance model (Census-Forecaster), Maui recorded sales, first year.")
 
 # ---------- Conveyance ----------
@@ -848,7 +856,9 @@ cv = page("cv", 1,
      as of 2025-11-30 (DHHL testimony to House Finance, 2026-01-08).
      Allocation (HRS 247-7): LCF 10% or $5.1M, RHRF 50% or $38M, rest general fund (checked on capitol.hawaii.gov
      2026-10-28). Marginal explainer: HRS 247-2 cliff schedule vs SD2 HD2 marginal bands; $3,999,000 vs $4,000,000
-     owner-occupied = $19,995 / $28,000 today, $66,260 / $66,300 proposed (CONVEYANCE_TAX_SCOPE.md).""",
+     owner-occupied = $19,995 / $28,000 today, $66,260 / $66,300 proposed (CONVEYANCE_TAX_SCOPE.md).
+     LIVE: the Maui shares and the share from non-occupant buyers come from the model through estimates.js.
+     Everything else is law, bill text or the House table, and is typed here.""",
  "Increase the Tax on Luxury Homes",
  "Modernize the tax on property sales and dedicate its revenue to the Department of Hawaiian Home Lands.",
  "Those who profit most from our islands should also invest the most in their future.",
@@ -870,7 +880,7 @@ cv = page("cv", 1,
         <p>SB 3028 SD2 HD2, the last draft before the bill died in conference, would send 30 percent of collections, up to $60 million a year, to Hawaiian Home Lands, along with dedicated funding for rental housing, urban development, and land conservation.</p>""" + "\n" + CV_FIG + CV_FIG2 + CV_FIG3 + '        <p class="tfc-pp-source">Estimate: House committee report, SB 3028 SD2 HD1 with the rates of HB 2049 HD3 (2026), FY2027&ndash;FY2031; applies to residential property.</p>'),
  ],
  "Help us fund Hawaiian homes", "Sign up and we&rsquo;ll tell you when this bill is moving and when to submit testimony.",
- root_cls="tfc-pp-ch tfc-pp-cv")
+ root_cls="tfc-pp-ch tfc-pp-cv", est_page="conveyance")
 
 cg = rework(cg, "The loophole", rate_section)
 cg = rework(cg, "What it would do", lambda x: x.replace("<ul>", '<ul class="tfc-pp-facts">', 1))

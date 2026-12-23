@@ -265,6 +265,6 @@ pipeline, so stop at the first one that shows a problem:
 
 `estimates.js` fills any element with a `data-est` attribute inside `[data-est-page]` from
 `data/estimates.json`, so the numbers on a pasted Squarespace page change without a new paste. The number in
-the HTML is the fallback when the file cannot load or lacks a key the page uses. The tax credits page
-(built by `tools/build_priority_pages.py`), `wealth_taxes_squarespace.html` and `faq_squarespace.html` use it. `data/estimates.json` is written by a script from the
+the HTML is the fallback when the file cannot load or lacks a key the page uses. The tax credits page,
+`capital_gains_squarespace.html` and `conveyance_tax_squarespace.html` (built by `tools/build_priority_pages.py`), `priorities_2027_squarespace.html`, `wealth_taxes_squarespace.html` and `faq_squarespace.html` use it. `data/estimates.json` is written by a script from the
 Census-Forecaster tax model and ITEP; do not edit it by hand.

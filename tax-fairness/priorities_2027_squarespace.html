@@ -33,7 +33,10 @@
          so $271M/$303M is TOTAL conveyance revenue under HB 2049 HD3's rates, a hypothetical. The
          DHHL 30% / $60M cap is in the SB 3028 SD2 HD2 text. Waitlist: 29,589 applicants as of
          2025-11-30 (DHHL testimony to House Finance, 2026-01-08).
-    Stat-card split under $149M+: $112.7M+ residents + $36.7M+ nonresidents (unrounded lows $112.68M + $36.71M = $149.38M; one decimal so the parts match the total without rounding either down). -->
+    Stat-card split under $149M+: $112.7M+ residents + $36.7M+ nonresidents (unrounded lows $112.68M + $36.71M = $149.38M; one decimal so the parts match the total without rounding either down).
+    LIVE (Dec 2026): the capital gains and credits cards follow data/estimates.json through estimates.js (data-est
+    elements); the numbers in the HTML are the fallback, and the ones in this comment a dated record. The 14 dots in
+    the 14% panel are drawn by hand: redraw them if ITEP's share changes. Conveyance figures are typed. -->
 
 <style>
 .tfc-p27 {
@@ -311,22 +314,22 @@ body:not(.sqs-is-page-editing) .fe-block:has(.tfc-p27) { grid-row: 1 / 2 !import
             <p class="tfc-p27-source">Estimate: House committee report, SB 3028 SD2 HD1 with the rates of HB 2049 HD3 (2026), FY2027&ndash;FY2031; applies to residential property.</p>
         </li>
 
-        <li class="tfc-p27-item">
+        <li class="tfc-p27-item" data-est-page="capital-gains">
             <div class="tfc-p27-lead">
                 <span class="tfc-p27-num" aria-hidden="true">2</span>
                 <h3 class="tfc-p27-item-title"><a href="/capital-gains">Tax Profits Like Paychecks</a></h3>
                 <p class="tfc-p27-ask">Tax capital gains at the same rates as ordinary income.</p>
-                <div class="tfc-p27-figure">$149M+</div>
+                <div class="tfc-p27-figure"><bdi data-est="ord_all_low">$149M</bdi>+</div>
                 <p class="tfc-p27-figure-label">estimated new revenue in 2027 from taxing gains at ordinary rates</p>
-                <div class="tfc-p27-split"><div><b>$112.7M+</b><span>Residents</span></div><div><b>$36.7M+</b><span>Nonresidents</span></div></div>
-                <p class="tfc-p27-figure-note">Central estimate $179M, up to $219M</p>
+                <div class="tfc-p27-split"><div><b><bdi data-est="ord_res_low1">$112.7M</bdi>+</b><span>Residents</span></div><div><b><bdi data-est="ord_non_low1">$36.7M</bdi>+</b><span>Nonresidents</span></div></div>
+                <p class="tfc-p27-figure-note">Central estimate <bdi data-est="ord_all_central">$179M</bdi>, up to <bdi data-est="ord_all_high">$219M</bdi></p>
                 <a class="tfc-p27-more" href="/capital-gains">Read more about taxing profits like paychecks &rarr;</a>
             </div>
             <div class="tfc-p27-body">
                 <p class="tfc-p27-setup">Wages are taxed at up to 13 percent. Profits from selling stocks, land, and other investments are capped at 7.25 percent.</p>
-                <div class="tfc-p27-tiles"><div class="tfc-p27-tile tfc-p27-tile--solid"><b class="tfc-p27-tile-n">92%</b><p><strong>from the top 1 percent:</strong> their share of the revenue from residents</p></div><div class="tfc-p27-tile tfc-p27-tile--tint"><b class="tfc-p27-tile-n">5.75 pts</b><p><strong>between wages and capital gains,</strong> comparing the top tax rates</p></div></div>
+                <div class="tfc-p27-tiles"><div class="tfc-p27-tile tfc-p27-tile--solid"><b class="tfc-p27-tile-n"><bdi data-est="top1_pct">92%</bdi></b><p><strong>from the top 1 percent:</strong> their share of the revenue from residents</p></div><div class="tfc-p27-tile tfc-p27-tile--tint"><b class="tfc-p27-tile-n">5.75 pts</b><p><strong>between wages and capital gains,</strong> comparing the top tax rates</p></div></div>
                 <ul>
-                    <li>A 9% cap on capital gains would raise <strong>$56 million or more</strong> (central estimate $67 million): $48 million from residents (range $42M&ndash;$53M) and $19 million from nonresidents (range $14M&ndash;$28M).</li>
+                    <li>A 9% cap on capital gains would raise <strong><bdi data-est="cap_all_low_w">$56 million</bdi> or more</strong> (central estimate <bdi data-est="cap_all_central_w">$67 million</bdi>): <bdi data-est="cap_res_central_w">$48 million</bdi> from residents (range <bdi data-est="cap_res_low">$42M</bdi>&ndash;<bdi data-est="cap_res_high">$53M</bdi>) and <bdi data-est="cap_non_central_w">$19 million</bdi> from nonresidents (range <bdi data-est="cap_non_low">$14M</bdi>&ndash;<bdi data-est="cap_non_high">$28M</bdi>).</li>
                     <li>Most local families would pay nothing more.</li>
                 </ul>
             </div>
@@ -338,23 +341,23 @@ body:not(.sqs-is-page-editing) .fe-block:has(.tfc-p27) { grid-row: 1 / 2 !import
     <h2 class="tfc-p27-group tfc-p27-group--families">Protect working families</h2>
     <ol class="tfc-p27-list" start="3">
 
-        <li class="tfc-p27-item tfc-p27-item--families">
+        <li class="tfc-p27-item tfc-p27-item--families" data-est-page="tax-credits">
             <div class="tfc-p27-lead">
                 <span class="tfc-p27-num" aria-hidden="true">3</span>
                 <h3 class="tfc-p27-item-title"><a href="/tax-credits-2">Preserve Working Families&rsquo; Tax Credits</a></h3>
                 <p class="tfc-p27-ask">Extend the earned income and food/excise tax credits before they expire, and protect the child and dependent care tax credit.</p>
-                <div class="tfc-p27-figure">$83M&ndash;$94M<span class="tfc-p27-star" aria-hidden="true">*</span></div>
+                <div class="tfc-p27-figure"><bdi data-est="low_m0">$83M</bdi>&ndash;<bdi data-est="high_m0">$94M</bdi><span class="tfc-p27-star" aria-hidden="true">*</span></div>
                 <p class="tfc-p27-figure-label">that working families would lose in 2028 if the credits expire</p>
-                <div class="tfc-p27-split tfc-p27-split--est"><div><b>$83.2M</b><strong>Hawai&#699;i Appleseed</strong><em>All three credits</em></div><div><b>$94.2M</b><strong>ITEP</strong><em><i aria-hidden="true">*</i>EITC and food/excise only</em></div></div>
-                <p class="tfc-p27-figure-note"><span class="tfc-p27-why"><a href="https://hawaii-appleseed.github.io/Census-Forecaster/itep-comparison/" target="_blank" rel="noopener" aria-describedby="tfc-p27-why-tip">Why the estimates differ &rarr;</a><span class="tfc-p27-why-tip" id="tfc-p27-why-tip" role="tooltip">Most of the gap is claim rates. Our model assumes the share of eligible families that actually claim each credit, matched to Department of Taxation data (71% of food/excise dollars). ITEP does not state a claim rate, but its figures look like full participation. If every eligible family claimed, our estimate for the two credits would rise to about $91 million at 2027 incomes.</span></span></p>
+                <div class="tfc-p27-split tfc-p27-split--est"><div><b><bdi data-est="all_total">$82.8M</bdi></b><strong>Hawai&#699;i Appleseed</strong><em>All three credits</em></div><div><b><bdi data-est="itep_two">$94.2M</bdi></b><strong>ITEP</strong><em><i aria-hidden="true">*</i>EITC and food/excise only</em></div></div>
+                <p class="tfc-p27-figure-note"><span class="tfc-p27-why"><a href="https://hawaii-appleseed.github.io/Census-Forecaster/itep-comparison/" target="_blank" rel="noopener" aria-describedby="tfc-p27-why-tip">Why the estimates differ &rarr;</a><span class="tfc-p27-why-tip" id="tfc-p27-why-tip" role="tooltip">Most of the gap is claim rates. Our model assumes the share of eligible families that actually claim each credit, matched to Department of Taxation data (<bdi data-est="food_claim_rate">71%</bdi> of food/excise dollars). ITEP does not state a claim rate, but its figures look like full participation. If every eligible family claimed, our estimate for the two credits would rise to about <bdi data-est="two_2027_full">$91 million</bdi> at 2027 incomes.</span></span></p>
                 <a class="tfc-p27-more" href="/tax-credits-2">Read more about working families&rsquo; tax credits &rarr;</a>
             </div>
             <div class="tfc-p27-body">
                 <p class="tfc-p27-setup">Act 163 (2023) doubled the state Earned Income Tax Credit and the refundable food/excise tax credit. Those expansions end after the 2027 tax year unless lawmakers act.</p>
-                <div class="tfc-p27-tiles"><div class="tfc-p27-tile tfc-p27-tile--solid"><b class="tfc-p27-tile-n">78,000</b><p><strong>Hawai&#699;i households</strong> claim the state EITC each year</p></div><div class="tfc-p27-tile tfc-p27-tile--tint"><b class="tfc-p27-tile-n">$156M</b><p><strong>claimed in 2023</strong> through the EITC, food/excise, and child and dependent care credits</p></div></div><div class="tfc-p27-share"><b class="tfc-p27-tile-n">14%</b><div><p><strong>of the loss would fall on Native Hawaiian and Pacific Islander filers,</strong> who are 9.5% of tax returns.</p><a href="/tax-credits-2#tfc-pp-race">See who loses, by race and ethnicity &rarr;</a></div><div class="tfc-p27-dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-                <div class="tfc-p27-mix"><p class="tfc-p27-mix-h"><strong>Where the $83.2M comes from</strong></p><div class="tfc-p27-mix-bar"><i class="tfc-p27-mix-a" style="flex:40.3"></i><i class="tfc-p27-mix-b" style="flex:33.6"></i><i class="tfc-p27-mix-c" style="flex:9.2"></i></div><ul class="tfc-p27-mix-key"><li><i class="tfc-p27-mix-a"></i>Earned income <b>$40.3M</b></li><li><i class="tfc-p27-mix-b"></i>Food/excise <b>$33.6M</b></li><li><i class="tfc-p27-mix-c"></i>Child and dependent care <b>$9.2M</b></li></ul></div>
+                <div class="tfc-p27-tiles"><div class="tfc-p27-tile tfc-p27-tile--solid"><b class="tfc-p27-tile-n">78,000</b><p><strong>Hawai&#699;i households</strong> claim the state EITC each year</p></div><div class="tfc-p27-tile tfc-p27-tile--tint"><b class="tfc-p27-tile-n">$156M</b><p><strong>claimed in 2023</strong> through the EITC, food/excise, and child and dependent care credits</p></div></div><div class="tfc-p27-share"><b class="tfc-p27-tile-n"><bdi data-est="nhpi_both">14%</bdi></b><div><p><strong>of the loss would fall on Native Hawaiian and Pacific Islander filers,</strong> who are <bdi data-est="nhpi_ret">9.5%</bdi> of tax returns.</p><a href="/tax-credits-2#tfc-pp-race">See who loses, by race and ethnicity &rarr;</a></div><div class="tfc-p27-dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+                <div class="tfc-p27-mix"><p class="tfc-p27-mix-h"><strong>Where the <bdi data-est="all_total">$82.8M</bdi> comes from</strong></p><div class="tfc-p27-mix-bar"><i class="tfc-p27-mix-a" data-est-flex="eitc_seg" style="flex:40.3"></i><i class="tfc-p27-mix-b" data-est-flex="food_seg" style="flex:33.2"></i><i class="tfc-p27-mix-c" data-est-flex="cdcc_seg" style="flex:9.2"></i></div><ul class="tfc-p27-mix-key"><li><i class="tfc-p27-mix-a"></i>Earned income <b><bdi data-est="eitc_total">$40.3M</bdi></b></li><li><i class="tfc-p27-mix-b"></i>Food/excise <b><bdi data-est="food_total">$33.2M</bdi></b></li><li><i class="tfc-p27-mix-c"></i>Child and dependent care <b><bdi data-est="cdcc_total">$9.2M</bdi></b></li></ul></div>
                 <ul>
-                    <li>The <strong>child and dependent care tax credit</strong> also helps working parents with the cost of childcare: about 16,300 claimants, and an average loss of $1,031 for each household that would lose it.</li>
+                    <li>The <strong>child and dependent care tax credit</strong> also helps working parents with the cost of childcare: about <bdi data-est="cdcc_claimants">16,300</bdi> claimants, and an average loss of <bdi data-est="cdcc_avg">$1,030</bdi> for each household that would lose it.</li>
                 </ul>
             </div>
             <p class="tfc-p27-source">Estimates: Hawai&#699;i Appleseed estimate, Census-Forecaster tax model, tax year 2028; Institute on Taxation and Economic Policy (ITEP), December 2026 (2027 incomes), including the breakdown by race and ethnicity, which covers the earned income and food/excise credits only; EITC claims from the Department of Taxation, tax year 2024; credit totals from the Department of Taxation&rsquo;s Tax Credits Claimed report, tax year 2023.</p>
@@ -387,3 +390,4 @@ body:not(.sqs-is-page-editing) .fe-block:has(.tfc-p27) { grid-row: 1 / 2 !import
     <p class="tfc-p27-past">Looking for last session? See <a href="/wealth-taxes">our 2026 priorities</a>, including the passage of SB 3125 (Act 24).</p>
 
 </div>
+<script defer src="https://hawaii-appleseed.github.io/Hawaii-Appleseed-website/tax-fairness/estimates.js"></script>
