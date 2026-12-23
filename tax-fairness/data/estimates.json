@@ -1,16 +1,16 @@
 {
  "about": "Estimates shown on hitaxfairness.org. Written by a script from the Census-Forecaster tax model and ITEP; do not edit by hand.",
- "updated": "2026-12-22",
+ "updated": "2026-12-23",
  "pages": {
   "act-24": {
    "text": {
-    "total_m0": "$843M",
-    "total_m0w": "$843 million"
+    "total_m0": "$865M",
+    "total_m0w": "$865 million"
    },
    "size": {},
    "raw": {
-    "total_m0": 843.1,
-    "total_m0w": 843.1
+    "total_m0": 864.6,
+    "total_m0w": 864.6
    }
   },
   "tax-credits": {
