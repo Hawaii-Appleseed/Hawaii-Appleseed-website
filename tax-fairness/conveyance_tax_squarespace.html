@@ -12,7 +12,9 @@
      as of 2025-11-30 (DHHL testimony to House Finance, 2026-01-08).
      Allocation (HRS 247-7): LCF 10% or $5.1M, RHRF 50% or $38M, rest general fund (checked on capitol.hawaii.gov
      2026-10-28). Marginal explainer: HRS 247-2 cliff schedule vs SD2 HD2 marginal bands; $3,999,000 vs $4,000,000
-     owner-occupied = $19,995 / $28,000 today, $66,260 / $66,300 proposed (CONVEYANCE_TAX_SCOPE.md). -->
+     owner-occupied = $19,995 / $28,000 today, $66,260 / $66,300 proposed (CONVEYANCE_TAX_SCOPE.md).
+     LIVE: the Maui shares and the share from non-occupant buyers come from the model through estimates.js.
+     Everything else is law, bill text or the House table, and is typed here. -->
 
 <style>
 .tfc-pp {
@@ -319,7 +321,7 @@ body:not(.sqs-is-page-editing) section.page-section:has(.tfc-pp-ch) .content-wra
 }
 </style>
 
-<div class="tfc-pp tfc-pp-ch tfc-pp-cv">
+<div class="tfc-pp tfc-pp-ch tfc-pp-cv" data-est-page="conveyance">
 
     <header class="tfc-pp-hero">
         <span class="tfc-pp-eyebrow">2027 priority 1 of 3</span>
@@ -408,9 +410,9 @@ body:not(.sqs-is-page-editing) section.page-section:has(.tfc-pp-ch) .content-wra
     </figure>
             <figure class="tfc-pp-fig tfc-pp-w5" style="margin-left:0;margin-right:0">
         <h3>Most buyers would pay less or the same</h3>
-        <p class="tfc-pp-fig-sub">Share of Maui County sales that would owe less, the same, or more under the draft. Maui is the one county that publishes every recorded sale with its price and tax paid. In the model, 88 percent of the statewide increase would come from buyers who do not live in the home.</p>
-        <div class="tfc-pp-stack"><span>Maui</span><div class="tfc-pp-stack-bar" title="43% pay less, 42% pay the same, 15% pay more"><i class="mid" style="width:43%"></i><i style="width:42.3%"></i><i class="hi" style="width:14.7%"></i></div><b></b></div>
-        <ul class="tfc-pp-legend"><li><span class="mid"></span>Pay less, 43%</li><li><span></span>Pay the same, 42%</li><li><span class="hi"></span>Pay more, 15%</li></ul>
+        <p class="tfc-pp-fig-sub">Share of Maui County sales that would owe less, the same, or more under the draft. Maui is the one county that publishes every recorded sale with its price and tax paid. In the model, <bdi data-est="nonowner_pctw">88 percent</bdi> of the statewide increase would come from buyers who do not live in the home.</p>
+        <div class="tfc-pp-stack"><span>Maui</span><div class="tfc-pp-stack-bar" title="43% pay less, 42% pay the same, 15% pay more" data-est-title="{maui_less} pay less, {maui_same} pay the same, {maui_more} pay more"><i class="mid" data-est-w="maui_less" style="width:43.0%"></i><i data-est-w="maui_same" style="width:42.3%"></i><i class="hi" data-est-w="maui_more" style="width:14.7%"></i></div><b></b></div>
+        <ul class="tfc-pp-legend"><li><span class="mid"></span>Pay less, <bdi data-est="maui_less">43%</bdi></li><li><span></span>Pay the same, <bdi data-est="maui_same">42%</bdi></li><li><span class="hi"></span>Pay more, <bdi data-est="maui_more">15%</bdi></li></ul>
 <p class="tfc-pp-fig-note">Source: Hawai&#699;i Appleseed conveyance model (Census-Forecaster), Maui recorded sales, first year.</p>
     </figure>
         </div>
@@ -434,3 +436,4 @@ body:not(.sqs-is-page-editing) section.page-section:has(.tfc-pp-ch) .content-wra
     </nav>
 
 </div>
+<script defer src="https://hawaii-appleseed.github.io/Hawaii-Appleseed-website/tax-fairness/estimates.js"></script>
