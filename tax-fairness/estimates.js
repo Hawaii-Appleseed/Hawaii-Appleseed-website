@@ -28,6 +28,7 @@
     function size(k) { return page.size[k]; }
     each('data-est', text, function (el, v) {
       var t = el.querySelector('.tfc-pp-num') || el; // the build wraps some amounts in a styled span
+      el.setAttribute('data-est-value', v); // for scripts that animate the number
       if (t.textContent !== v) t.textContent = v;
     });
     each('data-est-w', size, function (el, v) { el.style.width = v + '%'; });
