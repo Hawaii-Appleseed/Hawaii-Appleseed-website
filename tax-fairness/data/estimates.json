@@ -7,14 +7,16 @@
     "total_m0": "$860M",
     "total_m0w": "$860 million",
     "low_m0w": "$651 million",
-    "high_m0w": "$1,118 million"
+    "high_m0w": "$1,118 million",
+    "state_b2w": "$1.18 billion"
    },
    "size": {},
    "raw": {
     "total_m0": 859.8,
     "total_m0w": 859.8,
     "low_m0w": 651.4,
-    "high_m0w": 1117.9
+    "high_m0w": 1117.9,
+    "state_b2w": 1183.4
    }
   },
   "tax-credits": {
