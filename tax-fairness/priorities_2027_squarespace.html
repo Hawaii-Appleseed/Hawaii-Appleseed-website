@@ -33,7 +33,9 @@
          so $271M/$303M is TOTAL conveyance revenue under HB 2049 HD3's rates, a hypothetical. The
          DHHL 30% / $60M cap is in the SB 3028 SD2 HD2 text. Waitlist: 29,589 applicants as of
          2025-11-30 (DHHL testimony to House Finance, 2026-01-08).
-    Stat-card split under $149M+: $112.7M+ residents + $36.7M+ nonresidents (unrounded lows $112.68M + $36.71M = $149.38M; one decimal so the parts match the total without rounding either down).
+    Capital gains card (Dec 24, 2026): a range, never one number. The resident range leads, nonresidents come second and
+    are marked less certain, and the total comes last, as on the Top Three fact sheet (assets/fact-sheet/). TY2027 that
+    day: residents $114M-$146M, nonresidents $37M-$76M, all $151M-$222M; 9% cap $42M-$54M and $14M-$28M.
     LIVE (Dec 2026): the capital gains and credits cards follow data/estimates.json through estimates.js (data-est
     elements); the numbers in the HTML are the fallback, and the ones in this comment a dated record. The 14 dots in
     the 14% panel are drawn by hand: redraw them if ITEP's share changes. Conveyance figures are typed. -->
@@ -276,6 +278,15 @@ body:not(.sqs-is-page-editing) .fe-block:has(.tfc-p27) { grid-row: 1 / 2 !import
 .tfc-p27-split--est em, .tfc-p27-split--est i { font-style: normal; }
 .tfc-p27-split--est em { display: block; font-size: .88rem; line-height: 1.35; color: var(--tfc-muted); }
 .tfc-p27-split--est + .tfc-p27-figure-note { margin-top: 14px; font-size: .9rem; }
+/* Capital gains: residents lead, nonresidents follow smaller and in a quieter color, the total comes last */
+.tfc-p27 .tfc-p27-figure--res { white-space: nowrap; color: var(--tfc-navy); }
+.tfc-p27 .tfc-p27-from { margin-top: 8px; font-size: 1.3rem; line-height: 1.25; font-weight: 700; }
+.tfc-p27 .tfc-p27-plus { margin: 16px 0 0; font-size: 1rem; line-height: 1.35; color: #4d6d8f; }
+.tfc-p27-plus b { display: block; margin-bottom: 3px; font-family: var(--heading-font-font-family), sans-serif; font-weight: 700; font-size: 1.6rem; line-height: 1.1; letter-spacing: -.02em; white-space: nowrap; }
+.tfc-p27 .tfc-p27-total { margin: 18px 0 0; padding-top: 14px; border-top: 1px solid var(--ln); font-size: .95rem; line-height: 1.5; color: var(--tfc-muted); }
+.tfc-p27-total strong { color: var(--tfc-navy); }
+.tfc-p27-total strong:last-child { white-space: nowrap; }
+@container (max-width: 300px) { .tfc-p27 .tfc-p27-figure--res { font-size: 2.2rem; } }
 @container (max-width: 520px) {
     .tfc-p27-tiles, .tfc-p27-share { grid-template-columns: minmax(0, 1fr); }
     .tfc-p27-share { gap: 12px; }
@@ -319,21 +330,21 @@ body:not(.sqs-is-page-editing) .fe-block:has(.tfc-p27) { grid-row: 1 / 2 !import
                 <span class="tfc-p27-num" aria-hidden="true">2</span>
                 <h3 class="tfc-p27-item-title"><a href="/capital-gains">Tax Profits Like Paychecks</a></h3>
                 <p class="tfc-p27-ask">Tax capital gains at the same rates as ordinary income.</p>
-                <div class="tfc-p27-figure"><bdi data-est="ord_all_low">$149M</bdi>+</div>
-                <p class="tfc-p27-figure-label">estimated new revenue in 2027 from taxing gains at ordinary rates</p>
-                <div class="tfc-p27-split"><div><b><bdi data-est="ord_res_low1">$112.7M</bdi>+</b><span>Residents</span></div><div><b><bdi data-est="ord_non_low1">$36.7M</bdi>+</b><span>Nonresidents</span></div></div>
-                <p class="tfc-p27-figure-note">Central estimate <bdi data-est="ord_all_central">$179M</bdi>, up to <bdi data-est="ord_all_high">$219M</bdi></p>
+                <div class="tfc-p27-figure tfc-p27-figure--res"><bdi data-est="ord_res_low">$114M</bdi>&ndash;<bdi data-est="ord_res_high">$146M</bdi></div>
+                <p class="tfc-p27-figure-label tfc-p27-from">from residents</p>
+                <p class="tfc-p27-plus"><b>+ <bdi data-est="ord_non_low">$37M</bdi>&ndash;<bdi data-est="ord_non_high">$76M</bdi></b> from nonresidents, less certain</p>
+                <p class="tfc-p27-total"><strong>Estimated new revenue in 2027</strong> from taxing gains at ordinary rates, depending on how large gains are. In all: <strong><bdi data-est="ord_all_low">$151M</bdi>&ndash;<bdi data-est="ord_all_high">$222M</bdi></strong>.</p>
                 <a class="tfc-p27-more" href="/capital-gains">Read more about taxing profits like paychecks &rarr;</a>
             </div>
             <div class="tfc-p27-body">
                 <p class="tfc-p27-setup">Wages are taxed at up to 13 percent. Profits from selling stocks, land, and other investments are capped at 7.25 percent.</p>
-                <div class="tfc-p27-tiles"><div class="tfc-p27-tile tfc-p27-tile--solid"><b class="tfc-p27-tile-n"><bdi data-est="top1_pct">92%</bdi></b><p><strong>from the top 1 percent:</strong> their share of the revenue from residents</p></div><div class="tfc-p27-tile tfc-p27-tile--tint"><b class="tfc-p27-tile-n">5.75 pts</b><p><strong>between wages and capital gains,</strong> comparing the top tax rates</p></div></div>
+                <div class="tfc-p27-tiles"><div class="tfc-p27-tile tfc-p27-tile--solid"><b class="tfc-p27-tile-n"><bdi data-est="top1_pct">89%</bdi></b><p><strong>from the top 1 percent:</strong> their share of the revenue from residents</p></div><div class="tfc-p27-tile tfc-p27-tile--tint"><b class="tfc-p27-tile-n">5.75 pts</b><p><strong>between wages and capital gains,</strong> comparing the top tax rates</p></div></div>
                 <ul>
-                    <li>A 9% cap on capital gains would raise <strong><bdi data-est="cap_all_low_w">$56 million</bdi> or more</strong> (central estimate <bdi data-est="cap_all_central_w">$67 million</bdi>): <bdi data-est="cap_res_central_w">$48 million</bdi> from residents (range <bdi data-est="cap_res_low">$42M</bdi>&ndash;<bdi data-est="cap_res_high">$53M</bdi>) and <bdi data-est="cap_non_central_w">$19 million</bdi> from nonresidents (range <bdi data-est="cap_non_low">$14M</bdi>&ndash;<bdi data-est="cap_non_high">$28M</bdi>).</li>
+                    <li>A 9% cap on capital gains would raise <strong><bdi data-est="cap_res_low">$42M</bdi>&ndash;<bdi data-est="cap_res_high">$54M</bdi> from residents</strong>, plus <bdi data-est="cap_non_low">$14M</bdi>&ndash;<bdi data-est="cap_non_high">$28M</bdi> from nonresidents.</li>
                     <li>Most local families would pay nothing more.</li>
                 </ul>
             </div>
-            <p class="tfc-p27-source">Estimates: Hawai&#699;i Appleseed&rsquo;s own, from our Census-Forecaster tax model (not Department of Taxation or Legislature figures); tax year 2027, Act 24 brackets, accounting for fewer gains being realized at a higher rate. Nonresidents sell Hawai&#699;i property or hold Hawai&#699;i business interests while living elsewhere. For the other years and the range, see the full page.</p>
+            <p class="tfc-p27-source">Estimates: Hawai&#699;i Appleseed&rsquo;s own, from our Census-Forecaster tax model (not Department of Taxation or Legislature figures); tax year 2027, Act 24 brackets, accounting for fewer gains being realized at a higher rate. Nonresidents sell Hawai&#699;i property or hold Hawai&#699;i business interests while living elsewhere. For the other years, see the full page.</p>
         </li>
 
     </ol>
