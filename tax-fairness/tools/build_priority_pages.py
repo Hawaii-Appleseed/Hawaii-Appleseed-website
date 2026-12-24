@@ -423,15 +423,34 @@ CG_EXTRA = """
 @container (max-width: 1100px) {
     .tfc-pp-cg .tfc-pp-facts { grid-template-columns: minmax(0, 1fr); gap: 16px; }
 }
-.tfc-pp-cg .tfc-pp-split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 34ch; margin: 20px 0 0; padding-top: 16px; border-top: 1px solid var(--tfc-line); }
-.tfc-pp-cg .tfc-pp-split > div + div { padding-left: 18px; border-left: 1px solid var(--tfc-line); }
-.tfc-pp-cg .tfc-pp-split b { display: block; font-family: var(--tfc-head); font-weight: 700; font-size: 1.7rem; line-height: 1; letter-spacing: -.01em; color: var(--tfc-blue); white-space: nowrap; }
-.tfc-pp-cg .tfc-pp-split span { display: block; margin-top: 6px; font-size: .78rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--tfc-mute); }
-.tfc-pp-cg .tfc-pp-split-note { margin: 14px 0 0; font-size: .95rem; line-height: 1.4; color: var(--tfc-mute); }
-@container (max-width: 760px) {
-    .tfc-pp-cg .tfc-pp-split { grid-template-columns: auto minmax(0, 1fr); }
-    .tfc-pp-cg .tfc-pp-split > div:first-child { padding-right: 18px; }
-    .tfc-pp-cg .tfc-pp-split span { letter-spacing: .05em; white-space: nowrap; }
+/* Residents lead in navy, nonresidents are lighter, the total is small: the order of the card on /2027-priorities. */
+.tfc-pp-cg .tfc-pp-stats { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr); }
+.tfc-pp-cg .tfc-pp-nb { white-space: nowrap; }
+.tfc-pp-cg .tfc-pp-stat .tfc-pp-from { font-size: 1.3rem; line-height: 1.25; font-weight: 700; color: var(--tfc-navy); }
+.tfc-pp-cg .tfc-pp-plus { margin: 18px 0 0; font-size: 1rem; line-height: 1.35; color: #4d6d8f; }
+.tfc-pp-cg .tfc-pp-plus b { display: block; margin-bottom: 3px; font-family: var(--tfc-head); font-weight: 700; font-size: 1.6rem; line-height: 1.1; letter-spacing: -.02em; white-space: nowrap; }
+.tfc-pp-cg .tfc-pp-total { margin: 20px 0 0; padding-top: 16px; border-top: 1px solid var(--tfc-line); font-size: .95rem; line-height: 1.5; color: var(--tfc-mute); }
+.tfc-pp-cg .tfc-pp-total strong { color: var(--tfc-navy); }
+.tfc-pp-cg .tfc-pp-opts td + td { font-weight: 600; color: var(--tfc-mute); white-space: nowrap; }
+.tfc-pp-cg .tfc-pp-opts th:nth-child(2) { color: var(--tfc-navy); }
+.tfc-pp-cg .tfc-pp-opts td:nth-child(2) { font-size: 1.15rem; font-weight: 700; color: var(--tfc-navy); }
+.tfc-pp-cg .tfc-pp-opts td:nth-child(3) { color: #4d6d8f; }
+@container (max-width: 560px) {     /* three ranges side by side are wider than a phone: list them under each option */
+    .tfc-pp-cg .tfc-pp-opts thead { display: none; }
+    .tfc-pp-cg .tfc-pp-opts, .tfc-pp-cg .tfc-pp-opts tbody, .tfc-pp-cg .tfc-pp-opts tr { display: block; }
+    .tfc-pp-cg .tfc-pp-opts tr { padding: 16px 12px; border-bottom: 1px solid var(--tfc-line); }
+    .tfc-pp-cg .tfc-pp-opts tr:first-child { border-top: 1.5px solid var(--tfc-navy); }
+    .tfc-pp-cg .tfc-pp-opts tr.hi { background: #f1f6fc; }
+    .tfc-pp-cg .tfc-pp-opts tr td { display: block; padding: 0; border: 0; background: none; font-size: 1rem; }
+    .tfc-pp-cg .tfc-pp-opts tr td + td { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; margin-top: 10px; }
+    .tfc-pp-cg .tfc-pp-opts tr td:nth-child(2) { font-size: 1.2rem; }
+    .tfc-pp-cg .tfc-pp-opts td + td::before { content: "Residents"; font-size: .95rem; text-align: left; }
+    .tfc-pp-cg .tfc-pp-opts td:nth-child(3)::before { content: "Nonresidents"; }
+    .tfc-pp-cg .tfc-pp-opts td:nth-child(4)::before { content: "Total"; }
+    .tfc-pp-cg .tfc-pp-opts td + td small { grid-column: 2; }
+}
+@container (max-width: 300px) {
+    .tfc-pp-cg .tfc-pp-stat:first-child .tfc-pp-stat-num { font-size: 2.1rem; }
 }
 .tfc-pp-cg .tfc-pp-table td + td small { display: block; font-size: .8rem; font-weight: 400; color: var(--tfc-muted); white-space: nowrap; }
 @container (max-width: 420px) {
@@ -629,7 +648,7 @@ CG_FIG1 = fig("The 7.25% rate mostly benefits the top 1 percent",
   + cg_bar("Bottom 80%", "income under {{fourth20_hi}}", "bottom80"),
   "Source: Hawai&#699;i Appleseed estimate, Census-Forecaster tax model, Act 24 brackets, tax year 2027, residents only, with a realization response.")
 CG_FIG2 = fig("Where the new tax would fall",
-  "Taxing capital gains like ordinary income, by resident household income group, tax year 2027. Nonresidents are shown in the table above.",
+  "Taxing capital gains like ordinary income, by resident household income group, tax year 2027, at the middle estimate. Nonresidents are shown in the table above.",
   fill(table(["Household group","Average new tax per household","Households paying more","Total new revenue"],
    [["Top 1%<small>over {{top1_lo}}</small>","{{top1_avg}}","{{top1_up}}","{{top1_total}}"],
     ["Next 4%<small>{{next4_lo}}&ndash;{{next4_hi}}</small>","{{next4_avg}}","{{next4_up}}","{{next4_total}}"],
@@ -639,14 +658,15 @@ CG_FIG2 = fig("Where the new tax would fall",
    hi=0, total=["All resident households","","","{{ord_res_central}}"], cls="hide3"), CG),
   "Averages are across every household in the group, including those who owe nothing more. Income is taxable income. Source: same model as above.")
 
-def cg_range(k): return "{{%s_central}}<small>{{%s_low}}&ndash;{{%s_high}}</small>" % (k, k, k)
+def cg_rng(k): return fill('<span class="tfc-pp-nb">{{%s_low}}&ndash;{{%s_high}}</span>' % (k, k), CG)
+def cg_range(k): return cg_rng(k) + "<small>middle {{%s_central}}</small>" % k
 CG_FIG0 = fig("Two ways to raise revenue from capital gains",
-  "Estimated new revenue in tax year 2027 under Act 24&rsquo;s brackets, accounting for fewer gains being realized at a higher rate, in millions of dollars. The small figures are the range with lower or higher gains.",
+  "Estimated new revenue in tax year 2027 under Act 24&rsquo;s brackets, accounting for fewer gains being realized at a higher rate, in millions of dollars. The ranges run from lower to higher gains, and the small figures are the middle estimates.",
   fill(table(["Option","Residents","Nonresidents","Total"],
-   [["Taxing gains at ordinary rates","{{ord_res_central}}<small>{{ord_res_low1}}&ndash;{{ord_res_high}}</small>",cg_range("ord_non"),cg_range("ord_all")],
+   [["Taxing gains at ordinary rates",cg_range("ord_res"),cg_range("ord_non"),cg_range("ord_all")],
     ["9% cap on capital gains",cg_range("cap_res"),cg_range("cap_non"),cg_range("cap_all")]],
-   hi=0), CG),
-  fill("These are Hawai&#699;i Appleseed&rsquo;s own estimates from our Census-Forecaster tax model, not Department of Taxation or Legislature figures. Nonresidents are people who sell Hawai&#699;i property or hold Hawai&#699;i business interests while living elsewhere. The ranges reflect how large gains turn out to be: for residents, Hawai&#699;i&rsquo;s share of the nation&rsquo;s gains from 2018 to 2023, leaving out a one-time spike in 2019; for nonresidents, the level of their property sales. In later years (2028&ndash;2031) the totals are {{ord_later_min}}&ndash;{{ord_later_max}} at ordinary rates, and {{cap_later_min}}&ndash;{{cap_later_max}} with a 9% cap. The figures are higher than earlier versions because the model now uses the Congressional Budget Office&rsquo;s February 2026 capital-gains forecast. Source: Hawai&#699;i Appleseed estimate, Census-Forecaster tax model.", CG))
+   hi=0, cls="tfc-pp-opts"), CG),
+  fill("These are Hawai&#699;i Appleseed&rsquo;s own estimates from our Census-Forecaster tax model, not Department of Taxation or Legislature figures. Nonresidents are people who sell Hawai&#699;i property or hold Hawai&#699;i business interests while living elsewhere. The ranges reflect how large gains turn out to be: for residents, Hawai&#699;i&rsquo;s share of the nation&rsquo;s gains from 2018 to 2023, leaving out a one-time spike in 2019; for nonresidents, the level of their property sales. In later years (2028&ndash;2031) the middle estimates, residents and nonresidents together, are {{ord_later_min}}&ndash;{{ord_later_max}} a year at ordinary rates and {{cap_later_min}}&ndash;{{cap_later_max}} with a 9% cap. The figures are higher than earlier versions because the model now uses the Congressional Budget Office&rsquo;s February 2026 capital-gains forecast. Source: Hawai&#699;i Appleseed estimate, Census-Forecaster tax model.", CG))
 
 # ---------- Capital gains ----------
 cg = page("cg", 2,
@@ -661,12 +681,19 @@ cg = page("cg", 2,
      ($56M-$82M). Resident range = Hawaii's share of national gains in TY2022 (low) to TY2018 (high),
      TY2019 left out as an outlier; later years ordinary $173M (2028-30), $177M (2031), cap $64-66M. Residents-only
      distribution (table/chart): $130M, top 1% = 92.3%. Higher than earlier versions because the model
-     now uses CBO's Feb 2026 capital-gains forecast. Stat-card split under $149M+: $112.7M+ residents + $36.7M+ nonresidents (unrounded lows $112.68M + $36.71M = $149.38M; one decimal so the parts match the total without rounding either down).
+     now uses CBO's Feb 2026 capital-gains forecast.
+     RANGES, RESIDENTS FIRST (Devin, Dec 24 2026): the resident range leads the first tile, the cards under "What it
+     would do" and the options table; nonresidents are lighter and marked less certain; the middle estimates are small
+     and only in the tables. Same words and colors as the card on /2027-priorities. Later years have no range in the
+     data, so the note calls them middle estimates.
      LIVE: every estimate is a data-est element refreshed by estimates.js; the values above are a dated record.""",
  "Tax Profits Like Paychecks",
  "Tax capital gains at the same rates as ordinary income.",
  "Hawai&#699;i taxes a nurse&rsquo;s paycheck at higher rates than a investor&rsquo;s profit from selling stock or land. We want to close that gap.".replace("a investor","an investor"),
- [(fill("{{ord_all_low}}+", CG),"estimated new revenue in 2027 from taxing gains at ordinary rates",fill('<div class="tfc-pp-split"><div><b>{{ord_res_low1}}+</b><span>Residents</span></div><div><b>{{ord_non_low1}}+</b><span>Nonresidents</span></div></div>', CG),fill('<p class="tfc-pp-split-note">Central estimate {{ord_all_central}}, up to {{ord_all_high}}</p>', CG)),(E("top1_pct", CG),"of the revenue from residents would come from the top 1 percent of households"),("5.75 pts","gap between the top income tax rate on wages (13%) and the capital gains rate (7.25%), up from 3.75 points")],
+ [(cg_rng("ord_res"),'<span class="tfc-pp-from">from residents</span>',
+   '<p class="tfc-pp-plus"><b>+ ' + cg_rng("ord_non") + '</b> from nonresidents, less certain</p>',
+   '<p class="tfc-pp-total"><strong>Estimated new revenue in 2027</strong> from taxing gains at ordinary rates, depending on how large gains are. In all: <strong>' + cg_rng("ord_all") + '</strong>.</p>'),
+  (E("top1_pct", CG),"of the revenue from residents would come from the top 1 percent of households"),("5.75 pts","gap between the top income tax rate on wages (13%) and the capital gains rate (7.25%), up from 3.75 points")],
  [
   sec("The loophole", """        <p>A nurse or a hotel worker pays Hawai&#699;i&rsquo;s regular income tax rates on every paycheck. But profits from selling stocks, land, and other investments are capped at <strong>7.25 percent</strong>, even for the highest-income households, whose wages are now taxed at up to <strong>13 percent</strong>.</p>
         <ul class="tfc-pp-bars" aria-label="Top rates compared">
@@ -676,10 +703,10 @@ cg = page("cg", 2,
         <p>Act 24 (2026) raised the top rate on wages but left the capital gains rate alone, so the gap between work and wealth grew from 3.75 to 5.75 percentage points.</p>"""),
   sec("What we are asking for", """        <p>Tax capital gains at the same rates as ordinary income, so income from owning is taxed like income from working.</p>"""),
   sec("What it would do", fill("""        <ul>
-            <li>Raise <strong>{{ord_all_low_w}} or more in 2027</strong> (central estimate {{ord_all_central_w}}): {{ord_res_central_w}} from residents and {{ord_non_central_w}} from nonresidents.</li>
+            <li>In 2027, raise <strong>%s from residents</strong> plus %s from nonresidents.</li>
             <li>Collect about <strong>{{top1_pctw}}</strong> of the resident revenue from the top 1 percent of households. Most local families would pay nothing more.</li>
-            <li>A 9% cap on capital gains would raise <strong>{{cap_all_low_w}} or more</strong> (central estimate {{cap_all_central_w}}): {{cap_res_central_w}} from residents and {{cap_non_central_w}} from nonresidents.</li>
-        </ul>""", CG)) + "\n    </section>\n" + '    <div class="tfc-pp-figs">\n' + CG_FIG0 + CG_FIG1 + CG_FIG2 + '    </div>\n' + '    <section class="tfc-pp-section">\n        <p class="tfc-pp-source">Estimate: Hawai&#699;i Appleseed estimate, Census-Forecaster tax model, tax year 2027, Act 24 brackets, accounting for fewer gains being realized at a higher rate.</p>',
+            <li>A 9%% cap on capital gains would raise <strong>%s from residents</strong> plus %s from nonresidents.</li>
+        </ul>""" % tuple(map(cg_rng, ("ord_res", "ord_non", "cap_res", "cap_non"))), CG)) + "\n    </section>\n" + '    <div class="tfc-pp-figs">\n' + CG_FIG0 + CG_FIG1 + CG_FIG2 + '    </div>\n' + '    <section class="tfc-pp-section">\n        <p class="tfc-pp-source">Estimate: Hawai&#699;i Appleseed estimate, Census-Forecaster tax model, tax year 2027, Act 24 brackets, accounting for fewer gains being realized at a higher rate.</p>',
  ],
  "Help us close the gap", "Sign up and we&rsquo;ll tell you when this bill is moving and when to submit testimony.",
  root_cls="tfc-pp-ch tfc-pp-cg", est_page="capital-gains")
