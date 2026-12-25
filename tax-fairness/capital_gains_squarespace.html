@@ -10,10 +10,10 @@
      TY2019 left out as an outlier; later years ordinary $173M (2028-30), $177M (2031), cap $64-66M. Residents-only
      distribution (table/chart): $130M, top 1% = 92.3%. Higher than earlier versions because the model
      now uses CBO's Feb 2026 capital-gains forecast.
-     RANGES, RESIDENTS FIRST (Devin, Dec 24 2026): the resident range leads the first tile, the cards under "What it
-     would do" and the options table; nonresidents are lighter and marked less certain; the middle estimates are small
-     and only in the tables. Same words and colors as the card on /2027-priorities. Later years have no range in the
-     data, so the note calls them middle estimates.
+     ONE FIGURE (Devin, Dec 24 2026, replacing the ranges of earlier that day): "at least" the residents' low end, with no
+     range, no nonresident amount and no total; the 9% cap reads the same way. The note under the options table says what
+     the figure counts. Total revenue by household group is left out because it was at the middle estimate and would not
+     match. Same words as the card on /2027-priorities.
      LIVE: every estimate is a data-est element refreshed by estimates.js; the values above are a dated record. -->
 
 <style>
@@ -325,42 +325,18 @@ body:not(.sqs-is-page-editing) section.page-section:has(.tfc-pp-ch) .content-wra
 @container (max-width: 1100px) {
     .tfc-pp-cg .tfc-pp-facts { grid-template-columns: minmax(0, 1fr); gap: 16px; }
 }
-/* Residents lead in navy, nonresidents are lighter, the total is small: the order of the card on /2027-priorities. */
-.tfc-pp-cg .tfc-pp-stats { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr); }
-.tfc-pp-cg .tfc-pp-nb { white-space: nowrap; }
-.tfc-pp-cg .tfc-pp-stat .tfc-pp-from { font-size: 1.3rem; line-height: 1.25; font-weight: 700; color: var(--tfc-navy); }
-.tfc-pp-cg .tfc-pp-plus { margin: 18px 0 0; font-size: 1rem; line-height: 1.35; color: #4d6d8f; }
-.tfc-pp-cg .tfc-pp-plus b { display: block; margin-bottom: 3px; font-family: var(--tfc-head); font-weight: 700; font-size: 1.6rem; line-height: 1.1; letter-spacing: -.02em; white-space: nowrap; }
-.tfc-pp-cg .tfc-pp-total { margin: 20px 0 0; padding-top: 16px; border-top: 1px solid var(--tfc-line); font-size: .95rem; line-height: 1.5; color: var(--tfc-mute); }
-.tfc-pp-cg .tfc-pp-total strong { color: var(--tfc-navy); }
-.tfc-pp-cg .tfc-pp-opts td + td { font-weight: 600; color: var(--tfc-mute); white-space: nowrap; }
-.tfc-pp-cg .tfc-pp-opts th:nth-child(2) { color: var(--tfc-navy); }
-.tfc-pp-cg .tfc-pp-opts td:nth-child(2) { font-size: 1.15rem; font-weight: 700; color: var(--tfc-navy); }
-.tfc-pp-cg .tfc-pp-opts td:nth-child(3) { color: #4d6d8f; }
-@container (max-width: 560px) {     /* three ranges side by side are wider than a phone: list them under each option */
-    .tfc-pp-cg .tfc-pp-opts thead { display: none; }
-    .tfc-pp-cg .tfc-pp-opts, .tfc-pp-cg .tfc-pp-opts tbody, .tfc-pp-cg .tfc-pp-opts tr { display: block; }
-    .tfc-pp-cg .tfc-pp-opts tr { padding: 16px 12px; border-bottom: 1px solid var(--tfc-line); }
-    .tfc-pp-cg .tfc-pp-opts tr:first-child { border-top: 1.5px solid var(--tfc-navy); }
-    .tfc-pp-cg .tfc-pp-opts tr.hi { background: #f1f6fc; }
-    .tfc-pp-cg .tfc-pp-opts tr td { display: block; padding: 0; border: 0; background: none; font-size: 1rem; }
-    .tfc-pp-cg .tfc-pp-opts tr td + td { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; margin-top: 10px; }
-    .tfc-pp-cg .tfc-pp-opts tr td:nth-child(2) { font-size: 1.2rem; }
-    .tfc-pp-cg .tfc-pp-opts td + td::before { content: "Residents"; font-size: .95rem; text-align: left; }
-    .tfc-pp-cg .tfc-pp-opts td:nth-child(3)::before { content: "Nonresidents"; }
-    .tfc-pp-cg .tfc-pp-opts td:nth-child(4)::before { content: "Total"; }
-    .tfc-pp-cg .tfc-pp-opts td + td small { grid-column: 2; }
-}
-@container (max-width: 300px) {
-    .tfc-pp-cg .tfc-pp-stat:first-child .tfc-pp-stat-num { font-size: 2.1rem; }
-}
+/* One figure, the low end: "At least" sits over the number. The same as the card on /2027-priorities. */
+.tfc-pp-cg .tfc-pp-stat .tfc-pp-pre { margin: 0 0 4px; font-size: 1.3rem; line-height: 1.25; font-weight: 700; color: var(--tfc-navy); }
+.tfc-pp-cg .tfc-pp-stat:has(.tfc-pp-pre) .tfc-pp-stat-num { color: var(--tfc-navy); }
+.tfc-pp-cg .tfc-pp-table td:first-child small { white-space: nowrap; }
+@container (max-width: 310px) { .tfc-pp-cg .tfc-pp-table td:first-child small { white-space: normal; } }
+.tfc-pp-cg .tfc-pp-opts td + td { font-size: 1.15rem; font-weight: 700; color: var(--tfc-navy); white-space: nowrap; }
 .tfc-pp-cg .tfc-pp-table td + td small { display: block; font-size: .8rem; font-weight: 400; color: var(--tfc-muted); white-space: nowrap; }
 @container (max-width: 420px) {
     .tfc-pp-cg .tfc-pp-table td + td small { white-space: normal; }
 }
 @container (max-width: 760px) {
     .tfc-pp-cg .tfc-pp-table td + td small { font-size: .74rem; }
-    .tfc-pp-cg .tfc-pp-table.hide3 th:nth-child(3), .tfc-pp-cg .tfc-pp-table.hide3 td:nth-child(3) { display: none; }
     .tfc-pp-cg .tfc-pp-bars li { grid-template-columns: minmax(0, 1fr) 60px; gap: 6px 12px; }
     .tfc-pp-cg .tfc-pp-bars li span { grid-column: 1 / -1; }
     .tfc-pp-cg .tfc-pp-bars li .tfc-pp-bar { grid-column: 1; }
@@ -376,7 +352,7 @@ body:not(.sqs-is-page-editing) section.page-section:has(.tfc-pp-ch) .content-wra
         <p class="tfc-pp-lede">Hawai&#699;i taxes a nurse&rsquo;s paycheck at higher rates than an investor&rsquo;s profit from selling stock or land. We want to close that gap.</p>
     </header>
 
-    <div class="tfc-pp-stats"><div class="tfc-pp-stat"><div class="tfc-pp-stat-num"><span class="tfc-pp-nb"><bdi data-est="ord_res_low">$114M</bdi>&ndash;<bdi data-est="ord_res_high">$146M</bdi></span></div><p class="tfc-pp-stat-label"><span class="tfc-pp-from">from residents</span></p><p class="tfc-pp-plus"><b>+ <span class="tfc-pp-nb"><bdi data-est="ord_non_low">$37M</bdi>&ndash;<bdi data-est="ord_non_high">$76M</bdi></span></b> from nonresidents, less certain</p><p class="tfc-pp-total"><strong>Estimated new revenue in 2027</strong> from taxing gains at ordinary rates, depending on how large gains are. In all: <strong><span class="tfc-pp-nb"><bdi data-est="ord_all_low">$151M</bdi>&ndash;<bdi data-est="ord_all_high">$222M</bdi></span></strong>.</p></div><div class="tfc-pp-stat"><div class="tfc-pp-stat-num"><bdi data-est="top1_pct">89%</bdi></div><p class="tfc-pp-stat-label">of the revenue from residents would come from the top 1 percent of households</p></div><div class="tfc-pp-stat"><div class="tfc-pp-stat-num">5.75 pts</div><p class="tfc-pp-stat-label">gap between the top income tax rate on wages (13%) and the capital gains rate (7.25%), up from 3.75 points</p></div></div>
+    <div class="tfc-pp-stats"><div class="tfc-pp-stat"><p class="tfc-pp-pre">At least</p><div class="tfc-pp-stat-num"><bdi data-est="ord_res_low">$114M</bdi></div><p class="tfc-pp-stat-label"><strong>Estimated new revenue in 2027</strong> from taxing gains at ordinary rates</p></div><div class="tfc-pp-stat"><div class="tfc-pp-stat-num"><bdi data-est="top1_pct">89%</bdi></div><p class="tfc-pp-stat-label">of the revenue from residents would come from the top 1 percent of households</p></div><div class="tfc-pp-stat"><div class="tfc-pp-stat-num">5.75 pts</div><p class="tfc-pp-stat-label">gap between the top income tax rate on wages (13%) and the capital gains rate (7.25%), up from 3.75 points</p></div></div>
 
     <section class="tfc-pp-section tfc-pp-part-lead">
         <h2>The loophole</h2>
@@ -397,17 +373,17 @@ body:not(.sqs-is-page-editing) section.page-section:has(.tfc-pp-ch) .content-wra
     <section class="tfc-pp-section tfc-pp-part-tint">
         <h2>What it would do</h2>
         <ul class="tfc-pp-facts">
-            <li>In 2027, raise <strong><span class="tfc-pp-nb"><bdi data-est="ord_res_low">$114M</bdi>&ndash;<bdi data-est="ord_res_high">$146M</bdi></span> from residents</strong> plus <span class="tfc-pp-nb"><bdi data-est="ord_non_low">$37M</bdi>&ndash;<bdi data-est="ord_non_high">$76M</bdi></span> from nonresidents.</li>
+            <li>In 2027, raise <strong>at least <bdi data-est="ord_res_low">$114M</bdi></strong> by taxing gains at ordinary rates.</li>
             <li>Collect about <strong><bdi data-est="top1_pctw">89 percent</bdi></strong> of the resident revenue from the top 1 percent of households. Most local families would pay nothing more.</li>
-            <li>A 9% cap on capital gains would raise <strong><span class="tfc-pp-nb"><bdi data-est="cap_res_low">$42M</bdi>&ndash;<bdi data-est="cap_res_high">$54M</bdi></span> from residents</strong> plus <span class="tfc-pp-nb"><bdi data-est="cap_non_low">$14M</bdi>&ndash;<bdi data-est="cap_non_high">$28M</bdi></span> from nonresidents.</li>
+            <li>A 9% cap on capital gains would raise <strong>at least <bdi data-est="cap_res_low">$42M</bdi></strong> instead.</li>
         </ul>
     </section>
     <div class="tfc-pp-figs">
     <figure class="tfc-pp-fig" style="margin-left:0;margin-right:0">
         <h3>Two ways to raise revenue from capital gains</h3>
-        <p class="tfc-pp-fig-sub">Estimated new revenue in tax year 2027 under Act 24&rsquo;s brackets, accounting for fewer gains being realized at a higher rate, in millions of dollars. The ranges run from lower to higher gains, and the small figures are the middle estimates.</p>
-<div class="tfc-pp-tablewrap"><table class="tfc-pp-table tfc-pp-opts"><thead><tr><th>Option</th><th>Residents</th><th>Nonresidents</th><th>Total</th></tr></thead><tbody><tr class=hi><td>Taxing gains at ordinary rates</td><td><span class="tfc-pp-nb"><bdi data-est="ord_res_low">$114M</bdi>&ndash;<bdi data-est="ord_res_high">$146M</bdi></span><small>middle <bdi data-est="ord_res_central">$132M</bdi></small></td><td><span class="tfc-pp-nb"><bdi data-est="ord_non_low">$37M</bdi>&ndash;<bdi data-est="ord_non_high">$76M</bdi></span><small>middle <bdi data-est="ord_non_central">$49M</bdi></small></td><td><span class="tfc-pp-nb"><bdi data-est="ord_all_low">$151M</bdi>&ndash;<bdi data-est="ord_all_high">$222M</bdi></span><small>middle <bdi data-est="ord_all_central">$181M</bdi></small></td></tr><tr><td>9% cap on capital gains</td><td><span class="tfc-pp-nb"><bdi data-est="cap_res_low">$42M</bdi>&ndash;<bdi data-est="cap_res_high">$54M</bdi></span><small>middle <bdi data-est="cap_res_central">$49M</bdi></small></td><td><span class="tfc-pp-nb"><bdi data-est="cap_non_low">$14M</bdi>&ndash;<bdi data-est="cap_non_high">$28M</bdi></span><small>middle <bdi data-est="cap_non_central">$19M</bdi></small></td><td><span class="tfc-pp-nb"><bdi data-est="cap_all_low">$56M</bdi>&ndash;<bdi data-est="cap_all_high">$82M</bdi></span><small>middle <bdi data-est="cap_all_central">$68M</bdi></small></td></tr></tbody></table></div>
-<p class="tfc-pp-fig-note">These are Hawai&#699;i Appleseed&rsquo;s own estimates from our Census-Forecaster tax model, not Department of Taxation or Legislature figures. Nonresidents are people who sell Hawai&#699;i property or hold Hawai&#699;i business interests while living elsewhere. The ranges reflect how large gains turn out to be: for residents, Hawai&#699;i&rsquo;s share of the nation&rsquo;s gains from 2018 to 2023, leaving out a one-time spike in 2019; for nonresidents, the level of their property sales. In later years (2028&ndash;2031) the middle estimates, residents and nonresidents together, are <bdi data-est="ord_later_min">$173M</bdi>&ndash;<bdi data-est="ord_later_max">$180M</bdi> a year at ordinary rates and <bdi data-est="cap_later_min">$64M</bdi>&ndash;<bdi data-est="cap_later_max">$66M</bdi> with a 9% cap. The figures are higher than earlier versions because the model now uses the Congressional Budget Office&rsquo;s February 2026 capital-gains forecast. Source: Hawai&#699;i Appleseed estimate, Census-Forecaster tax model.</p>
+        <p class="tfc-pp-fig-sub">Estimated new revenue in tax year 2027 under Act 24&rsquo;s brackets, accounting for fewer gains being realized at a higher rate, in millions of dollars.</p>
+<div class="tfc-pp-tablewrap"><table class="tfc-pp-table tfc-pp-opts"><thead><tr><th>Option</th><th>New revenue in 2027</th></tr></thead><tbody><tr class=hi><td>Taxing gains at ordinary rates</td><td>At least <bdi data-est="ord_res_low">$114M</bdi></td></tr><tr><td>9% cap on capital gains</td><td>At least <bdi data-est="cap_res_low">$42M</bdi></td></tr></tbody></table></div>
+<p class="tfc-pp-fig-note">These are Hawai&#699;i Appleseed&rsquo;s own estimates from our Census-Forecaster tax model, not Department of Taxation or Legislature figures. They are the low end of our estimates and count Hawai&#699;i residents only. Nonresidents, who sell Hawai&#699;i property or hold Hawai&#699;i business interests while living elsewhere, would also pay. The low end uses Hawai&#699;i&rsquo;s share of the nation&rsquo;s gains in 2022, the lowest from 2018 to 2023. The model uses the Congressional Budget Office&rsquo;s February 2026 capital-gains forecast. Source: Hawai&#699;i Appleseed estimate, Census-Forecaster tax model.</p>
     </figure>
     <figure class="tfc-pp-fig" style="margin-left:0;margin-right:0">
         <h3>The 7.25% rate mostly benefits the top 1 percent</h3>
@@ -417,8 +393,8 @@ body:not(.sqs-is-page-editing) section.page-section:has(.tfc-pp-ch) .content-wra
     </figure>
     <figure class="tfc-pp-fig" style="margin-left:0;margin-right:0">
         <h3>Where the new tax would fall</h3>
-        <p class="tfc-pp-fig-sub">Taxing capital gains like ordinary income, by resident household income group, tax year 2027, at the middle estimate. Nonresidents are shown in the table above.</p>
-<div class="tfc-pp-tablewrap"><table class="tfc-pp-table hide3"><thead><tr><th>Household group</th><th>Average new tax per household</th><th>Households paying more</th><th>Total new revenue</th></tr></thead><tbody><tr class=hi><td>Top 1%<small>over <bdi data-est="top1_lo">$654,000</bdi></small></td><td><bdi data-est="top1_avg">$23,879</bdi></td><td><bdi data-est="top1_up">99%</bdi></td><td><bdi data-est="top1_total">$117.9M</bdi></td></tr><tr><td>Next 4%<small><bdi data-est="next4_lo">$372,000</bdi>&ndash;<bdi data-est="next4_hi">$653,000</bdi></small></td><td><bdi data-est="next4_avg">$636</bdi></td><td><bdi data-est="next4_up">90%</bdi></td><td><bdi data-est="next4_total">$12.6M</bdi></td></tr><tr><td>Next 15%<small><bdi data-est="next15_lo">$204,000</bdi>&ndash;<bdi data-est="next15_hi">$372,000</bdi></small></td><td><bdi data-est="next15_avg">$25</bdi></td><td><bdi data-est="next15_up">40%</bdi></td><td><bdi data-est="next15_total">$1.8M</bdi></td></tr><tr><td>Next 20%<small><bdi data-est="fourth20_lo">$130,000</bdi>&ndash;<bdi data-est="fourth20_hi">$204,000</bdi></small></td><td><bdi data-est="fourth20_avg">under $1</bdi></td><td><bdi data-est="fourth20_up">10%</bdi></td><td><bdi data-est="fourth20_total">&lt;$0.1M</bdi></td></tr><tr><td>Bottom 60%<small>under <bdi data-est="fourth20_lo">$130,000</bdi></small></td><td>$0</td><td>0%</td><td>$0</td></tr><tr class="tot"><td>All resident households</td><td></td><td></td><td><bdi data-est="ord_res_central">$132M</bdi></td></tr></tbody></table></div>
+        <p class="tfc-pp-fig-sub">Taxing capital gains like ordinary income, by resident household income group, tax year 2027, at the middle estimate.</p>
+<div class="tfc-pp-tablewrap"><table class="tfc-pp-table "><thead><tr><th>Household group</th><th>Average new tax per household</th><th>Households paying more</th></tr></thead><tbody><tr class=hi><td>Top 1%<small>over <bdi data-est="top1_lo">$654,000</bdi></small></td><td><bdi data-est="top1_avg">$23,879</bdi></td><td><bdi data-est="top1_up">99%</bdi></td></tr><tr><td>Next 4%<small><bdi data-est="next4_lo">$372,000</bdi>&ndash;<bdi data-est="next4_hi">$653,000</bdi></small></td><td><bdi data-est="next4_avg">$636</bdi></td><td><bdi data-est="next4_up">90%</bdi></td></tr><tr><td>Next 15%<small><bdi data-est="next15_lo">$204,000</bdi>&ndash;<bdi data-est="next15_hi">$372,000</bdi></small></td><td><bdi data-est="next15_avg">$25</bdi></td><td><bdi data-est="next15_up">40%</bdi></td></tr><tr><td>Next 20%<small><bdi data-est="fourth20_lo">$130,000</bdi>&ndash;<bdi data-est="fourth20_hi">$204,000</bdi></small></td><td><bdi data-est="fourth20_avg">under $1</bdi></td><td><bdi data-est="fourth20_up">10%</bdi></td></tr><tr><td>Bottom 60%<small>under <bdi data-est="fourth20_lo">$130,000</bdi></small></td><td>$0</td><td>0%</td></tr></tbody></table></div>
 <p class="tfc-pp-fig-note">Averages are across every household in the group, including those who owe nothing more. Income is taxable income. Source: same model as above.</p>
     </figure>
     </div>
