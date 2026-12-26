@@ -92,4 +92,6 @@ $PY -I coast/evening.py                                 # the last section
 (cd priorities && node land.mjs land.json post && $PY -I paintland.py post) && $PY -I export.py signs
 ```
 
+Picket fences, and the grass at the foot of a tree, are painted by `yard.py` over the finished scene: `fence` and a tree's `seat` in `jobs.json`. The general brushes are wider than a picket and smear them.
+
 Set `OUT=DIR/` on `export.py`, `spots.py` or `evening.py` to try a picture without replacing the published one. Each script's first lines list its names. Repainting gives the published pictures back exactly, except `front-evening-sky.webp`, which comes out a touch darker than the one in use (it was painted with an earlier version of the script).

@@ -7,7 +7,7 @@ from scipy import ndimage as nd
 from PIL import Image
 from strokes import dab, layer, flow
 from paint import hx, ss, G, mix, ramp, noise, fill, simple, sdist, lit, LW
-import flora
+import flora, yard
 HERE = WORK; R, O = HERE+'ref/', HERE+'planes/'; os.makedirs(O, exist_ok=True); JOBS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'jobs.json')))
 load = lambda n: np.asarray(Image.open(R+n+'.png').convert('RGBA')).astype(np.float32)/255
 def go(C, h, A, rf, lim, sizes, base, bk, T, lenk, op=.95, spill=3., dry=.45, body=1., jit=.05, wob=.4, step=.62, fs=(2.4, 16), full=1, seed=1, detail=1.):
@@ -51,7 +51,11 @@ def front(name, k):
     # behind the houses: far greenery, then the few trees, farthest first; each only where nothing nearer stands in front of it
     cam = flora.Cam(job); free = lambda d: sdist(dist > d).astype(np.float32); F_ = job.get('far', {})
     if F_ is not None: L = flora.Layer((H, W), '#a9c0a3'); flora.far(L, free(cam.d+13), cam, k, **F_); L.C[:], L.A[:] = plug(L.C, L.A, k, 700); L.over(C, h, A)
-    for i, (n, x, z_, tall, yaw, *o) in enumerate(sorted(job.get('trees', []), key=lambda t: t[2])): L = flora.Layer((H, W), '#8fa87a'); flora.tree(L, free(cam.d-z_-1.), cam, n, x, z_, tall, yaw, o[0] if o else {}, k, 5+i); L.over(C, h, A)
+    for i, (n, x, z_, tall, yaw, *o) in enumerate(sorted(job.get('trees', []), key=lambda t: t[2])):
+        o = o[0] if o else {}; lim = free(cam.d-z_-1.); at = flora.stem(n, x, z_, tall, yaw, o) if 'seat' in o else None
+        if at: yard.shade(C, cam, *at, np.where(lawn, lim, -1))
+        L = flora.Layer((H, W), '#8fa87a'); flora.tree(L, lim, cam, n, x, z_, tall, yaw, o, k, 5+i); L.over(C, h, A)
+        if at: yard.foot(C, h, A, cam, *at, lim, k, 60+i)
     stand = G((built | leaf).astype(np.float32), .7*k); C += (ref-C)*stand[..., None]; h *= 1-stand
     go(C, h, A, fill(ref, built, 1.5*k), sdist(built), [34*k, 19*k, 11*k, 6.6*k, 4.4*k, 3.1*k]+[2.1*k]*(name in ('grocery', 'school')), z, .10, .038, 3.2, spill=1.8*k, jit=.040, wob=.12, dry=.42, body=1., fs=(1.2*k, 5*k), seed=3)
     fine = built & (m[..., 2] > .25) & (m[..., 2] < .75) & (m[..., 0] < .2) & (m[..., 1] < .2)      # signs, flags, carts: once more with the finest brush
@@ -59,6 +63,7 @@ def front(name, k):
     if clump.sum() > 60: go(C, h, A, fill(ref, clump, 2*k), sdist(clump), [9.5*k, 7*k, 4.6*k], (N2-.5)*5.5, .55, .055, 1.7, spill=2.*k, jit=.07, wob=1.4, dry=.35, body=1.1, step=.60, fs=(1.5*k, 5*k), full=2, seed=4)
     if blade.sum() > 200: go(C, h, A, fill(ref, blade, 1.2*k), sdist(blade), [9*k, 5.6*k, 4*k, 2.8*k, 2*k], z, .04, .034, 2.8, spill=1.6*k, jit=.07, wob=.18, dry=.4, body=1.1, step=.55, fs=(1.0*k, 3*k), full=2, seed=5)
     for i, b in enumerate(sorted(json.load(open(R+name+'-plants.json')), key=lambda b: b['z'])): L = flora.Layer((H, W), '#8fa87a'); flora.bush(L, free(cam.d-b['z']-b['h']*.5), cam, b['x0'], b['x1'], b['y'], b['z'], b['h'], k, 20+i, b['fl']); L.over(C, h, A)
+    for i, (x0, x1, z_) in enumerate(job.get('fence', [])): yard.fence(C, h, A, cam, x0, x1, z_, k, seed=40+i)
     C, A = plug(C, A, k); save(name+'-front', C, h, A, .30)
 if __name__ == '__main__':
     for n in sys.argv[1:]: t0 = time.time(); k = {'homes-phone': 1.6, 'clinic': 1.75, 'walkup': 1.75, 'school': 1.75, 'grocery': 1.75}.get(n, 1.); os.environ.get('HILLS') and hills(n, k); front(n, k); print(n, round(time.time()-t0, 1), 's', flush=True)
