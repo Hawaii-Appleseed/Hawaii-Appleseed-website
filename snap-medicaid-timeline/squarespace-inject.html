@@ -47,17 +47,17 @@ function __haOnReady(f){document.readyState!=='loading'?setTimeout(f,0):document
 
             /* Theme Colors */
             /* Track colors. Red and Deep Teal stay distinguishable with
-               red-green color blindness; the -soft tints are for numbers on
-               the dark panels, the -ink/-tint pairs for highlighted text. */
+               red-green color blindness; the -ink/-tint pairs are for dates,
+               highlighted text and the pale panels. */
             --accent-medicaid: #C0473A;  /* deep coral */
             --accent-snap: #52796F;  /* Deep Teal */
             --accent: var(--accent-medicaid);
-            --medicaid-soft: #FFD8D0;
-            --snap-soft: #D6E8DB;
             --medicaid-ink: #9A3327;
             --medicaid-tint: #fbe3df;
             --snap-ink: #3e5f56;
             --snap-tint: #e3ece8;
+            --medicaid-mid: #D98D80; /* chart bars that are not the point. design-lint: allow */
+            --snap-mid: #84A98C;     /* the same for SNAP: brand Teal. design-lint: allow */
             --delay: #F4D58D;        /* "Delayed" chip: the one warm neutral, on neither track. design-lint: allow */
 
             /* Layered elevation (tinted toward Charcoal, not flat black) */
@@ -126,6 +126,11 @@ function __haOnReady(f){document.readyState!=='loading'?setTimeout(f,0):document
             letter-spacing: normal;
             text-transform: none;
             color: inherit;
+        }
+
+        /* No single word left alone on the last line of a heading */
+        #snap-medicaid-timeline :is(h3, h4, .total-cost-sub, .p-label) {
+            text-wrap: balance;
         }
 
         /* Manrope has no true italic on Google Fonts - keep emphasis on Poppins italic */
@@ -318,13 +323,18 @@ function __haOnReady(f){document.readyState!=='loading'?setTimeout(f,0):document
 
         #snap-medicaid-timeline .timeline-container {
             position: relative;
-            padding-top: clamp(64px, 8.5vw, 108px);
+            padding-top: 36px;
             padding-bottom: 100px;
         }
 
-        /* Desktop: the two cost pills float over the top of the rails */
+        /* The two cost boxes, lined up with the card and panel columns */
         #snap-medicaid-timeline .total-costs {
-            display: contents;
+            display: grid;
+            grid-template-columns: 45% 45%;
+            justify-content: space-between;
+            max-width: 1000px;
+            margin: 0 auto 40px;
+            padding: 0 var(--gutter);
         }
 
         /* Rails run the height of the event list, whatever its length */
@@ -400,16 +410,14 @@ function __haOnReady(f){document.readyState!=='loading'?setTimeout(f,0):document
             z-index: 12;
             align-self: center;
             margin-bottom: 22px;
-            padding: 4px 14px;
+            padding: 5px 20px;
             border-radius: 999px;
-            background: #fff;
-            border: 1px solid rgba(44,62,80,0.16);
-            box-shadow: 0 1px 3px rgba(28,37,46,0.08);
-            font-size: 0.85rem;
+            background: var(--ink);
+            font-size: 1.5rem;
             font-weight: 800;
-            letter-spacing: 0.04em;
+            letter-spacing: -0.02em;
             line-height: 1.3;
-            color: var(--primary);
+            color: white;
         }
         #snap-medicaid-timeline .timeline-container:not(.snap-active) .year-marker.for-med,
         #snap-medicaid-timeline .timeline-container.snap-active .year-marker.for-snap {
@@ -496,27 +504,13 @@ function __haOnReady(f){document.readyState!=='loading'?setTimeout(f,0):document
             transform: none;
         }
 
-        /* Track color as a straight inset bar, not a border bent round the corners */
-        #snap-medicaid-timeline .timeline-card:not(.second-card)::before {
-            content: '';
-            position: absolute;
-            left: -1px;
-            top: 22px;
-            bottom: 22px;
-            width: 4px;
-            border-radius: 0 4px 4px 0;
-            background: var(--accent);
-        }
-        #snap-medicaid-timeline .timeline-card.snap-card:not(.second-card)::before {
-            background: var(--accent-snap);
-        }
-
         /* Detail panels: beside the card on desktop, below it on mobile.
-           Each track's panels are a deep shade of its own color (coral /
-           Deep Teal), with key numbers in a light tint of it. */
+           Charts, lists and notes sit on a pale tint of the track's color. Solid
+           color is kept for the panels that are one key number (.panel-stat). */
         #snap-medicaid-timeline .timeline-card.second-card {
-            --track: var(--accent-medicaid);
-            --track-soft: var(--medicaid-soft);
+            --p-solid: var(--accent-medicaid);
+            --p-mid: var(--medicaid-mid);
+            --p-num: var(--medicaid-ink);
             position: absolute;
             top: 0;
             right: 0;
@@ -526,83 +520,76 @@ function __haOnReady(f){document.readyState!=='loading'?setTimeout(f,0):document
             display: block;
             min-height: 0;
             padding: 26px 28px 28px;
-            background: linear-gradient(160deg, #8E2E25 0%, #A83A2E 100%);
+            background: var(--medicaid-tint);
             border: none;
-            border-top: 4px solid rgba(255,255,255,0.35);
-            color: #fff;
+            color: var(--ink);
             font-size: 1rem;
             font-weight: 400;
             text-align: left;
-            box-shadow: 0 12px 36px rgba(28,37,46,0.22);
+            box-shadow: none;
             opacity: 0.2;
             transform: translateY(14px);
             transition-delay: 0.08s; /* lands just after its card */
         }
-
         #snap-medicaid-timeline .timeline-card.second-card.snap-card {
-            --track: var(--accent-snap);
-            --track-soft: var(--snap-soft);
-            background: linear-gradient(160deg, #2E4A43 0%, #3E5F56 100%);
+            --p-solid: var(--accent-snap);
+            --p-mid: var(--snap-mid);
+            --p-num: var(--snap-ink);
+            background: var(--snap-tint);
         }
-
+        #snap-medicaid-timeline .timeline-card.second-card.panel-stat {
+            --p-num: white;
+            background: var(--p-solid);
+            color: white;
+        }
         #snap-medicaid-timeline .timeline-card.second-card.visible {
             opacity: 1;
             transform: none;
         }
 
         /* Panel parts */
-        #snap-medicaid-timeline .p-eyebrow {
-            font-family: var(--font-head);
-            font-size: 0.75rem;
-            font-weight: 700;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            color: var(--ash);
-            margin-bottom: 6px;
-        }
         #snap-medicaid-timeline .timeline-card .p-title {
-            font-size: 1.2rem;
-            line-height: 1.3;
-            color: #fff;
+            font-size: 1.3rem;
+            line-height: 1.25;
+            color: inherit;
             margin-bottom: 16px;
         }
+        #snap-medicaid-timeline .p-title .p-icon {
+            display: inline-block;
+            margin-right: 8px;
+            vertical-align: -3px;
+            color: var(--p-num);
+        }
         #snap-medicaid-timeline .p-subtitle {
-            margin: -10px 0 16px;
-            font-size: 0.85rem;
-            color: var(--ash);
+            margin: -12px 0 16px;
+            font-size: 0.9rem;
         }
         #snap-medicaid-timeline .p-value {
             font-family: var(--font-head);
-            font-size: 2.1rem;
-            font-weight: 700;
+            font-size: 2.4rem;
+            font-weight: 800;
             line-height: 1.1;
-            letter-spacing: -0.02em;
-            color: #fff;
+            letter-spacing: -0.03em;
+            white-space: nowrap;
+            color: var(--p-num);
         }
-        /* Key numbers: white, with a short bar in the track's tint above */
-        #snap-medicaid-timeline .p-stat::before {
-            content: '';
-            display: block;
-            width: 28px;
-            height: 3px;
-            margin-bottom: 12px;
-            border-radius: 2px;
-            background: var(--track-soft);
-        }
-        #snap-medicaid-timeline .p-stat + .p-stat {
-            margin-top: 22px;
+        #snap-medicaid-timeline .panel-stat .p-value {
+            font-size: clamp(2rem, 4.6vw, 3rem); /* "19,000\2013 38,000" on one line */
+            letter-spacing: -0.035em;
         }
         #snap-medicaid-timeline .p-label,
         #snap-medicaid-timeline .timeline-card .p-text {
             margin-top: 6px;
-            font-size: 0.95rem;
+            font-size: 1.05rem;
             line-height: 1.5;
-            color: rgba(255,255,255,0.88);
+            color: inherit;
+        }
+        #snap-medicaid-timeline .timeline-card .p-text {
+            font-size: 0.95rem;
         }
         #snap-medicaid-timeline .p-note {
             margin-top: 16px;
-            font-size: 0.78rem;
-            color: var(--ash);
+            font-size: 0.8rem;
         }
         #snap-medicaid-timeline .p-icon {
             display: block;
@@ -629,8 +616,8 @@ function __haOnReady(f){document.readyState!=='loading'?setTimeout(f,0):document
             width: 38px;
             height: 38px;
             border-radius: 10px;
-            background: rgba(255,255,255,0.1);
-            color: var(--track-soft);
+            background: white;
+            color: var(--p-num);
             font-family: var(--font-head);
             font-weight: 800;
             font-size: 0.95rem;
@@ -643,39 +630,36 @@ function __haOnReady(f){document.readyState!=='loading'?setTimeout(f,0):document
             font-weight: 600;
             font-size: 0.95rem;
             line-height: 1.4;
-            color: #fff;
         }
         #snap-medicaid-timeline .p-item-text {
             margin-top: 3px;
             font-size: 0.875rem;
             line-height: 1.45;
-            color: rgba(255,255,255,0.8);
         }
         #snap-medicaid-timeline .p-item-stat {
-            font-size: 0.85rem;
-            color: rgba(255,255,255,0.8);
+            font-size: 0.9rem;
         }
         #snap-medicaid-timeline .p-item-value {
             font-family: var(--font-head);
-            font-size: 1.6rem;
+            font-size: 1.9rem;
             font-weight: 800;
-            color: var(--track-soft);
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+            color: var(--p-num);
         }
         #snap-medicaid-timeline .p-inset {
             margin-top: 14px;
             padding: 16px 12px 12px;
             border-radius: 10px;
-            background: rgba(255,255,255,0.07);
+            background: white;
             display: flex;
             flex-direction: column;
             align-items: center;
-            color: var(--ash);
         }
         #snap-medicaid-timeline .p-inset-title {
             margin: 6px 0 4px;
             font-weight: 600;
             font-size: 0.9rem;
-            color: #fff;
         }
 
         /* icons: a row of labelled icons */
@@ -690,11 +674,11 @@ function __haOnReady(f){document.readyState!=='loading'?setTimeout(f,0):document
             flex-direction: column;
             align-items: center;
             gap: 6px;
-            color: var(--track-soft);
+            color: var(--p-num);
         }
         #snap-medicaid-timeline .p-icons-item span {
-            font-size: 0.78rem;
-            color: rgba(255,255,255,0.85);
+            font-size: 0.85rem;
+            color: var(--ink);
         }
         #snap-medicaid-timeline .p-callout {
             display: flex;
@@ -703,13 +687,12 @@ function __haOnReady(f){document.readyState!=='loading'?setTimeout(f,0):document
             margin-top: 18px;
             padding: 12px 14px;
             border-radius: 10px;
-            background: rgba(0,0,0,0.18);
-            font-size: 0.875rem;
+            background: white;
+            font-size: 0.9rem;
             line-height: 1.45;
-            color: rgba(255,255,255,0.9);
         }
         #snap-medicaid-timeline .p-callout .p-icon {
-            color: var(--track-soft);
+            color: var(--p-num);
             margin-top: 1px;
         }
 
@@ -723,39 +706,33 @@ function __haOnReady(f){document.readyState!=='loading'?setTimeout(f,0):document
             flex: 1 1 0;
             padding: 12px 14px;
             border-radius: 10px;
-            border: 1px solid rgba(255,255,255,0.25);
-            background: rgba(255,255,255,0.06);
+            border: 2px solid transparent;
+            background: white;
         }
         #snap-medicaid-timeline .p-compare-box.is-now {
-            border-color: var(--track-soft);
-            background: rgba(255,255,255,0.12);
+            border-color: var(--p-solid);
         }
         #snap-medicaid-timeline .p-compare-label {
             font-family: var(--font-head);
-            font-size: 0.75rem;
-            font-weight: 700;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            color: var(--ash);
-            margin-bottom: 4px;
+            font-size: 0.85rem;
+            font-weight: 800;
         }
         #snap-medicaid-timeline .p-compare-value {
             white-space: nowrap;
             font-size: 0.85rem;
-            color: rgba(255,255,255,0.85);
         }
         #snap-medicaid-timeline .p-compare-value strong {
             font-family: var(--font-head);
-            font-size: 1.8rem;
+            font-size: 2rem;
             font-weight: 800;
-            color: #fff;
+            letter-spacing: -0.02em;
         }
-        #snap-medicaid-timeline .p-compare-box.is-now strong {
-            color: var(--track-soft);
+        #snap-medicaid-timeline .p-compare-box.is-now :is(.p-compare-label, strong) {
+            color: var(--p-num);
         }
         #snap-medicaid-timeline .p-compare-arrow,
         #snap-medicaid-timeline .p-col-arrow {
-            color: var(--ash);
+            color: var(--p-num);
             flex-shrink: 0;
         }
 
@@ -775,50 +752,40 @@ function __haOnReady(f){document.readyState!=='loading'?setTimeout(f,0):document
             display: flex;
             flex-direction: column;
             align-items: center;
-            color: var(--ash);
         }
         #snap-medicaid-timeline .p-col-value {
             font-family: var(--font-head);
             font-weight: 800;
-            font-size: 0.8rem;
-            color: #fff;
+            font-size: 0.85rem;
             margin-bottom: 4px;
             white-space: nowrap;
+        }
+        #snap-medicaid-timeline .has-arrow .p-col-value {
+            font-size: 1.3rem;
+        }
+        #snap-medicaid-timeline .p-col.is-hl .p-col-value {
+            color: var(--p-num);
         }
         #snap-medicaid-timeline .p-col-bar {
             width: 100%;
             max-width: 46px;
             border-radius: 4px 4px 0 0;
-            background: rgba(255,255,255,0.22);
-            border: 1px solid rgba(255,255,255,0.4);
+            background: var(--p-mid);
         }
         #snap-medicaid-timeline .p-col.is-hl .p-col-bar {
-            background: var(--track-soft);
-            border-color: var(--track-soft);
+            background: var(--p-solid);
         }
         #snap-medicaid-timeline .p-col.is-projected .p-col-bar {
             background: transparent;
-            border: 1.5px dashed var(--track-soft);
+            border: 1.5px dashed var(--p-solid);
         }
         #snap-medicaid-timeline .p-col-label {
             margin-top: 6px;
             font-size: 0.75rem;
-            color: rgba(255,255,255,0.8);
             white-space: nowrap;
         }
         #snap-medicaid-timeline .p-col .p-icon {
             margin-top: 3px;
-        }
-        #snap-medicaid-timeline .p-col-tag {
-            margin-bottom: 6px;
-            padding: 2px 8px;
-            border-radius: 6px;
-            border: 1px solid var(--track-soft);
-            font-family: var(--font-head);
-            font-size: 0.75rem;
-            font-weight: 700;
-            color: var(--track-soft);
-            white-space: nowrap;
         }
 
         /* bars: labelled horizontal bars */
@@ -832,45 +799,43 @@ function __haOnReady(f){document.readyState!=='loading'?setTimeout(f,0):document
             justify-content: space-between;
             align-items: baseline;
             margin-bottom: 6px;
-            font-size: 0.875rem;
-            color: rgba(255,255,255,0.85);
+            font-size: 0.9rem;
         }
         #snap-medicaid-timeline .p-bar-top strong {
             font-family: var(--font-head);
-            font-size: 1.05rem;
+            font-size: 1.15rem;
             font-weight: 800;
-            color: #fff;
         }
         #snap-medicaid-timeline .p-bar-track {
             height: 14px;
             border-radius: 7px;
-            background: rgba(255,255,255,0.1);
+            background: white;
             overflow: hidden;
         }
         #snap-medicaid-timeline .p-bar-fill {
             height: 100%;
             border-radius: 7px;
-            background: rgba(255,255,255,0.4);
+            background: var(--p-mid);
         }
         #snap-medicaid-timeline .p-bar-row.is-highlight .p-bar-fill {
-            background: var(--track-soft);
+            background: var(--p-solid);
         }
         #snap-medicaid-timeline .p-bar-row.is-highlight .p-bar-top strong {
-            font-size: 1.35rem;
-            color: var(--track-soft);
+            font-size: 1.7rem;
+            letter-spacing: -0.02em;
+            line-height: 1.1;
+            color: var(--p-num);
         }
         #snap-medicaid-timeline .p-chip {
             display: inline-block;
             margin-top: 8px;
-            padding: 3px 9px;
+            padding: 3px 10px;
             border-radius: 6px;
-            background: var(--track-soft);
-            color: var(--ink);
+            background: var(--p-solid);
+            color: white;
             font-family: var(--font-head);
-            font-size: 0.75rem;
+            font-size: 0.8rem;
             font-weight: 800;
-            letter-spacing: 0.03em;
-            text-transform: uppercase;
         }
         #snap-medicaid-timeline .p-total {
             display: flex;
@@ -878,16 +843,16 @@ function __haOnReady(f){document.readyState!=='loading'?setTimeout(f,0):document
             align-items: baseline;
             flex-wrap: wrap;
             gap: 4px 12px;
-            margin-top: 16px;
-            padding-top: 12px;
-            border-top: 1px solid rgba(255,255,255,0.2);
-            font-size: 0.875rem;
-            color: rgba(255,255,255,0.85);
+            margin-top: 18px;
+            padding-top: 14px;
+            border-top: 1px solid var(--p-mid);
+            font-size: 0.9rem;
         }
         #snap-medicaid-timeline .p-total strong {
             font-family: var(--font-head);
-            font-size: 1.05rem;
-            color: var(--track-soft);
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: var(--p-num);
         }
 
         /* lists: two labelled groups side by side */
@@ -902,9 +867,8 @@ function __haOnReady(f){document.readyState!=='loading'?setTimeout(f,0):document
             gap: 6px;
             margin-bottom: 8px;
             font-family: var(--font-head);
-            font-size: 0.8rem;
+            font-size: 0.95rem;
             font-weight: 800;
-            color: #fff;
         }
         #snap-medicaid-timeline .p-lists-head .p-icon {
             width: 20px;
@@ -912,11 +876,11 @@ function __haOnReady(f){document.readyState!=='loading'?setTimeout(f,0):document
             padding: 3px;
             border-radius: 50%;
             stroke-width: 3;
-            color: var(--ink);
-            background: var(--ash);
+            color: white;
+            background: var(--p-solid);
         }
         #snap-medicaid-timeline .p-lists-group.is-no .p-lists-head .p-icon {
-            background: var(--medicaid-soft);
+            background: var(--ink);
         }
         #snap-medicaid-timeline .p-lists ul {
             list-style: none;
@@ -927,10 +891,9 @@ function __haOnReady(f){document.readyState!=='loading'?setTimeout(f,0):document
         #snap-medicaid-timeline .p-lists li {
             padding: 8px 10px;
             border-radius: 8px;
-            background: rgba(255,255,255,0.08);
-            font-size: 0.8rem;
+            background: white;
+            font-size: 0.85rem;
             line-height: 1.4;
-            color: rgba(255,255,255,0.9);
         }
 
         /* Stacked cards container (holds second + third cards) */
@@ -956,29 +919,31 @@ function __haOnReady(f){document.readyState!=='loading'?setTimeout(f,0):document
             margin: 0;
         }
 
-        /* Date pill + status + source tag */
+        /* The date leads the card, in the track's color; a date that moved
+           keeps its old one beside it, struck out. Status and source below. */
+        #snap-medicaid-timeline .card-when {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            gap: 2px 12px;
+            margin-bottom: 10px;
+        }
         #snap-medicaid-timeline .card-meta {
             display: flex;
             flex-wrap: wrap;
             align-items: center;
-            gap: 6px 8px;
-            margin-bottom: 15px;
+            gap: 6px 10px;
+            margin-bottom: 14px;
         }
 
-        #snap-medicaid-timeline .timeline-card .date {
-            display: inline-block;
-            background: var(--accent);
-            color: white;
-            padding: 5px 15px;
-            border-radius: 20px;
+        #snap-medicaid-timeline .date {
             font-family: var(--font-head);
-            font-size: 0.85rem;
-            font-weight: 700;
-            line-height: 1.4;
-        }
-
-        #snap-medicaid-timeline .timeline-card.snap-card .date {
-            background: var(--accent-snap);
+            font-size: 2.15rem;
+            font-weight: 800;
+            letter-spacing: -0.035em;
+            line-height: 1.1;
+            white-space: nowrap;
+            color: var(--hl-ink);
         }
 
         #snap-medicaid-timeline .status-chip {
@@ -986,7 +951,7 @@ function __haOnReady(f){document.readyState!=='loading'?setTimeout(f,0):document
             padding: 3px 10px;
             border-radius: 999px;
             font-family: var(--font-head);
-            font-size: 0.75rem;
+            font-size: 0.85rem;
             font-weight: 700;
             line-height: 1.4;
             white-space: nowrap;
@@ -1007,15 +972,21 @@ function __haOnReady(f){document.readyState!=='loading'?setTimeout(f,0):document
             color: var(--ink);
         }
         #snap-medicaid-timeline .status-chip.is-delayed {
+            padding: 5px 14px;
             background: var(--delay);
             color: var(--ink);
+            font-size: 0.95rem;
+            font-weight: 800;
         }
         #snap-medicaid-timeline .was-date {
             font-family: var(--font-head);
-            font-size: 0.8rem;
-            font-weight: 600;
+            font-size: 1.05rem;
+            font-weight: 700;
             color: var(--ink-muted);
             white-space: nowrap;
+        }
+        #snap-medicaid-timeline .was-date s {
+            text-decoration-thickness: 2px;
         }
 
         /* Source tag \2014  which law or action drives the change. Neutral brand
@@ -1025,10 +996,10 @@ function __haOnReady(f){document.readyState!=='loading'?setTimeout(f,0):document
             padding: 3px 10px;
             border-radius: 999px;
             font-family: var(--font-head);
-            font-size: 0.62rem;
+            font-size: 0.75rem;
             font-weight: 700;
             line-height: 1.4;
-            letter-spacing: 0.08em;
+            letter-spacing: 0.03em;
             text-transform: uppercase;
             border: 1px solid transparent;
             white-space: nowrap;
@@ -1041,6 +1012,8 @@ function __haOnReady(f){document.readyState!=='loading'?setTimeout(f,0):document
             color: var(--ink);
             margin-bottom: 10px;
             font-size: 1.4rem;
+            font-weight: 800;
+            letter-spacing: -0.015em;
         }
 
         #snap-medicaid-timeline .timeline-card p,
@@ -1053,10 +1026,12 @@ function __haOnReady(f){document.readyState!=='loading'?setTimeout(f,0):document
         #snap-medicaid-timeline .timeline-card {
             --hl-ink: var(--medicaid-ink);
             --hl-bg: var(--medicaid-tint);
+            --hl-rule: var(--accent-medicaid);
         }
         #snap-medicaid-timeline .timeline-card.snap-card {
             --hl-ink: var(--snap-ink);
             --hl-bg: var(--snap-tint);
+            --hl-rule: var(--accent-snap);
         }
         #snap-medicaid-timeline mark.hl {
             padding: 1px 6px;
@@ -1087,111 +1062,45 @@ function __haOnReady(f){document.readyState!=='loading'?setTimeout(f,0):document
             margin-top: 8px;
         }
 
-        #snap-medicaid-timeline .change + .change:not(.is-warning) {
+        #snap-medicaid-timeline .change + .change {
             padding-top: 18px;
             border-top: 1px solid rgba(47,62,70,0.1);
         }
 
-        /* "What this means": the takeaway, set apart from the rule text */
-        #snap-medicaid-timeline .takeaway {
-            margin: 12px 0 0 2px;
-            padding: 2px 0 2px 12px;
-            border-left: 3px solid var(--ink);
-        }
-        #snap-medicaid-timeline .takeaway-label {
-            display: block;
-            font-family: var(--font-head);
-            font-size: 0.75rem;
-            font-weight: 800;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            color: var(--ink);
-        }
-        #snap-medicaid-timeline .timeline-card .takeaway p {
-            margin-top: 2px;
-            font-size: 0.9rem;
-            color: var(--ink);
-        }
-
-        #snap-medicaid-timeline .change.is-warning {
-            padding: 12px 14px;
-            border-radius: 10px;
-            background: var(--hl-bg);
-        }
-        #snap-medicaid-timeline .change.is-warning .change-title {
-            color: var(--hl-ink);
-        }
-        #snap-medicaid-timeline .change-title .p-icon {
-            display: inline-block;
-            margin: 0 6px 0 0;
-            vertical-align: -3px;
-        }
-
+        /* Before, after and what it means: plain lines, told apart by the
+           color of the rule and the label */
         #snap-medicaid-timeline .before-after {
             display: flex;
             flex-direction: column;
-            gap: 6px;
+            gap: 12px;
             margin-top: 10px;
         }
-
-        #snap-medicaid-timeline .before-section,
-        #snap-medicaid-timeline .after-section {
-            padding: 10px 14px;
-            border-radius: 10px;
+        #snap-medicaid-timeline .before-after > div {
+            padding-left: 14px;
+            border-left: 3px solid var(--ink);
         }
-
-        #snap-medicaid-timeline .before-section {
-            background: rgba(202,210,197,0.28);
-            border-left: 3px solid var(--ash);
+        #snap-medicaid-timeline .before-after > .before-section {
+            border-left-color: var(--ash);
         }
-
-        #snap-medicaid-timeline .after-section {
-            background: #fdf3f1;
-            border-left: 3px solid var(--accent);
+        #snap-medicaid-timeline .before-after > .after-section {
+            border-left-color: var(--hl-rule);
         }
-
-        #snap-medicaid-timeline .timeline-card.snap-card .after-section {
-            background: #f1f5f3;
-            border-left-color: var(--accent-snap);
-        }
-
-        #snap-medicaid-timeline .timeline-card .before-section p {
-            font-size: 0.875rem;
+        #snap-medicaid-timeline .timeline-card .before-after p {
+            font-size: 0.95rem;
             line-height: 1.55;
+            color: var(--ink);
+        }
+        #snap-medicaid-timeline .timeline-card .before-section p {
             color: var(--ink-muted);
         }
-
-        #snap-medicaid-timeline .timeline-card .after-section p {
-            font-size: 0.9rem;
-            color: var(--ink);
-        }
-
         #snap-medicaid-timeline .section-label {
-            display: inline-block;
-            margin-right: 8px;
-            padding: 1px 8px;
-            border-radius: 4px;
+            margin-right: 6px;
             font-family: var(--font-head);
-            font-size: 0.68rem;
-            font-weight: 700;
-            line-height: 1.5;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            vertical-align: 1px;
-        }
-
-        #snap-medicaid-timeline .before-section .section-label {
-            background: rgba(202,210,197,0.7);
+            font-weight: 800;
             color: var(--ink);
         }
-
         #snap-medicaid-timeline .after-section .section-label {
-            background: var(--accent);
-            color: white;
-        }
-
-        #snap-medicaid-timeline .timeline-card.snap-card .after-section .section-label {
-            background: var(--accent-snap);
+            color: var(--hl-ink);
         }
 
         /* Supporting detail that used to sit behind a "More" button */
@@ -1309,6 +1218,7 @@ function __haOnReady(f){document.readyState!=='loading'?setTimeout(f,0):document
             position: relative;
             z-index: 12;
             order: -1; /* after the year marker, before the event */
+            --now: var(--accent-medicaid); /* the year markers are dark, so today takes the track's color */
             align-self: stretch;
             margin-bottom: 22px;
             text-align: center;
@@ -1319,27 +1229,32 @@ function __haOnReady(f){document.readyState!=='loading'?setTimeout(f,0):document
             left: 0;
             right: 0;
             top: 50%;
-            border-top: 1.5px dashed rgba(47,62,70,0.35);
+            border-top: 2px dashed var(--now);
             z-index: -1;
         }
         #snap-medicaid-timeline .timeline-container:not(.snap-active) .today-marker.for-med,
         #snap-medicaid-timeline .timeline-container.snap-active .today-marker.for-snap {
             display: block;
         }
+        #snap-medicaid-timeline .today-marker.for-snap {
+            --now: var(--accent-snap);
+        }
+        #snap-medicaid-timeline .today-marker.before-year {
+            order: -3; /* the next event is in a later year than today */
+        }
         #snap-medicaid-timeline .timeline-container.snap-active .today-marker span {
             transform: translateX(22px);
         }
         #snap-medicaid-timeline .today-marker span {
             display: inline-block;
-            padding: 5px 14px;
+            padding: 5px 16px;
             border-radius: 999px;
-            background: var(--ink);
+            background: var(--now);
             color: #fff;
             font-family: var(--font-head);
-            font-size: 0.8rem;
+            font-size: 0.95rem;
             font-weight: 800;
-            letter-spacing: 0.02em;
-            box-shadow: 0 0 0 4px var(--bg), 0 2px 8px rgba(28,37,46,0.25);
+            box-shadow: 0 0 0 4px var(--bg);
             white-space: nowrap;
         }
 
@@ -1450,76 +1365,47 @@ function __haOnReady(f){document.readyState!=='loading'?setTimeout(f,0):document
            (it used to fade to ~2:1 contrast). Clicking either switches tracks. */
         #snap-medicaid-timeline .total-cost-medicaid,
         #snap-medicaid-timeline .total-cost-snap {
-            position: absolute;
-            top: 0;
-            padding: 12px 22px;
-            cursor: pointer;
+            --box: var(--accent-medicaid);
+            --box-ink: var(--medicaid-ink);
+            padding: 22px 28px 24px;
+            border: 2px solid var(--box);
             border-radius: 16px;
-            text-align: center;
-            font-weight: 700;
-            z-index: 10;
-            border: 2px solid transparent;
-            color: #fff;
-            transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, color 0.2s ease;
+            background: white;
+            color: var(--box-ink);
+            cursor: pointer;
+            transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
         }
-
-        #snap-medicaid-timeline .total-cost-medicaid {
-            left: calc(50% - 21px);
-            transform: translateX(-100%);
-            background: var(--accent-medicaid);
-            border-color: var(--accent-medicaid);
-            box-shadow: 0 10px 28px rgba(192,71,58,0.28);
-        }
-
         #snap-medicaid-timeline .total-cost-snap {
-            left: calc(50% + 43px);
-            background: var(--accent-snap);
-            border-color: var(--accent-snap);
-            box-shadow: 0 10px 28px rgba(82,121,111,0.28);
+            --box: var(--accent-snap);
+            --box-ink: var(--snap-ink);
         }
-
-        #snap-medicaid-timeline .timeline-container.snap-active .total-cost-medicaid {
-            background: #fff;
-            color: var(--medicaid-ink);
-            box-shadow: none;
+        #snap-medicaid-timeline .timeline-container:not(.snap-active) .total-cost-medicaid,
+        #snap-medicaid-timeline .timeline-container.snap-active .total-cost-snap {
+            background: var(--box);
+            color: white;
         }
-
-        #snap-medicaid-timeline .timeline-container:not(.snap-active) .total-cost-snap {
-            background: #fff;
-            color: var(--snap-ink);
-            box-shadow: none;
-        }
-
-        #snap-medicaid-timeline .total-cost-medicaid:hover {
-            transform: translateX(-100%) translateY(-2px);
-        }
-
+        #snap-medicaid-timeline .total-cost-medicaid:hover,
         #snap-medicaid-timeline .total-cost-snap:hover {
             transform: translateY(-2px);
         }
-
         #snap-medicaid-timeline .total-cost-label {
+            margin-bottom: 4px;
             font-family: var(--font-head);
-            font-size: 0.75rem;
+            font-size: 1.05rem;
             font-weight: 800;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-            margin-bottom: 2px;
         }
-
-        #snap-medicaid-timeline .total-cost-sub {
-            margin-top: 2px;
-            font-size: 0.78rem;
-            font-weight: 500;
-            opacity: 0.92;
-        }
-
         #snap-medicaid-timeline .total-cost-amount {
             font-family: var(--font-head);
-            font-size: 1.3rem;
+            font-size: clamp(1.9rem, 4.2vw, 2.6rem);
             font-weight: 800;
-            letter-spacing: -0.01em;
-            line-height: 1.2;
+            letter-spacing: -0.03em;
+            line-height: 1.1;
+            white-space: nowrap;
+        }
+        #snap-medicaid-timeline .total-cost-sub {
+            margin-top: 8px;
+            font-size: 0.95rem;
+            font-weight: 500;
         }
 
         /* Events with no detail panel: on desktop the card takes the full width
@@ -1546,7 +1432,7 @@ function __haOnReady(f){document.readyState!=='loading'?setTimeout(f,0):document
                 grid-template-columns: 1fr 1fr;
                 gap: 0 36px;
             }
-            #snap-medicaid-timeline .track-group.is-wide .change + .change:not(.is-warning) {
+            #snap-medicaid-timeline .track-group.is-wide .change + .change {
                 padding-top: 0;
                 border-top: none;
             }
@@ -1603,30 +1489,20 @@ function __haOnReady(f){document.readyState!=='loading'?setTimeout(f,0):document
                 padding-bottom: 48px;
             }
 
-            /* Cost pills: a two-up row above the timeline */
+            /* Cost boxes: one above the other */
             #snap-medicaid-timeline .total-costs {
-                display: flex;
+                grid-template-columns: 1fr;
                 gap: 10px;
-                padding: 16px var(--gutter) 24px;
+                margin-bottom: 28px;
+                padding-top: 16px;
             }
             #snap-medicaid-timeline .total-cost-medicaid,
-            #snap-medicaid-timeline .total-cost-snap,
-            #snap-medicaid-timeline .total-cost-medicaid:hover,
-            #snap-medicaid-timeline .total-cost-snap:hover,
-            #snap-medicaid-timeline .total-cost-medicaid:active,
-            #snap-medicaid-timeline .total-cost-snap:active {
-                position: static;
-                flex: 1 1 0;
-                min-width: 0;
-                padding: 10px 8px;
-                transform: none;
+            #snap-medicaid-timeline .total-cost-snap {
+                padding: 14px 18px 16px;
             }
             #snap-medicaid-timeline .total-cost-sub {
-                font-size: 0.75rem;
-            }
-            #snap-medicaid-timeline .total-cost-amount {
-                font-size: clamp(0.85rem, 4vw, 0.95rem);
-                white-space: nowrap;
+                margin-top: 4px;
+                font-size: 0.9rem;
             }
 
             #snap-medicaid-timeline #timeline-items {
@@ -1667,12 +1543,11 @@ function __haOnReady(f){document.readyState!=='loading'?setTimeout(f,0):document
 
             #snap-medicaid-timeline .year-marker,
             #snap-medicaid-timeline .timeline-container.snap-active .year-marker {
-                align-self: flex-start;
-                margin-left: calc(var(--rail-x) - var(--gutter));
+                align-self: flex-start; /* starts at the gutter, across the rail */
                 margin-bottom: 16px;
-                padding: 3px 8px;
-                font-size: 0.8rem;
-                transform: translateX(-50%);
+                padding: 4px 14px;
+                font-size: 1.25rem;
+                transform: none;
             }
 
             #snap-medicaid-timeline .timeline-card {
@@ -1682,9 +1557,18 @@ function __haOnReady(f){document.readyState!=='loading'?setTimeout(f,0):document
                 padding: 16px 16px 16px 18px;
                 font-size: 0.95rem;
             }
-            #snap-medicaid-timeline .timeline-card:not(.second-card)::before {
-                top: 18px;
-                bottom: 18px;
+            #snap-medicaid-timeline .date {
+                font-size: 1.85rem;
+            }
+            #snap-medicaid-timeline .was-date {
+                font-size: 0.95rem;
+            }
+            #snap-medicaid-timeline .card-meta {
+                gap: 6px;
+            }
+            #snap-medicaid-timeline .status-chip.is-delayed {
+                padding: 4px 12px;
+                font-size: 0.85rem;
             }
             #snap-medicaid-timeline .timeline-card h3 {
                 font-size: 1.3rem;
@@ -1714,19 +1598,15 @@ function __haOnReady(f){document.readyState!=='loading'?setTimeout(f,0):document
                 margin: 0;
             }
 
-            /* Nothing under 12px */
-            #snap-medicaid-timeline .source-tag,
-            #snap-medicaid-timeline .section-label {
-                font-size: 0.75rem;
-                letter-spacing: 0.06em;
-            }
-
             /* Panels */
             #snap-medicaid-timeline .timeline-card.second-card {
                 padding: 20px 18px 22px;
             }
             #snap-medicaid-timeline .p-value {
-                font-size: 1.8rem;
+                font-size: 2rem;
+            }
+            #snap-medicaid-timeline .panel-stat .p-value {
+                font-size: clamp(1.75rem, 9.4vw, 3rem); /* "19,000\2013 38,000" on one line */
             }
             #snap-medicaid-timeline .p-lists {
                 grid-template-columns: 1fr;
@@ -1735,15 +1615,19 @@ function __haOnReady(f){document.readyState!=='loading'?setTimeout(f,0):document
                 font-size: 0.875rem;
             }
             #snap-medicaid-timeline .p-compare {
-                flex-direction: column;
-                align-items: stretch;
+                gap: 8px;
             }
-            #snap-medicaid-timeline .p-compare-arrow {
-                align-self: center;
-                transform: rotate(90deg);
+            #snap-medicaid-timeline .p-compare-box {
+                padding: 10px 12px;
+            }
+            #snap-medicaid-timeline .p-compare-value span:first-child {
+                display: block; /* "Every" over "12 mo", so the pair stays side by side */
             }
             #snap-medicaid-timeline .p-columns {
                 gap: 4px;
+            }
+            #snap-medicaid-timeline .p-columns:not(.has-arrow) .p-col-value {
+                font-size: 0.75rem;
             }
             #snap-medicaid-timeline .today-marker {
                 margin-bottom: 16px;
@@ -1751,7 +1635,6 @@ function __haOnReady(f){document.readyState!=='loading'?setTimeout(f,0):document
             }
             #snap-medicaid-timeline .today-marker span,
             #snap-medicaid-timeline .timeline-container.snap-active .today-marker span {
-                margin-left: calc(var(--rail-x) - var(--gutter) - 24px);
                 transform: none;
             }
             #snap-medicaid-timeline {
@@ -1808,7 +1691,7 @@ function __haOnReady(f){document.readyState!=='loading'?setTimeout(f,0):document
             <div class="total-cost-snap" onclick="setActiveTimeline('snap')">
                 <div class="total-cost-label">SNAP</div>
                 <div class="total-cost-amount">$15M a year</div>
-                <div class="total-cost-sub">cost to Hawai&#699;i now, up to $119M from Oct 2029</div>
+                <div class="total-cost-sub">cost to Hawai&#699;i now, up to $119M from Oct&nbsp;2029</div>
             </div>
         </div>
         <div class="timeline-track">
@@ -1847,7 +1730,7 @@ function __haOnReady(f){document.readyState!=='loading'?setTimeout(f,0):document
 
     <script>
         // Detail panels are described as data (see buildPanel): stat, list,
-        // icons, compare, columns, bars, lists.
+        // icons, compare, columns, bars, lists, note.
         const medicaidData = [
             { source:'hr1', date: '2025-07-04', title: 'Initial Implementation', desc: 'H.R. 1 signed into law. These changes include: limiting how states can raise money for Medicaid, reducing extra payments to hospitals and providers, and placing restrictions on who will be able to qualify for Medicaid (for low-income adults).',
               secondCard: { type: 'list', title: 'Who will be affected?', items: [
@@ -1857,25 +1740,24 @@ function __haOnReady(f){document.readyState!=='loading'?setTimeout(f,0):document
                         { value: '$2,863', label: '2 people', icon: 'people', h: 95 } ] } },
                   { num: 2, title: 'Refugees, asylum seekers, trafficking victims, and some domestic violence survivors' } ] },
               moreContent: '<ol class="num-list"><li>Freezes provider taxes at their current levels, banning any new taxes or increases, and will gradually lower the maximum tax rate for Medicaid expansion states from 6% to 3.5% by 2032.</li><li>Caps new state-directed payments at Medicare rates (100\u2013110%), with existing higher payments phased down starting in 2028.</li><li>Blocks federal rules that would make it easier to sign up for and keep Medicaid, such as renewing more people automatically with less paperwork, until <strong>October 1, 2034</strong>.</li></ol>' },
-            { source:'hr1', date: '2026-10-01', title: 'First Major Changes', sections: [{heading: 'Fewer immigrants qualify for full Medicaid/CHIP', before: 'Many types of lawfully present immigrants could get full Medicaid or CHIP benefits with federal funding.', after: 'Only a few groups still qualify\u2014mainly green card holders, certain Cuban/Haitian entrants, and citizens of Pacific Island nations with U.S. agreements (COFA).'}, {heading: 'Who loses coverage', note: 'Refugees, humanitarian parolees, asylees, certain trafficking victims, and some survivors of domestic violence no longer qualify for federally funded full Medicaid. Hawai\u02bbi\u2019s Department of Human Services expects most of them to be left with emergency services only; about 200 may qualify for the state-funded aged, blind or disabled program.'}, {heading: 'Emergency Medicaid match drops', before: 'The federal government paid 90% of emergency care costs for noncitizens who would otherwise qualify as expansion adults.', after: 'It pays only the state\u2019s regular share, so states pay more out of their own pocket.'}],
-              secondCard: { type: 'stat', value: '1,200\u2009\u2013\u20092,400', label: 'Hawai\u02bbi members lose coverage', note: 'Source: Hawai\u02bbi Department of Human Services, December 2025' } },
-            { source:'hr1', date: '2027-01-01', title: 'Work Requirements and Six-Month Renewals Begin', sections: [{heading: 'Work requirements begin', before: 'You could stay on Medicaid expansion without proving you had a job or were doing certain activities.', after: 'Adults ages 19\u201364 on Medicaid expansion must prove they\u2019re doing at least <mark class="hl">80 hours per month</mark> of work, job training, school (at least half-time), or community service to keep their coverage.'}, {heading: 'Hawai\u02bbi\u2019s six-month delay', note: 'The rules start January 1, but Hawai\u02bbi is using a federal hold-harmless period so that no one loses Med-QUEST for not meeting the work requirement through <strong>June 30, 2027</strong>.'}, {heading: 'Who\u2019s exempt', note: 'Parents and caregivers of a child 13 or younger or of a person with a disability, pregnant and postpartum people, people who are medically frail, people in substance use treatment, and a few other groups don\u2019t have to meet this requirement.'}, {heading: 'Eligibility checks happen twice as often', before: 'States checked if you still qualified for Medicaid once every 12 months.', after: 'States must check every <mark class="hl">6 months</mark> for adults on Medicaid expansion.<br><br><strong>What this means:</strong> More paperwork, more chances to accidentally lose coverage if you miss a form or deadline. The work requirement delay does not cover these renewals.'}],
+            { source:'hr1', date: '2026-10-01', title: 'First Major Changes', sections: [{heading: 'Fewer immigrants qualify for full Medicaid/CHIP', before: 'Many types of lawfully present immigrants could get full Medicaid or CHIP benefits with federal funding.', after: 'Only a few groups still qualify\u2014mainly green card holders, certain Cuban/Haitian entrants, and citizens of Pacific Island nations with U.S. agreements (COFA).'}, {heading: 'Who loses coverage', aside: true, note: 'Refugees, humanitarian parolees, asylees, certain trafficking victims, and some survivors of domestic violence no longer qualify for federally funded full Medicaid. Hawai\u02bbi\u2019s Department of Human Services expects most of them to be left with emergency services only; about 200 may qualify for the state-funded aged, blind or disabled program.'}, {heading: 'Emergency Medicaid match drops', before: 'The federal government paid 90% of emergency care costs for noncitizens who would otherwise qualify as expansion adults.', after: 'It pays only the state\u2019s regular share, so states pay more out of their own pocket.'}],
+              secondCard: { type: 'stat', value: '1,200\u20132,400', label: 'Hawai\u02bbi members lose coverage', note: 'Source: Hawai\u02bbi Department of Human Services, December 2025' } },
+            { source:'hr1', date: '2027-01-01', title: 'Work Requirements and Six-Month Renewals Begin', sections: [{heading: 'Work requirements begin', before: 'You could stay on Medicaid expansion without proving you had a job or were doing certain activities.', after: 'Adults ages 19\u201364 on Medicaid expansion must prove they\u2019re doing at least <mark class="hl">80 hours per month</mark> of work, job training, school (at least half-time), or community service to keep their coverage.'}, {heading: 'Hawai\u02bbi\u2019s six-month delay', note: 'The rules start January 1, but Hawai\u02bbi is using a federal hold-harmless period so that no one loses Med-QUEST for not meeting the work requirement through <strong>June 30, 2027</strong>.'}, {heading: 'Who\u2019s exempt', aside: true, note: 'Parents and caregivers of a child 13 or younger or of a person with a disability, pregnant and postpartum people, people who are medically frail, people in substance use treatment, and a few other groups don\u2019t have to meet this requirement.'}, {heading: 'Eligibility checks happen twice as often', before: 'States checked if you still qualified for Medicaid once every 12 months.', after: 'States must check every <mark class="hl">6&nbsp;months</mark> for adults on Medicaid expansion.<br><br><strong>What this means:</strong> More paperwork, more chances to accidentally lose coverage if you miss a form or deadline. The work requirement delay does not cover these renewals.'}],
               secondCard: { type: 'stat', value: '6,000', label: 'Hawai\u02bbi members at risk of losing coverage from renewals every six months', note: 'Source: Hawai\u02bbi Department of Human Services, preliminary estimate, December 2025' },
               thirdCard: { type: 'icons', title: 'Work Requirements', value: '80 hrs/month', items: [
                   { icon: 'work', label: 'Work' }, { icon: 'training', label: 'Training' }, { icon: 'school', label: 'School*' }, { icon: 'service', label: 'Service' } ],
                   note: '*Enrolled at least half-time' },
               fourthCard: { type: 'compare', title: 'Eligibility Checks', before: { pre: 'Every', value: '12', post: 'mo' }, after: { pre: 'Every', value: '6', post: 'mo' } } },
-            { source:'hr1', date: '2027-01-01', title: 'Retroactive Coverage Shrinks', sections: [{heading: 'Retroactive coverage shrinks', before: 'Medicaid could pay medical bills from up to <mark class="hl">3 months</mark> before you applied, if you would have qualified then.', after: 'It reaches back only <mark class="hl">1 month</mark> for expansion adults and <mark class="hl">2 months</mark> for everyone else.<br><br><strong>What this means:</strong> People who apply after a hospital stay or sudden illness can be left with bills Medicaid used to cover.'}],
+            { source:'hr1', date: '2027-01-01', title: 'Retroactive Coverage Shrinks', sections: [{heading: 'Retroactive coverage shrinks', before: 'Medicaid could pay medical bills from up to <mark class="hl">3&nbsp;months</mark> before you applied, if you would have qualified then.', after: 'It reaches back only <mark class="hl">1&nbsp;month</mark> for expansion adults and <mark class="hl">2&nbsp;months</mark> for everyone else.<br><br><strong>What this means:</strong> People who apply after a hospital stay or sudden illness can be left with bills Medicaid used to cover.'}],
               secondCard: { type: 'compare', title: 'Retroactive coverage', before: { pre: 'Up to', value: '3', post: 'mo' }, after: { pre: 'Up to', value: '1', post: 'mo' }, note: 'For expansion adults; 2 months for everyone else' } },
-            { source:'hr1', date: '2027-07-01', was: '2027-01-01', delay: '6 months', title: 'Work Requirement Coverage Losses Can Begin', sections: [{heading: 'The hold-harmless period ends', before: 'Through June 30, 2027, Hawai\u02bbi checks whether people meet the work requirement but does not end coverage over it.', after: 'Adults on Medicaid expansion who don\u2019t show they meet the requirement or qualify for an exemption can be denied or lose coverage.'}, {heading: 'If you lose Medicaid for not meeting work requirements', warn: true, note: 'You also can\u2019t get subsidized insurance on the ACA Marketplace (Healthcare.gov). This creates a coverage gap where some people may have no affordable option.'}],
-              secondCard: { type: 'stat', value: '19,000 \u2013 38,000', label: 'Hawai\u02bbi members at risk of losing coverage from work requirements', note: 'Source: Hawai\u02bbi Department of Human Services, preliminary estimate from December 2025, before the delay' } },
-            { source:'hr1', date: '2027-10-01', title: 'Provider Tax Caps Start Dropping', sections: [{heading: 'Provider tax caps start dropping (expansion states only)', before: 'States that expanded Medicaid could tax hospitals/providers up to 6% to help fund Medicaid.', after: 'That 6% cap drops <mark class="hl">half a percentage point a year</mark>: 5.5% from October 2027, 5% from 2028, 4.5% from 2029, 4% from 2030, and <mark class="hl">3.5%</mark> from October 2031.<br><br><strong>What this means:</strong> Expansion states lose a key way to raise money for Medicaid\u2014they\u2019ll have less flexibility to fund their programs.'}, {heading: 'What it means for Hawai\u02bbi', note: 'Hawai\u02bbi\u2019s hospital provider tax is already at 3.5%, so the state Department of Human Services expects little or no impact here.'}],
+            { source:'hr1', date: '2027-07-01', was: '2027-01-01', delay: '6 months', title: 'Work Requirement Coverage Losses Can Begin', sections: [{heading: 'The hold-harmless period ends', before: 'Through June 30, 2027, Hawai\u02bbi checks whether people meet the work requirement but does not end coverage over it.', after: 'Adults on Medicaid expansion who don\u2019t show they meet the requirement or qualify for an exemption can be denied or lose coverage.'}, {heading: 'If you lose Medicaid for not meeting work requirements', warn: true, aside: true, note: 'You also can\u2019t get subsidized insurance on the ACA Marketplace (Healthcare.gov). This creates a coverage gap where some people may have no affordable option.'}],
+              secondCard: { type: 'stat', value: '19,000\u201338,000', label: 'Hawai\u02bbi members at risk of losing coverage from work requirements', note: 'Source: Hawai\u02bbi Department of Human Services, preliminary estimate from December 2025, before the delay' } },
+            { source:'hr1', date: '2027-10-01', title: 'Provider Tax Caps Start Dropping', sections: [{heading: 'Provider tax caps start dropping (expansion states only)', before: 'States that expanded Medicaid could tax hospitals/providers up to 6% to help fund Medicaid.', after: 'That 6% cap drops <mark class="hl">half a percentage point a year</mark>: 5.5% from October 2027, 5% from 2028, 4.5% from 2029, 4% from 2030, and <mark class="hl">3.5%</mark> from October 2031.<br><br><strong>What this means:</strong> Expansion states lose a key way to raise money for Medicaid\u2014they\u2019ll have less flexibility to fund their programs.'}, {heading: 'What it means for Hawai\u02bbi', aside: true, note: 'Hawai\u02bbi\u2019s hospital provider tax is already at 3.5%, so the state Department of Human Services expects little or no impact here.'}],
               secondCard: { type: 'columns', title: 'Cap on provider taxes', height: 90, arrow: true, columns: [
                   { value: '6%', label: 'Before', h: 90 },
-                  { value: '3.5%', label: 'From Oct 2031', h: 52, hl: true } ],
-                  note: 'Hawai\u02bbi\u2019s hospital tax is already at 3.5%' } },
+                  { value: '3.5%', label: 'From Oct 2031', h: 52, hl: true } ] } },
             { source:'hr1', date: '2028-01-01', title: 'Expanded Requirements', sections: [{heading: 'State-directed payments to providers start shrinking', before: 'States could pay hospitals and other providers extra money on top of regular Medicaid rates\u2014sometimes well above Medicare rates.', after: 'States must cut those extra payments by <mark class="hl">10 percentage points per year</mark> until they reach 100% of Medicare rates (or 110% for non-expansion states).<br><br><strong>What this means:</strong> Hospitals and providers that relied on these extra payments will get less money each year, which could affect services.'}, {heading: 'Home equity limit for long-term care is capped', before: 'States set their own home equity limit for Medicaid long-term care within a federal range that rose with inflation ($730,000 to $1,097,000 in 2025).', after: 'The limit can be no higher than <mark class="hl">$1 million</mark>, with no increases for inflation. States may set different rules for homes on farmland.<br><br><strong>What this means:</strong> Some people with expensive homes may no longer qualify for Medicaid long-term care unless they sell or reduce their home equity.'}] },
-            { source:'hr1', date: '2028-10-01', title: 'Mid-Year Adjustments', sections: [{heading: 'States must charge copays for some Medicaid expansion adults', before: 'States could choose whether to charge copays to Medicaid expansion enrollees.', after: 'States <strong>must</strong> charge copays to expansion adults earning more than 100% of the federal poverty level (in Hawai\u02bbi in 2026, $18,360 a year for one person).<br><br>\u2022 Copays can be <mark class="hl">up to $35 per service</mark><br>\u2022 Total out-of-pocket costs capped at <mark class="hl">5% of family income</mark> per year<br>\u2022 <strong>No copays for:</strong> primary care, mental health care, substance use treatment, or care at community health centers, behavioral health clinics and rural health clinics. Emergency care, pregnancy care and family planning stay free too.<br><br><strong>What this means:</strong> People on Medicaid expansion who were used to free or nearly-free care will now have to pay something each time they see a specialist, get lab work, or use certain services\u2014which may cause some to skip care.'}],
+            { source:'hr1', date: '2028-10-01', title: 'Mid-Year Adjustments', sections: [{heading: 'States must charge copays for some Medicaid expansion adults', before: 'States could choose whether to charge copays to Medicaid expansion enrollees.', after: 'States <strong>must</strong> charge copays to expansion adults earning more than 100% of the federal poverty level (in Hawai\u02bbi in 2026, $18,360 a year for one person).<br><br>\u2022 Copays can be <mark class="hl">up to $35 per service</mark><br>\u2022 Total out-of-pocket costs capped at <mark class="hl">5% of family income</mark> per year<br><br><strong>What this means:</strong> People on Medicaid expansion who were used to free or nearly-free care will now have to pay something each time they see a specialist, get lab work, or use certain services\u2014which may cause some to skip care.'}, {heading: 'No copays for', aside: true, note: 'Primary care, mental health care, substance use treatment, or care at community health centers, behavioral health clinics and rural health clinics. Emergency care, pregnancy care and family planning stay free too.'}],
               secondCard: { type: 'icons', title: 'Mandatory copays up to $35', text: 'For people above the poverty line. Applies to some services, such as specialists and lab work.', items: [
                   { icon: 'stethoscope', label: 'Specialists' }, { icon: 'flask', label: 'Lab work' } ] } },
             { source:'hr1', date: '2029-10-01', title: 'Rural Health Fund\u2019s Final Year', desc: 'The $50 billion Rural Health Transformation Program created by H.R. 1 pays out its last <mark class="hl">$10 billion</mark> in fiscal year 2030, which begins October 1, 2029, to states with approved rural health plans.' },
@@ -1890,7 +1772,7 @@ function __haOnReady(f){document.readyState!=='loading'?setTimeout(f,0):document
                   { icon: 'basket', title: 'Food access initiatives', text: 'EBT at farmers\u0027 markets, DA BUX, produce prescriptions, food banks' } ] } },
             { source:'hr1', date: '2025-11-01', title: 'Major SNAP Restrictions Begin', desc: 'Restricted utility deductions and new immigrant restrictions take effect.', moreContent: '<h4 class="detail-head">Restricted Utility Deductions</h4><p>Energy assistance programs will be limited to k\u016bpuna and people with disabilities.</p><h4 class="detail-head">New Immigrant Restrictions</h4><p>Refugees and asylum seekers will lose SNAP eligibility as they apply or recertify. COFA citizens and Cuban/Haitian immigrants will still have access.</p>' },
             { source:'hr1', date: '2026-10-01', title: 'Expanded Work Requirements (ABAWD)', desc: 'The ABAWD age range expands from 18\u201354 to 18\u201364, and work requirements now also apply to households with dependent children aged 14 and older.',
-              secondCard: { type: 'list', eyebrow: 'Previously exempt groups now impacted', title: 'Expanded Work Requirements', items: [
+              secondCard: { type: 'list', title: 'Previously exempt groups now impacted', items: [
                   { icon: 'person', title: 'Adults ages 55\u201364', value: '16,570', unit: 'individuals' },
                   { icon: 'home', title: 'Households with children 14\u201318', value: '10,303', unit: 'households' },
                   { icon: 'shield', title: 'Other vulnerable groups', text: 'Veterans, homeless individuals, former foster youth' } ] },
@@ -1951,20 +1833,22 @@ function __haOnReady(f){document.readyState!=='loading'?setTimeout(f,0):document
         // Each change shows in full: the old rule as a compact grey line, the
         // new one under it. Nothing hides behind a button.
         // "What this means:" / "Why it matters:" at the end of an after-text
-        // becomes its own takeaway row under the before/after pair.
+        // becomes a third line under the before/after pair. A section marked
+        // aside goes in the panel column instead (see appendDetail).
         const TAKEAWAY = /<br><br><strong>(What this means|Why it matters):<\/strong>\s*/;
 
         function buildSectionsHTML(sections, title) {
-            return '<div class="changes">' + sections.map(s => {
+            return '<div class="changes">' + sections.filter(s => !s.aside).map(s => {
                 // a change named like its card would repeat the title right under it
-                let html = `<div class="change${s.warn ? ' is-warning' : ''}">` + (s.heading === title ? '' : `<h4 class="change-title">${s.warn ? icon('alert', 18) : ''}${s.heading}</h4>`);
+                const repeats = s.heading.toLowerCase().startsWith(title.toLowerCase());
+                let html = '<div class="change">' + (repeats ? '' : `<h4 class="change-title">${s.heading}</h4>`);
                 if (s.before && s.after) {
                     const [after, label, takeaway] = s.after.split(TAKEAWAY);
                     html += `<div class="before-after">`
                         + `<div class="before-section"><p><span class="section-label">Before</span>${s.before}</p></div>`
                         + `<div class="after-section"><p><span class="section-label">After</span>${after}</p></div>`
+                        + (takeaway ? `<div class="takeaway"><p><span class="section-label">${label}:</span>${takeaway}</p></div>` : '')
                         + `</div>`;
-                    if (takeaway) html += `<div class="takeaway"><span class="takeaway-label">${label}</span><p>${takeaway}</p></div>`;
                 } else if (s.note) {
                     html += `<p class="change-note">${s.note}</p>`;
                 }
@@ -1979,7 +1863,9 @@ function __haOnReady(f){document.readyState!=='loading'?setTimeout(f,0):document
         }
 
         function buildCardHTML(item) {
-            let html = `<div class="card-meta"><span class="date">${formatDate(item.date)}</span>${delayNote(item)}${sourceBadge(item.source)}</div><h3>${item.title}</h3>`;
+            const was = item.was ? `<span class="was-date">Was <s>${formatDate(item.was)}</s></span>` : '';
+            let html = `<div class="card-when"><span class="date">${formatDate(item.date)}</span>${was}</div>`
+                + `<div class="card-meta">${statusChip(item)}${sourceBadge(item.source)}</div><h3>${item.title}</h3>`;
             if (item.sections) {
                 html += buildSectionsHTML(item.sections, item.title);
             } else if (item.desc) {
@@ -2019,8 +1905,7 @@ function __haOnReady(f){document.readyState!=='loading'?setTimeout(f,0):document
         }
 
         function panelHead(p) {
-            return (p.eyebrow ? `<div class="p-eyebrow">${p.eyebrow}</div>` : '')
-                + (p.title ? `<h3 class="p-title">${p.title}</h3>` : '')
+            return (p.title ? `<h3 class="p-title">${p.icon ? icon(p.icon, 22) : ''}${p.title}</h3>` : '')
                 + (p.subtitle ? `<div class="p-subtitle">${p.subtitle}</div>` : '');
         }
 
@@ -2028,7 +1913,6 @@ function __haOnReady(f){document.readyState!=='loading'?setTimeout(f,0):document
             const cols = p.columns.map((c, i) =>
                 (p.arrow && i > 0 ? `<div class="p-col-arrow">${icon('arrow', 22)}</div>` : '')
                 + `<div class="p-col${c.projected ? ' is-projected' : ''}${c.hl ? ' is-hl' : ''}">`
-                + (c.tag ? `<div class="p-col-tag">${c.tag}</div>` : '')
                 + `<div class="p-col-value">${c.value}</div>`
                 + `<div class="p-col-bar" style="height:${c.h}px"></div>`
                 + `<div class="p-col-label">${c.label}</div>`
@@ -2058,6 +1942,8 @@ function __haOnReady(f){document.readyState!=='loading'?setTimeout(f,0):document
             } else if (p.type === 'compare') {
                 const box = (label, b, now) => `<div class="p-compare-box${now ? ' is-now' : ''}"><div class="p-compare-label">${label}</div><div class="p-compare-value"><span>${b.pre}</span> <strong>${b.value}</strong> <span>${b.post}</span></div></div>`;
                 html += `<div class="p-compare">${box('Before', p.before)}<div class="p-compare-arrow">${icon('arrow', 22)}</div>${box('After', p.after, true)}</div>`;
+            } else if (p.type === 'note') {
+                html += `<p class="p-text">${p.text}</p>`;
             } else if (p.type === 'columns') {
                 html += columnsHTML(p);
             } else if (p.type === 'bars') {
@@ -2080,23 +1966,18 @@ function __haOnReady(f){document.readyState!=='loading'?setTimeout(f,0):document
         // turns into tomorrow at 2pm.
         const TODAY = (d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`)(new Date());
 
-        function statusChip(date) {
-            return date <= TODAY
-                ? `<span class="status-chip is-past">${icon('yes', 12)}In effect</span>`
+        // A change whose start was pushed back says "Delayed" in place of
+        // "Upcoming" until the new date arrives.
+        function statusChip(item) {
+            if (item.date <= TODAY) return `<span class="status-chip is-past">${icon('yes', 12)}In effect</span>`;
+            return item.delay
+                ? `<span class="status-chip is-delayed">Delayed ${item.delay}</span>`
                 : '<span class="status-chip is-future">Upcoming</span>';
         }
 
-        // A change whose start was pushed back: the old date struck out, and
-        // "Delayed" in place of "Upcoming" until the new date arrives.
-        function delayNote(item) {
-            if (!item.was) return statusChip(item.date);
-            return `<span class="was-date">Was <s>${formatDate(item.was)}</s></span>`
-                + (item.date <= TODAY ? statusChip(item.date) : `<span class="status-chip is-delayed">Delayed ${item.delay}</span>`);
-        }
-
-        function todayMarker(trackClass) {
+        function todayMarker(trackClass, nextYear) {
             const marker = document.createElement('div');
-            marker.className = 'today-marker ' + trackClass;
+            marker.className = 'today-marker ' + trackClass + (nextYear > TODAY.slice(0, 4) ? ' before-year' : '');
             marker.innerHTML = `<span>Today \u00b7 ${formatDate(TODAY)}</span>`;
             return marker;
         }
@@ -2283,7 +2164,7 @@ function __haOnReady(f){document.readyState!=='loading'?setTimeout(f,0):document
             return marker;
         }
 
-        // secondCard (+ optional thirdCard): beside the card on desktop, below it on mobile
+        // secondCard, thirdCard, any aside sections, then fourthCard: beside the card on desktop, below it on mobile
         function appendDetail(group, item, trackClass) {
             if (!item.secondCard) return;
             const panel = spec => {
@@ -2292,10 +2173,13 @@ function __haOnReady(f){document.readyState!=='loading'?setTimeout(f,0):document
                 el.innerHTML = buildPanel(spec);
                 return el;
             };
-            if (item.thirdCard) {
+            const asides = (item.sections || []).filter(s => s.aside)
+                .map(s => ({ type: 'note', title: s.heading, text: s.note, icon: s.warn ? 'alert' : '' }));
+            const specs = [item.secondCard, item.thirdCard, ...asides, item.fourthCard].filter(Boolean);
+            if (specs.length > 1) {
                 const stack = document.createElement('div');
                 stack.className = 'stacked-cards';
-                [item.secondCard, item.thirdCard, item.fourthCard].filter(Boolean).forEach(spec => stack.appendChild(panel(spec)));
+                specs.forEach(spec => stack.appendChild(panel(spec)));
                 group.appendChild(stack);
             } else {
                 group.appendChild(panel(item.secondCard));
@@ -2345,8 +2229,8 @@ function __haOnReady(f){document.readyState!=='loading'?setTimeout(f,0):document
                 }
                 // "Today" sits just above each track's first upcoming event
                 if (date > TODAY) {
-                    if (medItems.length && !todayShown.medicaid) { itemDiv.appendChild(todayMarker('for-med')); todayShown.medicaid = true; }
-                    if (snapItems.length && !todayShown.snap) { itemDiv.appendChild(todayMarker('for-snap')); todayShown.snap = true; }
+                    if (medItems.length && !todayShown.medicaid) { itemDiv.appendChild(todayMarker('for-med', year)); todayShown.medicaid = true; }
+                    if (snapItems.length && !todayShown.snap) { itemDiv.appendChild(todayMarker('for-snap', year)); todayShown.snap = true; }
                 }
 
                 // === Medicaid Card(s) \u2014 one or more events can share a date ===
