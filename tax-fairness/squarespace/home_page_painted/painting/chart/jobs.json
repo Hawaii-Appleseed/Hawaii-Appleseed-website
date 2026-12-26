@@ -1,8 +1,8 @@
 {
  "bill": {"view": "bill", "w": 1020, "h": 1030, "ppm": 45.3, "el": 68, "ox": 160, "oy": 487.4, "dpr": 2, "t": 1.4, "sun": [-0.7, 0.62, -0.155], "shadow": 24, "nb": 0.12, "sunI": 1.0, "amb": 0.6,
-  "strips": [{"pct": 14.1, "x": 3.7, "z": -7.2, "foot": 4.35, "rot": 0.018, "rise": 1.0, "curl": 2.4, "head": 6.4, "obj": "coins", "at": 5.0}, {"pct": 10.1, "x": 10.2, "z": -7.2, "foot": 4.35, "rot": -0.014, "rise": 1.0, "curl": 2.4, "head": 6.4, "obj": "watch", "at": 5.0}],
-  "window": {"x": -1.32, "z": -12.09, "w": 19.65, "h": 19.5, "vcuts": [], "cuts": [], "bar": 0.42}, "passes": ["", "paper", "shade"]},
+  "strips": [{"pct": 14.1, "x": 3.7, "z": -7.2, "foot": 3.35, "rot": 0.018, "flat": 1, "head": 6.45, "obj": "coins", "at": 5.0}, {"pct": 10.1, "x": 10.2, "z": -7.2, "foot": 3.35, "rot": -0.014, "flat": 1, "head": 6.45, "obj": "watch", "at": 5.0}],
+  "passes": ["", "paper"]},
  "bill-phone": {"view": "bill", "w": 600, "h": 533, "ppm": 28.05, "el": 68, "ox": 300, "oy": 285, "dpr": 2.5, "t": 1.4, "sun": [-0.7, 0.62, 0.136], "shadow": 24, "nb": 0.12, "sunI": 1.0, "amb": 0.6,
-  "strips": [{"pct": 12.69, "x": -3.2, "z": -7.113, "w": 5.7, "foot": 3.85, "rot": 0.014, "rise": 1.0, "curl": 2.4, "head": 5.95, "obj": "coins", "at": 4.72}, {"pct": 9.09, "x": 3.2, "z": -7.113, "w": 5.7, "foot": 3.85, "rot": -0.012, "rise": 1.0, "curl": 2.4, "head": 5.95, "obj": "watch", "at": 4.72}],
-  "window": {"x": -12.5, "z": -6.12, "w": 26, "h": 14.4, "vcuts": [], "cuts": [], "bar": 0.42}, "passes": ["", "paper", "shade"]}
+  "strips": [{"pct": 12.69, "x": -3.2, "z": -7.113, "w": 5.7, "foot": 3.0, "rot": 0.014, "flat": 1, "head": 6.0, "obj": "coins", "at": 4.72}, {"pct": 9.09, "x": 3.2, "z": -7.113, "w": 5.7, "foot": 3.0, "rot": -0.012, "flat": 1, "head": 6.0, "obj": "watch", "at": 4.72}],
+  "passes": ["", "paper"]}
 }

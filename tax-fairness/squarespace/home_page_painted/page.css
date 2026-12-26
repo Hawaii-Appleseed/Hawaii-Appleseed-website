@@ -28,7 +28,7 @@
 .p-why h4,.p-pays h4,.p-pri h2{color:var(--ink)!important;font-weight:300!important;margin:0!important}
 .p-why p,.p-pays p,.p-pri p,.b-people h1,.b-people h2,.b-people h3,.b-people p{color:var(--ink)!important}
 .p-why a{color:var(--ink)!important}
-/* the chart: two paper receipts, cut to the same scale, on a blue table. --s is one unit of that picture (1 px in a 1440 px window); the papers, their shadows and the window's light are one
+/* the chart: two paper receipts, cut to the same scale, on a blue table. --s is one unit of that picture (1 px in a 1440 px window); the papers and the table's shade are one
    see-through picture (.bills), placed in the same units as the words, so the words can not slide off the paper. Past that picture's edges the shade carries on as its box-shadow.
    Its background is two plain slips of paper: what shows until the picture arrives. --rt is how far down the section the papers start. */
 .p-chart .art img{color:transparent;font-size:0}
@@ -86,7 +86,7 @@
 /* ---- laptops and tablets ---- */
 @media (min-width:768px){
 .p-pays .place{display:none}
-.p-why>.content-wrapper{padding-top:calc(var(--c)*.046)!important;padding-bottom:calc(32.4vw + 30px)!important}
+.p-why>.content-wrapper{padding-top:calc(var(--c)*.046)!important;padding-bottom:calc(19.8vw + 36px)!important}
 .p-why .fe-block-a9e26a01d668a31e7aec{grid-area:1/2/2/14}
 .p-why .fe-block-9ea630a4ce6925fe9b02{grid-area:1/2/2/26}
 .p-why .fe-block-0a8672f994ff84b75c41{grid-area:2/2/3/26;padding:18px 0 0 56.6%}
@@ -112,8 +112,11 @@
 .p-chart .tfc-row-label strong{font-size:calc(28*var(--s))}
 .p-chart .tfc-row-label span{font-size:max(14px,calc(17.6*var(--s)));margin-top:4px}
 .p-chart .tfc-row .tfc-row-value{left:calc(25*var(--s));bottom:calc(25*var(--s));font-size:calc(92*var(--s))}
-.p-pays>.content-wrapper{padding-top:calc(var(--c)*.058)!important;padding-bottom:calc(30.7vw + 28px)!important}
-.p-pays .art{bottom:calc(var(--under)*-1 - 1.75vw)}
+.p-pays{--col:min(1399.75px,96vw)}   /* how wide the words really run: the site stops them at 1,400 */
+.p-pays>.content-wrapper{padding-top:calc(var(--c)*.058)!important;padding-bottom:calc(var(--col)*.2542 + 28px)!important}
+.p-pays .art{bottom:calc(var(--under)*-1 - var(--col)*.0182)}
+/* each building starts under its own amount. Where the words stop growing the street does too, and a wider painting of it fills the screen (street-wide: 2640 units, the usual one is its middle 1440) */
+@media (min-width:1459px){.p-pays .land img{width:max(calc(var(--col)*1.967),103vw);left:calc(50% - max(var(--col)*1.967,103vw)/2)}}
 .p-pays .fe-block-c9b45aabec86ca721724{grid-area:1/2/2/26}
 .p-pays .fe-block-d60e00c69685e0c257cc{grid-area:2/2/3/26}
 .p-pays .fe-block-2bd7de2a2020398f763d{grid-row:3/4!important}
@@ -166,7 +169,7 @@ main p,main .b-rest{font-size:var(--txt)!important;line-height:1.6!important;tex
 .hero h1{font-size:min(18.4vw,88px)!important;line-height:.96!important}
 .hero .oil{height:calc(var(--ph) + 44px);-webkit-mask:var(--solid) 0 0/100% calc(100% - var(--eh) + 1px) no-repeat,var(--eb2) 50% 100%/var(--ew) var(--eh) no-repeat;mask:var(--solid) 0 0/100% calc(100% - var(--eh) + 1px) no-repeat,var(--eb2) 50% 100%/var(--ew) var(--eh) no-repeat}
 /* the painting at the head of a section */
-.p-why{--pic:72vw}
+.p-why{--pic:54vw}
 .p-why .art,.p-chart .art{-webkit-mask:var(--e1) 50% 0/var(--ew) var(--eh) no-repeat,var(--solid) 0 calc(var(--eh) - 1px)/100% calc(100% - 2*var(--eh) + 2px) no-repeat,var(--e2) 50% 100%/var(--ew) var(--eh) no-repeat;mask:var(--e1) 50% 0/var(--ew) var(--eh) no-repeat,var(--solid) 0 calc(var(--eh) - 1px)/100% calc(100% - 2*var(--eh) + 2px) no-repeat,var(--e2) 50% 100%/var(--ew) var(--eh) no-repeat}
 .p-why{--e1:var(--et);--e2:var(--eb2)}
 .p-why .art{top:var(--gap);bottom:auto;height:var(--pic);background:none}

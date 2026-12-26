@@ -92,7 +92,11 @@ $PY -I coast/evening.py                                 # the last section
 (cd priorities && node land.mjs land.json post && $PY -I paintland.py post) && $PY -I export.py signs
 ```
 
-The phone's receipts are drawn 0.9 as long as `pct` would make them, so in `chart/jobs.json` their `pct` is 14.1 and 10.1 times 0.9. Keep both on one factor: their lengths are the chart. `obj` is what lies on a receipt, `at` how far down.
+The phone's receipts are drawn 0.9 as long as `pct` would make them, so in `chart/jobs.json` their `pct` is 14.1 and 10.1 times 0.9. Keep both on one factor: their lengths are the chart. `obj` is what lies on a receipt, `at` how far down. The papers lie `flat` and cast no shadow.
+
+The street (`street` in `jobs.json`) is laid out so each building starts under its own amount on the page: `cx`, `wx`, `sx`, `gx` place the health center, apartments, school and store. It is painted wide; laptops show the middle, screens over 1,458 px all of it, scaled with the words. `checks/suite.mjs` does not check this line-up, so look at 1440 and 1920 after moving anything.
+
+To look at the street from any side, set `TFC_TURN` to a file name ending in `.html`: `paint-all.sh` then writes the model there as one page at every redraw (`turn.mjs`, `scene/turn.js`). Served from a web server, an open tab picks up the newer model by itself and keeps its view.
 
 Picket fences, and the grass at the foot of a tree, are painted by `yard.py` over the finished scene: `fence` and a tree's `seat` in `jobs.json`. The general brushes are wider than a picket and smear them.
 

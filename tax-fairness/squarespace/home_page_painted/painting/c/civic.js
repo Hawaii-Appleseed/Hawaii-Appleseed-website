@@ -1,7 +1,7 @@
 // What the taxes pay for, and the two staircases
 import { T, V, col } from './kit.js';
 import { W, boards, rail, railZ, louver, pane, door, lamp, steps, hip, gable, palm, clump, plumeria, ti, hedge, rock, leaf } from './parts.js';
-import { person, slab, SKIN } from './folk.js';
+import { person, slab, SKIN, ambulance } from './folk.js';
 const GLASS = '#5f93a6';
 const plus = (k, s, x, y, z, c, d = .16) => { k.box(s * .32, s, d, x, y - s / 2, z, c, { under: 1 }); k.box(s, s * .32, d - .002, x, y - s * .16, z, c, { under: 1 }); };
 export { plus };
@@ -25,6 +25,22 @@ export function clinic(k) {
   k.box(2.5, 9.4, .8, 2.75, .2, 3.4, Wt); plus(k, 1.7, 2.75, 7.6, 3.86, B, .2);
   // ramp rail, planting
   rail(k, 4.3, 12, .2, 8.0, .95, '#e9e4da', .3, .035); hedge(k, 4.2, 12.4, 9.3, .8, '#5c9f5f', '#f6f0e0'); for (const x of [4.6, 6.6, 9.4, 11.6]) ti(k, x, 5.4, 1.5, x > 7 ? '#b8456a' : '#4d9a63', .2); pot(k, -2.3, 4.1, .2, 1.1, B); pot(k, -8.8, 4.1, .2, 1.1, B); bench(k, .6, 5.0, 2);
+}
+
+// The health center on the page's street, condensed: the sign pier and a wing two windows wide.
+// The ambulance stands beside it, nose to the street, under an overhang of its own
+export function clinicSmall(k) {
+  const A = '#7cc7c9', B = '#3c73b9', Wt = '#fbf7ef', S = '#d9d2c6', w = 5.7, x0 = 3.8, x1 = x0 + w, c = x0 + w / 2, r = 13.5;
+  const cover = (a, b, z0, z1, h, posts) => { k.box(b - a, .3, z1 - z0, (a + b) / 2, h, (z0 + z1) / 2, Wt, { under: 1 }); k.box(b - a + .06, .1, z1 - z0 + .06, (a + b) / 2, h + .09, (z0 + z1) / 2, A); for (const [x, z] of posts) k.cyl(.1, .1, h - .18, x, .2, z, Wt, { seg: 14 }); };
+  k.box(r - .9, .2, 12.5, (r + .9) / 2, 0, 2.2, S); k.box(3.4, .06, 3.2, 11.6, 0, 9.4, '#cfc8bc');
+  k.box(w, 7.5, 7.4, c, .2, -.7, Wt); for (let i = 0; i < 2; i++) pane(k, 2.4, 1.8, c + (i - .5) * 2.7, 4.9, 3.0, Wt, { nx: 3, glass: GLASS });
+  for (const y of [4.2, 7.1]) k.box(w + .1, .22, 1.25, c + .05, y, 3.6, Wt, { under: 1 }); for (let i = 0; i <= 12; i++) k.box(.09, 2.7, .72, x0 + .15 + i * .455, 4.42, 3.75, [A, '#a9dcd9', B, A, '#dff1ee'][i % 5]);
+  k.box(w + .5, .32, 8.6, c + .3, 7.7, -.4, Wt); k.box(w + .52, .12, 8.66, c + .3, 7.78, -.4, B);
+  k.box(2.5, 9.4, .8, 2.75, .2, 3.4, Wt); plus(k, 1.7, 2.75, 7.6, 3.86, B, .2);
+  for (const s of [-1, 1]) { pane(k, 1.3, 2.5, 5.5 + s * .66, .24, 3.1, '#e9e4da', { glass: '#7fb1be', ny: 1, e: .1 }); k.box(.05, .7, .05, 5.5 + s * .12, 1.0, 3.3, '#5b6472', { under: 1 }); } louver(k, 1.7, 1.5, 8.35, 1.2, 3.0, Wt, { mid: 2 });
+  cover(4.05, 7.1, 3, 4.5, 3.05, []); cover(9.5, 13.3, -2.2, 5.0, 3.2, [[13.05, 4.7], [13.05, -1.9]]);
+  hedge(k, 7.4, 9.5, 5.2, .75, '#5c9f5f', '#f6f0e0'); hedge(k, 1.4, 3.1, 6.6, .75, '#5c9f5f', '#f6f0e0'); ti(k, 2.3, 5.2, 1.5, '#b8456a', .2);
+  k.at(11.45, .2, 1.7, k => ambulance(k, 0, 0), -Math.PI / 2, .9);
 }
 
 const FINE = { e: .9 };                                                                                // signs, carts: painted with the finest brush (scenes.py)
@@ -57,19 +73,26 @@ export function school(k, n = 4, o = {}) {
 
 // Breeze block: a square frame, a ring and four short arms
 function breeze(k, nx, ny, x, y, z, s, c) { for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) k.at(x + (i - (nx - 1) / 2) * s, y + (j + .5) * s, z, k => { const t = s * .1, h = s / 2; k.box(s, t, .2, 0, h - t, 0, c, { under: 1 }); k.box(s, t, .2, 0, -h, 0, c, { under: 1 }); k.box(t, s - 2 * t, .2, h - t / 2, -h + t, 0, c); k.box(t, s - 2 * t, .2, -h + t / 2, -h + t, 0, c); k.cyl(s * .25, s * .25, .2, 0, 0, -.1, c, { rot: [Math.PI / 2, 0, 0], seg: 18, open: 1 }); k.geo(new T.RingGeometry(s * .19, s * .255, 20), 0, 0, .1, c); k.cyl(s * .19, s * .19, .2, 0, 0, -.1, c, { rot: [Math.PI / 2, 0, 0], seg: 18, open: 1 }); for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) k.box(dx ? s * .18 : t, dy ? s * .18 : t, .2, dx * s * .33, dy * s * .33 - (dy ? s * .09 : t / 2), 0, c, { under: 1 }); }); }
+// a screen door in front of a front door: a metal frame with a bar across the middle, the door's own color dimmed behind the mesh. k.fine: the mesh itself, for the model one can turn
+const screen = (k, x, y, z, w, h, c) => { const M = '#ffffff', f = .075, a = col(c), d = col('#59636a'), t = .07, m = '#' + a.clone().lerp(d, t).getHexString(), zz = z + .2; k.box(w, h, .02, x, y, zz, m); for (const s of [-1, 1]) k.box(f, h, .06, x + s * (w - f) / 2, y, zz + .02, M); for (const [yy, hh] of [[0, .16], [h * .46, .1], [h - f, f]]) k.box(w, hh, .06, x, y + yy, zz + .02, M, { under: 1 }); k.box(.04, .16, .07, x + w * .5 - .13, y + h * .47, zz + .06, '#5b6472', { under: 1 });
+  if (k.fine) { const L = '#' + col(m).clone().lerp(col('#20262b'), .45).getHexString(); for (let u = -w / 2 + f + .03; u < w / 2 - f; u += .045) k.box(.006, h - .2, .004, x + u, y + .14, zz + .014, L); for (let v = .19; v < h - f; v += .045) k.box(w - 2 * f, .006, .004, x, y + v, zz + .014, L); } };
 // The three-storey walk-up every neighbourhood has
-export function walkup(k) {
-  const w = 13.2, n = 4, b = w / n, H = 2.85, zw = 1.9, zc = 3.7, wall = '#f4b8a2', Wt = '#fdf8f0', dc = ['#3c73b9', '#fdf8f0', '#3f8f86', '#c2470f', '#8fd0cf', '#3c73b9', '#fdf8f0', '#d4541e', '#3f8f86', '#fdf8f0', '#3c73b9', '#c2470f'];
-  k.box(w + 5.4, .2, 13, 1.7, 0, -1.6, '#d9d2c6'); k.box(w, H * 3 + .3, 8, 0, .2, zw - 4.05, wall);
-  for (let f = 0; f < 3; f++) { const y = .2 + f * H; if (f) { k.box(w + .3, .24, zc - zw + .5, 0, y - .22, (zc + zw) / 2 + .1, Wt, { under: 1 }); rail(k, -w / 2 + .05, w / 2, y, zc + .1, 1.0, Wt, .16, .035); } for (let i = 0; i < n; i++) { const x = -w / 2 + (i + .5) * b; door(k, x - b * .3, y + .02, zw, .9, 2.06, dc[f * 4 + i], '#fdf8f0'); louver(k, 1.5, 1.2, x + b * .17, y + 1.0, zw, Wt, { mid: 2 }); lamp(k, x - b * .3 + .68, y + 2.0, zw + .14, .06); k.box(.12, H - .2, .5, -w / 2 + i * b, y, zw + .24, Wt); } k.box(.12, H - .2, .5, w / 2 - .06, y, zw + .24, Wt); }
-  k.box(w + .9, .3, 11, 0, H * 3 + .3, -.7, Wt); k.box(w + .96, .1, 11.06, 0, H * 3 + .4, -.7, '#3c73b9');
-  for (let i = 0; i < 5; i++) k.at(-w / 2 + 1.5 + i * 2.1, H * 3 + .75, 1.2, k => { k.box(1.95, .06, 1.7, 0, 0, 0, '#34568c', { under: 1 }); for (let j = 1; j < 4; j++) k.box(.03, .07, 1.7, -.975 + j * .4875, 0, 0, '#9fb6d6'); k.box(1.95, .07, .03, 0, 0, 0, '#9fb6d6'); }, 0, 1, 0, .5);
-  // stair tower
-  const X = w / 2 + 2.05, TH = 10.4; k.box(3.9, TH, 6.6, X, .2, -1.2, Wt); k.box(3.16, TH - .9, .1, X, .5, 2.12, '#8fa5ad'); breeze(k, 5, 15, X, .55, 2.35, .63, '#fffaf2'); for (const s of [-1, 1]) k.box(.38, TH + .1, .8, X + s * 1.78, .2, 2.2, wall); k.box(4.2, .3, 7.4, X, TH + .2, -.9, Wt); k.box(4.26, .1, 7.46, X, TH + .3, -.9, '#3c73b9');
-  // lived in: washing, plants, a chair, bikes
-  const wash = (x0, x1, y, cs) => { k.tube([[x0, y, zc - .25], [(x0 + x1) / 2, y - .05, zc - .25], [x1, y, zc - .25]], .012, '#5b6472', { n: 6, seg: 4 }); cs.forEach((c, i) => { const x = x0 + (x1 - x0) * (i + .7) / (cs.length + .4), h = i % 3 === 1 ? .95 : .62, ww = i % 3 === 1 ? .34 : .28; k.quad(V(x - ww, y - h - .04, zc - .2), V(x + ww, y - h - .04, zc - .2), V(x + ww, y - .04, zc - .24), V(x - ww, y - .04, zc - .24), c, { w: .35 }); }); };
-  wash(-5.6, -2.6, .2 + 2 * H + 2.1, ['#3c73b9', '#fdf8f0', '#d4541e', '#8fd0cf']); wash(1.2, 4.1, .2 + H + 2.1, ['#fdf8f0', '#f0c9a8', '#3f8f86']); pot(k, 5.6, 3.2, .2 + 2 * H, .8); pot(k, 3.4, 3.2, .2 + 2 * H, .7, '#3c73b9', '#5aa25c'); pot(k, -1.2, 3.2, .2 + H, .85, '#3f8f86'); pot(k, -5.9, 3.2, .2 + H, .7); pot(k, -.4, 4.4, .2, 1.1); pot(k, -5.8, 4.4, .2, 1);
-  hedge(k, -w / 2 + .2, -1, 6.4, .8, '#5c9f5f', '#ffd3dc'); hedge(k, 1.4, w / 2 + 3.6, 6.4, .8, '#5c9f5f', '#ffd3dc');
+export function walkup(k, n = 4) {      // n: homes on each floor
+  // A Hawaiʻi walk-up: every front door opens on one long open walkway a floor, and the walkways run straight into the stairs at the end. No private balconies, nothing dividing the walkway
+  const b = 3.3, w = n * b, q = w / 13.2, H = 2.85, zw = 1.9, zc = 3.7, zf = 4.05, wall = '#f4b8a2', Wt = '#fdf8f0', dc = '#ffffff';      // one color for every door in the building, as on real ones
+  const l = -w / 2, e = w / 2, bs = .63, pw = bs * 4, px = e + 1.3, pr = px + pw, R = pr + .42, TH = 9.75;      // e: where the homes end and the landing begins; px to pr: breeze blocks; R: the far side of the stairs
+  k.box(R - l + 1.6, .2, 13, (R + l) / 2, 0, -1.6, '#d9d2c6'); k.box(w, H * 3 + .3, 8, 0, .2, zw - 4.05, wall);
+  for (let f = 0; f < 3; f++) { const y = .2 + f * H; if (f) { k.box(pr - l + .15, .28, zf - zw + .15, (pr + l - .15) / 2, y - .26, (zf + zw - .15) / 2, Wt, { under: 1 }); rail(k, l + .02, px - .05, y, zc + .1, 1.0, Wt, .16, .035); }
+    for (let i = 0; i < n; i++) { const x = l + (i + .5) * b; door(k, x - b * .3, y + .02, zw, .9, 2.06, dc, '#fdf8f0'); screen(k, x - b * .3, y + .02, zw, .96, 2.08, dc); louver(k, 1.5, 1.2, x + b * .17, y + 1.0, zw, Wt, { mid: 2 }); lamp(k, x - b * .3 + .68, y + 2.0, zw + .14, .06); }
+    // the stairs: a landing level with the walkway, a flight going up behind it, blocks from this floor to the next
+    if (f) k.box(R - e, .2, 4, (R + e) / 2, y - .2, 1.9, '#d9d2c6', { under: 1 }); if (f < 2) for (let i = 0; i < 9; i++) k.box(.3, .5, 1.25, e + .2 + i * .29, y - .2 + i * H / 9, .9, '#d9d2c6', { under: 1 });
+    k.box(pw, H - .28, .08, (px + pr) / 2, y, zf - .42, '#8fa5ad'); breeze(k, 4, 4, (px + pr) / 2, y + .02, zf - .2, bs, '#fffaf2'); k.box(.14, H - .24, .34, px - .02, y, zf - .22, Wt); }
+  k.box(R - e, TH, 4.6, (R + e) / 2, .2, -2.4, wall); k.box(.42, TH, zf + .3, R - .21, .2, (zf - .3) / 2, wall);
+  k.box(w + .5, .3, 11, -.2, H * 3 + .3, -.7, Wt); k.box(w + .56, .1, 11.06, -.2, H * 3 + .4, -.7, '#3c73b9');
+  for (let i = 0; i < (n > 3 ? 5 : 4); i++) k.at(l + 1.5 + i * 2.1, H * 3 + .75, 1.2, k => { k.box(1.95, .06, 1.7, 0, 0, 0, '#34568c', { under: 1 }); for (let j = 1; j < 4; j++) k.box(.03, .07, 1.7, -.975 + j * .4875, 0, 0, '#9fb6d6'); k.box(1.95, .07, .03, 0, 0, 0, '#9fb6d6'); }, 0, 1, 0, .5);
+  const y3 = .2 + 3 * H - .26; k.box(R - e, TH + .2 - y3, .5, (R + e) / 2, y3, zf - .25, wall, { under: 1 }); k.box(.3, TH + .2 - y3, zf, e + .15, y3, zf / 2, wall, { under: 1 }); k.box(R - e + .3, .3, 9.4, (R + e) / 2, TH + .2, -.3, Wt); k.box(R - e + .36, .1, 9.46, (R + e) / 2, TH + .3, -.3, '#3c73b9');
+  pot(k, -.4, 4.4, .2, 1.1); pot(k, -5.8 * q, 4.4, .2, 1);
+  hedge(k, l + .2, -1, 6.4, .8, '#5c9f5f', '#ffd3dc'); hedge(k, 1.4, e - .2, 6.4, .8, '#5c9f5f', '#ffd3dc'); hedge(k, px + .1, R + .1, 6.4, .8, '#5c9f5f', '#ffd3dc');
 }
 
 // Scalloped edge of an awning, and crates of fruit and greens

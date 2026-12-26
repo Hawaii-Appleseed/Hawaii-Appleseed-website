@@ -1,5 +1,5 @@
-"""The chart section's pictures: a plain blue table, and two paper receipts with the window's light and every shadow as one see-through picture.
-python -W ignore -I -B receipts.py table|table-phone|bill|bill-phone     references: render.mjs jobs.json -> ref/NAME-paper.png, ref/NAME-shade.png. bill is saved as planes/receipts.png, which is the name export.py uses"""
+"""The chart section's pictures: a plain blue table, and two flat paper receipts, with no shadows of their own, and the table's even shade as one see-through picture.
+python -W ignore -I -B receipts.py table|table-phone|bill|bill-phone     references: render.mjs jobs.json -> ref/NAME-paper.png. bill is saved as planes/receipts.png, which is the name export.py uses"""
 import sys, os, json, time, numpy as np
 S = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../coast'); sys.path.insert(0, S); sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 from scipy import ndimage as nd
@@ -18,8 +18,8 @@ def table(name, W, H, k, first, board=138.6*2):                       # k = 1: t
     tb = ramp(t, [(0, '#33689e'), (.28, '#3b74ab'), (.55, '#427eb4'), (.80, '#4d8abd'), (1, '#6299c9')]).astype(np.float32); wob = (noise((8, W), 170*k, 5)[:1]-.5)*3.2*k; gap = np.abs(((y-first*k+board*k*.5+wob) % (board*k))-board*k*.5); tb = mix(tb, hx('#27527f')[None, None], (np.clip(1.9*k-gap+.5, 0, 1)*.86).astype(np.float32)); below = ((y-first*k+wob) % (board*k)); tb = mix(tb, hx('#7fafd6')[None, None], (np.exp(-((below-4.4*k)/(1.5*k))**2)*.34).astype(np.float32))
     C, h, A = tb.copy(), np.zeros((H, W), np.float32), np.ones((H, W), np.float32); z = np.zeros((H, W), np.float32); go(C, h, A, tb, np.full((H, W), 99., np.float32), [s*k for s in (58, 34, 19, 11, 6.5, 4.2)], z, .80, .026, 5.0, spill=1.4*k, jit=.035, wob=.05, dry=.55, body=.9, fs=(1.6*k, 9*k), full=2, seed=1); c = (lit(C, h, .24)*255+.5).astype(np.uint8); Image.fromarray(c).save(O+name+'.png', compress_level=1)
 def receipts(name, k):
-    a, m = warp([load(name+'-paper'), load(name+'-shade')[..., 3:]], 1.1*k, 90*k, 5); H, W = a.shape[:2]; m = m[..., 0]; z = np.zeros((H, W), np.float32); paper = a[..., 3] > .5; d = sdist(paper)
-    # the shade: one coat of dark blue, thinned, its edges left where the brush lifted
+    a, = warp([load(name+'-paper')], 1.1*k, 90*k, 5); H, W = a.shape[:2]; m = np.ones((H, W), np.float32); z = np.zeros((H, W), np.float32); paper = a[..., 3] > .5; d = sdist(paper)
+    # the shade: one even coat of dark blue, thinned, over the whole table. The papers cast no shadow and no window light falls on them (Devin, 2026-12-26)
     on = G(m, 2.2*k)+(noise((H, W), 60*k, 21)-.5)*.30 > .5; lab, n = nd.label(on & ~paper); size = nd.sum(on & ~paper, lab, range(1, n+1)); on = np.concatenate([[False], size > 2600*k*k])[lab]; on |= nd.binary_dilation(paper, iterations=int(2*k)) & nd.binary_dilation(on, iterations=int(5*k)); ds = sdist(on); g1, g2 = rows((H, W), 5*k, 260*k, 13), rows((H, W), 26*k, 500*k, 16); ref = mix(np.ones((H, W, 3), np.float32)*SHADE, hx('#1d4377')[None, None], np.clip((g1-.5)*.9+(g2-.5)*.9, 0, 1).astype(np.float32)); C, h, A = ref.copy(), z.copy(), z.copy()
     go(C, h, A, ref, ds, [s*k for s in (58, 34, 19, 11, 6.5)], z, .78, .012, 5.0, spill=5*k, jit=.035, wob=.07, dry=.62, body=.9, fs=(1.6*k, 9*k), full=2, seed=2); A = np.maximum(A, np.clip((ds-3*k)/(9*k), 0, 1)); C = lit(C, h, .20)
     yy, xx = np.mgrid[0:H, 0:W]; rim = np.minimum.reduce([xx, yy, W-1-xx, H-1-yy]).astype(np.float32); even = 1-ss(24*k, 90*k, rim); C = mix(C, SHADE[None, None], even.astype(np.float32)); As = A*(DEEP+(1-even)*(g2-.5)*.10)
