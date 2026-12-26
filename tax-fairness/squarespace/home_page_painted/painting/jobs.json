@@ -26,7 +26,6 @@
   "gs": 1.0,
   "trees": [["tree_small_02", 27.4, -7, 7.6, 2.2]],
   "bays": 3,
-  "pole": -6.55,
   "cross": 4.1,
   "store": {"lx": -0.8},
   "sign": {"hedge": 0.5}
@@ -88,8 +87,7 @@
   "up": 0.8,
   "bays": 4,
   "bus": -3.2,
-  "trees": [["tree_small_02", 12.4, -4.5, 5.0, 0.9]],
-  "pole": -9.4
+  "trees": [["tree_small_02", 12.4, -4.5, 5.0, 0.9]]
  },
  "grocery": {
   "view": "one",
