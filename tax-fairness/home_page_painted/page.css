@@ -1,0 +1,253 @@
+/* The whole front page painted. The opening view is untouched; every section under it gets a painted scene, and the scenes meet in loose brush edges.
+   Section and block ids are Squarespace's own. --c is the width of the words, --mw and --mh the size of a brushed edge, --over how far a scene laps onto its neighbor, --under how far the neighbor runs on beneath it. */
+:root{--ink:#253551;--c:min(1500px,96vw);--mw:max(100vw,1100px);--mh:calc(var(--mw)*.05903);--over:calc(var(--mh)*.4);--under:calc(var(--mh)*.2);--solid:linear-gradient(#000,#000)}
+.hero{z-index:0}
+/* the sky runs on 30px behind the header, which is briefly shorter on phones when someone scrolls back to the top of the live page */
+.hero .oil{top:calc(var(--hh) - 30px)}
+.hero .oil img{margin-top:30px}
+.p-why,.p-chart,.p-pays,.p-pri,.b-people{position:relative;overflow:visible!important;background:none!important;min-height:0!important;align-items:flex-start!important}
+.p-why,.p-pays,.b-people{z-index:1}.p-chart,.p-pri{z-index:2}
+.p-why>.section-border,.p-chart>.section-border,.p-pays>.section-border,.p-pri>.section-border,.b-people>.section-border,.b-photo,.p-pays .TextShape-node,.b-people .TextShape-node,.p-chart .tfc-axis,.p-pays .tfc-symbol{display:none!important}
+.p-why>.content-wrapper,.p-chart>.content-wrapper,.p-pays>.content-wrapper,.p-pri>.content-wrapper,.b-people>.content-wrapper{position:relative;z-index:1}
+.p-why .fluid-engine,.p-chart .fluid-engine,.p-pays .fluid-engine,.p-pri .fluid-engine{grid-template-rows:none;grid-auto-rows:auto;row-gap:0}
+.art{position:absolute;left:0;right:0;overflow:hidden;z-index:0;pointer-events:none}
+.art img{display:block;position:absolute;max-width:none;height:auto;backface-visibility:hidden}
+.art.moves [data-d]{will-change:transform}
+.p-why .art,.p-pays .art{top:calc(var(--under)*-1);bottom:calc(var(--under)*-1)}
+.p-why .art{top:calc(var(--over)*-1)}
+/* a dark blue under the table's painting: the white words can be read before it loads */
+.p-chart .art{background:#2b5b8d}
+.p-chart{--e1:var(--et2);--e2:var(--eb)}.p-pri{--e1:var(--et3);--e2:var(--eb2)}
+.p-chart .art{top:calc(var(--over)*-1);bottom:calc(var(--over)*-1);-webkit-mask:var(--e1) 50% 0/var(--mw) var(--mh) no-repeat,var(--solid) 0 calc(var(--mh) - 1px)/100% calc(100% - 2*var(--mh) + 2px) no-repeat,var(--e2) 50% 100%/var(--mw) var(--mh) no-repeat;mask:var(--e1) 50% 0/var(--mw) var(--mh) no-repeat,var(--solid) 0 calc(var(--mh) - 1px)/100% calc(100% - 2*var(--mh) + 2px) no-repeat,var(--e2) 50% 100%/var(--mw) var(--mh) no-repeat}
+.air{position:absolute;inset:0;overflow:hidden}
+.p-pri .air{bottom:25vw}
+.p-why .air{-webkit-mask:var(--et) 50% 0/var(--mw) var(--mh) no-repeat,var(--solid) 0 calc(var(--mh) - 1px)/100% 100% no-repeat;mask:var(--et) 50% 0/var(--mw) var(--mh) no-repeat,var(--solid) 0 calc(var(--mh) - 1px)/100% 100% no-repeat}
+.land{position:absolute;inset:0}
+.land img{bottom:0;left:-1.5vw;width:103vw}
+/* words: the site's fonts, larger */
+.p-why h4,.p-pays h4,.p-pri h2{color:var(--ink)!important;font-weight:300!important;margin:0!important}
+.p-why p,.p-pays p,.p-pri p,.b-people h1,.b-people h2,.b-people h3,.b-people p{color:var(--ink)!important}
+.p-why a{color:var(--ink)!important}
+/* the chart: two paper receipts, cut to the same scale, on a blue table. --s is one unit of that picture (1 px in a 1440 px window); the papers, their shadows and the window's light are one
+   see-through picture (.bills), placed in the same units as the words, so the words can not slide off the paper. Past that picture's edges the shade carries on as its box-shadow.
+   Its background is two plain slips of paper: what shows until the picture arrives. --rt is how far down the section the papers start. */
+.p-chart .art img{color:transparent;font-size:0}
+.p-chart .bills{box-shadow:0 0 0 4000px rgba(11,42,89,.4196);--p:linear-gradient(#fffdf7,#fffdf7)}
+.p-chart .tfc-chart{--tfc-ink:#fff;--tfc-muted:#fff;max-width:none;margin:0;padding:0;border-radius:0;background:none;color:#fff}
+.p-chart .tfc-chart-title{color:#fff;letter-spacing:-.022em;line-height:1.15;text-wrap:balance}
+.p-chart .tfc-chart-sub{text-wrap:balance}
+.p-chart .tfc-chart-rows{position:relative;display:block}
+.p-chart .tfc-row{position:absolute;top:0;display:block;transform-origin:50% 0}
+.p-chart .tfc-row--low{left:0}.p-chart .tfc-row--top{right:0}
+.p-chart .tfc-row-bar{display:none}
+.p-chart .tfc-row-track{display:contents}
+.p-chart .tfc-row-label{position:absolute;margin:0}
+.p-chart .tfc-row-label strong{color:var(--ink);letter-spacing:-.015em;text-transform:none;line-height:1.2}
+.p-chart .tfc-row-label span{color:var(--ink);line-height:1.35;max-width:9.6em}
+.p-chart .tfc-row .tfc-row-value{position:absolute;color:var(--ink);font-weight:300;letter-spacing:-.022em;line-height:1}
+.p-chart a.tfc-chart-btn{background:#fff!important;color:var(--ink)!important;border-color:#fff!important}
+.p-chart a.tfc-chart-btn:hover{background:#e2eefb!important}
+.p-pri .sqs-button-element--primary,.b-people .sqs-button-element--primary{background:var(--ink)!important;color:#fff!important;border-color:var(--ink)!important}
+.p-pri .sqs-button-element--primary:hover,.b-people .sqs-button-element--primary:hover{background:#3c73b9!important;border-color:#3c73b9!important}
+.p-why a:focus-visible,.p-pri a:focus-visible,.b-people a:focus-visible{outline:3px solid var(--ink)!important;outline-offset:4px}
+.p-chart a:focus-visible{outline:3px solid #fff!important;outline-offset:4px}
+/* what taxes pay for: each amount stands over the place it pays for */
+.p-pays .tfc-icon-card{border:0;border-radius:0;background:none;padding:0;display:block}
+.p-pays .tfc-card-title,.p-pays .tfc-card-cost,.p-pays .tfc-card-desc{color:var(--ink)}
+.p-pays .tfc-card-title{letter-spacing:-.012em}
+.p-pays .tfc-card-cost{letter-spacing:-.03em;line-height:1.1}
+/* our priorities: three signs on the Capitol's lawn. .art is the sky behind the section's words; .ground, the building and its lawn, hangs from the top edge of the signs.
+   A sign is as tall as its words need: its painted board stretches to fit, and the plain color under it stands in until the picture arrives.
+   --sw is a sign's width, --leg how much of its stake shows under it, --at where the stake stands, --t its tilt. */
+/* a shadow may run past the window's edge: Squarespace's own overflow-x:clip on the grid cuts it there; browsers too old for clip cut it at the page */
+@supports not (overflow:clip){.p-pri .fluid-engine{overflow:visible!important}main{overflow:hidden}}
+.p-pri .fe-block{position:relative}
+.p-pri .b-signs{z-index:1!important}
+.p-pri .ground{position:absolute;left:0;right:0;overflow:hidden;pointer-events:none;}
+.p-pri .ground img{display:block;position:absolute;max-width:none;height:auto;backface-visibility:hidden}
+.signs{position:relative;list-style:none;margin:0;padding:0}
+.signs li{position:relative;box-sizing:border-box;width:var(--sw);margin:0;display:flex;flex-direction:column;justify-content:center;text-align:center;transform:rotate(var(--t));isolation:isolate;--on:var(--ink);--board:#f8f6ef}
+.signs li:nth-child(2){--on:#fff;--board:#2f62a4}
+.signs li::before{content:"";position:absolute;inset:5px;z-index:-1;background:var(--board)}
+.signs img{position:absolute;display:block;max-width:none;pointer-events:none}
+.signs .board{inset:0;width:100%;height:100%;object-fit:fill;z-index:-1}
+.signs .post{z-index:-2;height:auto;width:calc(var(--sw)*var(--pw));left:calc(var(--at) - var(--sw)*var(--pw)*var(--px));top:calc(100% - var(--sw)*var(--py))}
+.signs h3{margin:0!important;color:var(--on)!important;font-family:halyard-display!important;font-weight:700!important;letter-spacing:-.018em!important;line-height:1.08!important;text-wrap:balance}
+.signs h3 a{color:inherit!important;text-decoration:none!important}
+.signs h3 a::after{content:"";position:absolute;inset:0}
+.signs li:hover h3 a{text-decoration:underline!important;text-decoration-thickness:.07em!important;text-underline-offset:.13em}
+.signs h3 a:focus-visible{outline:0!important}
+.signs h3 a:focus-visible::after{outline:3px solid var(--ink);outline-offset:5px}
+.p-pri .signs p{margin:.5em 0 0!important;color:var(--on)!important;font-family:halyard-display!important;font-weight:400!important;letter-spacing:.002em!important;line-height:1.36!important;text-wrap:balance!important}
+.b-join{white-space:nowrap}
+.b-evening{position:absolute;top:calc(var(--under)*-1);left:0;right:0;bottom:0;overflow:hidden;z-index:0;pointer-events:none}
+.b-evening img{position:absolute;max-width:none;backface-visibility:hidden}
+
+/* ---- laptops and tablets ---- */
+@media (min-width:768px){
+.p-pays .place{display:none}
+.p-why>.content-wrapper{padding-top:calc(var(--c)*.046)!important;padding-bottom:calc(32.4vw + 30px)!important}
+.p-why .fe-block-a9e26a01d668a31e7aec{grid-area:1/2/2/14}
+.p-why .fe-block-9ea630a4ce6925fe9b02{grid-area:1/2/2/26}
+.p-why .fe-block-0a8672f994ff84b75c41{grid-area:2/2/3/26;padding:18px 0 0 56.6%}
+.p-why .fe-block-9ea630a4ce6925fe9b02 .sqs-html-content{display:grid;grid-template-columns:50.7fr 43.4fr;column-gap:5.9%}
+.p-why h4{margin-top:36px!important;font-size:calc(var(--c)*.0383)!important;line-height:1.12!important;letter-spacing:-.022em!important}
+.p-why p{font-size:clamp(16px,calc(var(--c)*.01374),20px)!important;line-height:1.64!important}
+.p-why .fe-block-9ea630a4ce6925fe9b02 p{margin:0!important}
+.air img{left:-1.5vw;width:103vw;top:-3%;height:106%;object-fit:cover;object-position:0 100%}   /* this end of the sky has its blue where the roofs are white */
+.p-pri .air img{object-position:50% 100%}
+.p-chart{--s:max(.72px,calc(min(1399.75px,96vw)/1382.4));--rt:calc(115*var(--s));--rx:clamp(0px,(1152px - 100vw)*.2,70px)}
+.p-chart>.content-wrapper{padding-top:var(--rt)!important;padding-bottom:calc(127*var(--s))!important}
+.p-chart .table{top:-20px;left:-1.5vw;width:103vw;height:calc(100% + 40px);object-fit:cover}
+.p-chart .bills{left:calc(min(100% - 2vw,50% + 699.87px) - 851.2*var(--s) + var(--rx));top:calc(var(--over) + var(--rt) - 185*var(--s));width:calc(1020*var(--s));height:calc(1030*var(--s));background:var(--p) calc(222*var(--s)) calc(195*var(--s))/calc(221*var(--s)) calc(573*var(--s)) no-repeat,var(--p) calc(505*var(--s)) calc(195*var(--s))/calc(228*var(--s)) calc(405*var(--s)) no-repeat}
+.p-chart .tfc-chart{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:.55fr auto auto auto auto 1fr;column-gap:calc(130*var(--s));justify-items:start}
+.p-chart .tfc-chart-title{grid-area:2/1;font-size:clamp(33px,calc(var(--c)*.042),63px);margin-bottom:14px}
+.p-chart .tfc-chart-sub{grid-area:3/1;font-size:clamp(17px,calc(var(--c)*.0152),22px);margin-bottom:calc(var(--c)*.018)}
+.p-chart .tfc-chart-caption{grid-area:4/1;font-size:clamp(17px,calc(var(--c)*.0148),21.5px);max-width:23.2em;text-wrap:balance;margin:0 0 calc(var(--c)*.024)}
+.p-chart a.tfc-chart-btn{grid-area:5/1}
+.p-chart .tfc-chart-rows{grid-area:1/2/-1/3;align-self:start;width:calc(530*var(--s));height:calc(592.2*var(--s));margin:0 calc(111.4*var(--s) - var(--rx)) 0 0}
+.p-chart .tfc-row{width:calc(235.6*var(--s))}
+.p-chart .tfc-row--low{height:calc(14.1*42*var(--s));transform:rotate(-1.03deg)}.p-chart .tfc-row--top{height:calc(10.1*42*var(--s));transform:rotate(.8deg)}
+.p-chart .tfc-row-label{left:calc(30*var(--s));top:calc(31*var(--s))}
+.p-chart .tfc-row-label strong{font-size:calc(28*var(--s))}
+.p-chart .tfc-row-label span{font-size:max(14px,calc(17.6*var(--s)));margin-top:4px}
+.p-chart .tfc-row .tfc-row-value{left:calc(25*var(--s));bottom:calc(25*var(--s));font-size:calc(92*var(--s))}
+.p-pays>.content-wrapper{padding-top:calc(var(--c)*.058)!important;padding-bottom:calc(30.7vw + 28px)!important}
+.p-pays .art{bottom:calc(var(--under)*-1 - 1.75vw)}
+.p-pays .fe-block-c9b45aabec86ca721724{grid-area:1/2/2/26}
+.p-pays .fe-block-d60e00c69685e0c257cc{grid-area:2/2/3/26}
+.p-pays .fe-block-2bd7de2a2020398f763d{grid-row:3/4!important}
+.p-pays h4{margin-top:10px!important;font-size:clamp(20px,calc(var(--c)*.02135),32px)!important;line-height:1.4!important;letter-spacing:-.012em!important}
+.p-pays .tfc-icon-grid{grid-template-columns:repeat(4,1fr);gap:0 3.1%;padding:calc(var(--c)*.044) 0 0}
+.p-pays .tfc-card-title{font-size:clamp(17px,calc(var(--c)*.0159),24px)}
+.p-pays .tfc-card-cost{font-size:clamp(25px,calc(var(--c)*.0333),50px);margin:4px 0 8px}
+.p-pays .tfc-card-desc{font-size:clamp(15px,calc(var(--c)*.01205),18px);line-height:1.5}
+.p-pri{--sw:clamp(236px,28.5vw,456px);--leg:calc(var(--sw)*.2176);--at:50%;--pw:1.3659;--px:.2871;--py:.1585}
+.p-pri>.content-wrapper{padding-top:calc(var(--c)*.042)!important;padding-bottom:0!important}
+.p-pri .art{top:calc(var(--over)*-1);bottom:0;-webkit-mask:var(--e1) 50% 0/var(--mw) var(--mh) no-repeat,var(--solid) 0 calc(var(--mh) - 1px)/100% 100% no-repeat;mask:var(--e1) 50% 0/var(--mw) var(--mh) no-repeat,var(--solid) 0 calc(var(--mh) - 1px)/100% 100% no-repeat}
+.p-pri .ground{top:-24.6vw;bottom:calc(var(--over)*-1);-webkit-mask:var(--solid) 0 0/100% calc(100% - var(--mh) + 1px) no-repeat,var(--e2) 50% 100%/var(--mw) var(--mh) no-repeat;mask:var(--solid) 0 0/100% calc(100% - var(--mh) + 1px) no-repeat,var(--e2) 50% 100%/var(--mw) var(--mh) no-repeat}
+.p-pri .ground img{left:-1.5vw;width:103vw;top:0}
+.p-pri .b-signs{grid-area:3/1/4/-1;margin-top:26vw;padding-bottom:calc(var(--leg) + 6.2vw)}
+.signs{display:flex;justify-content:center;gap:clamp(13px,8vw - 48px,52px)}
+.signs li{min-height:calc(var(--sw)*.62);padding:max(18px,calc(var(--sw)*.056)) calc(var(--sw)*.055) max(20px,calc(var(--sw)*.066));--t:-2.2deg}
+.signs li:nth-child(2){top:calc(var(--sw)*.11);--t:1.3deg}.signs li:nth-child(3){--t:-1.1deg}
+.signs h3{font-size:clamp(21px,2.58vw,41px)!important}
+.p-pri .signs p{font-size:clamp(15.5px,1.39vw,22px)!important}
+.p-pri .fe-block-71f8ff26959a22ce2895{grid-area:1/2/2/11}
+.p-pri .fe-block-7f704f61deb5364d3154{grid-area:2/2/3/8;margin-top:22px;height:58px;width:206px}
+.p-pri .fe-block-2226f6107064af8020da{grid-area:1/11/3/26;padding-top:14px}
+.p-pri h2{font-size:calc(var(--c)*.0608)!important;line-height:1!important;letter-spacing:-.022em!important}
+.p-pri .fe-block-2226f6107064af8020da .sqs-html-content{display:grid;grid-template-columns:1fr 1fr;column-gap:5.6%}
+.p-pri p{margin:0!important;font-size:clamp(15.5px,calc(var(--c)*.013),19px)!important;line-height:1.62!important}
+/* on very wide screens the people grow with the picture, so the section grows too and they stay clear of the words */
+/* 22 rows: the photo that used to stand here set the section's height, and it is gone from the live page */
+.b-people .fluid-engine{margin-bottom:max(0px,(100vw - 1900px)*.3);grid-template-rows:repeat(22,minmax(calc(var(--container-width)*var(--row-height-scaling-factor)),auto))}
+.b-evening{--w:103.06vw}
+.b-evening img{left:calc(50% - var(--w)/2);width:var(--w);height:auto}
+.b-evening .sky{bottom:0;height:100%;object-fit:cover;object-position:50% 100%}
+.b-evening .people{bottom:calc(var(--w)*-.0175)}
+}
+
+/* ---- phones ----
+   One pattern for every section: a painting across the screen, then its words on plain white. One left edge, one size for section headings (--big), one for body text (--txt), one button. The chart stays on the sea and the last section on the evening sky. */
+@media (max-width:767px){
+:root{--big:clamp(29px,9.3vw,44px);--txt:17.5px;--gap:64px;--say:22px;--btn:58px;--ew:max(100vw,660px);--eh:calc(var(--ew)*.05903)}
+main p,main .b-rest{font-size:var(--txt)!important;line-height:1.6!important;text-wrap:pretty}
+.p-why h4,.p-pays .b-lead,.p-pri h2,.b-people h2,.p-chart .tfc-chart-title{font-size:var(--big)!important;line-height:1.12!important;letter-spacing:-.022em!important;font-weight:300!important;text-wrap:pretty}
+.p-why .fe-block-0a8672f994ff84b75c41 p{font-size:clamp(15px,4.45vw,17.5px)!important}
+.hero .fluid-engine,.b-people .fluid-engine{grid-template-rows:none;grid-auto-rows:auto;row-gap:0}
+/* opening view: the same painting and words, set so all of it, buttons too, fits on one screen */
+.hero{--hh:calc(48px + 12vw)}   /* the header's height here, until the script measures it: nothing jumps while the page loads */
+.hero>.content-wrapper{margin-top:0!important;padding:calc(var(--ph) + 20px) 0 0!important}
+.hero .fe-block-644d09dabe64bb7381e2{grid-area:1/2/2/10}
+.hero .fe-block-fd6d0258b6017e256214{grid-area:2/2/3/10;margin-top:18px}
+.hero .fe-block-ee7402d109dfb476f8b4{grid-area:3/2/4/10;margin-top:26px;height:var(--btn)}
+.hero .fe-block-b8fb21e6ea45dc79f629{grid-area:4/2/5/10;margin-top:12px;height:var(--btn)}
+.hero h1{font-size:min(18.4vw,88px)!important;line-height:.96!important}
+.hero .oil{height:calc(var(--ph) + 44px);-webkit-mask:var(--solid) 0 0/100% calc(100% - var(--eh) + 1px) no-repeat,var(--eb2) 50% 100%/var(--ew) var(--eh) no-repeat;mask:var(--solid) 0 0/100% calc(100% - var(--eh) + 1px) no-repeat,var(--eb2) 50% 100%/var(--ew) var(--eh) no-repeat}
+/* the painting at the head of a section */
+.p-why{--pic:72vw}
+.p-why .art,.p-chart .art{-webkit-mask:var(--e1) 50% 0/var(--ew) var(--eh) no-repeat,var(--solid) 0 calc(var(--eh) - 1px)/100% calc(100% - 2*var(--eh) + 2px) no-repeat,var(--e2) 50% 100%/var(--ew) var(--eh) no-repeat;mask:var(--e1) 50% 0/var(--ew) var(--eh) no-repeat,var(--solid) 0 calc(var(--eh) - 1px)/100% calc(100% - 2*var(--eh) + 2px) no-repeat,var(--e2) 50% 100%/var(--ew) var(--eh) no-repeat}
+.p-why{--e1:var(--et);--e2:var(--eb2)}
+.p-why .art{top:var(--gap);bottom:auto;height:var(--pic);background:none}
+.p-why>.content-wrapper{padding:calc(var(--gap) + var(--pic) + var(--say)) 0 0!important}
+.p-pays .art{display:none}
+.p-why .air{-webkit-mask:none;mask:none}
+.air img{left:-2vw;width:104vw;top:-12px;height:calc(100% + 24px);object-fit:cover;object-position:50% 0}
+.p-pri .air img{object-position:50% 100%}
+.land img{left:-2vw;width:104vw;bottom:-8px}
+/* words, block under block */
+.p-why .fe-block-a9e26a01d668a31e7aec,.p-pays .fe-block-c9b45aabec86ca721724,.p-pri .fe-block-71f8ff26959a22ce2895,.b-people .fe-block-8ec80f83543922849526,.p-chart .fluid-engine>.fe-block{grid-area:1/2/2/10}
+.p-why .fe-block-9ea630a4ce6925fe9b02,.p-pays .fe-block-d60e00c69685e0c257cc,.b-people .fe-block-14d61699219e2a167da6{grid-area:2/2/3/10}
+.p-pri .b-signs{grid-area:2/1/3/-1}.p-pri .fe-block-2226f6107064af8020da{grid-area:3/2/4/10}.p-pri .fe-block-7f704f61deb5364d3154{grid-area:4/2/5/10}
+.p-why .fe-block-0a8672f994ff84b75c41,.p-pays .fe-block-2bd7de2a2020398f763d,.b-people .fe-block-fa70ae84f7614980a984{grid-area:3/2/4/10}
+.p-why h4{margin:8px 0 14px!important}
+.p-why p,.p-pays p,.p-pri p,.b-people p{margin:0!important}
+.p-why .fe-block-0a8672f994ff84b75c41{margin-top:18px}
+.b-people .fe-block-14d61699219e2a167da6{margin-top:14px}.p-pri .fe-block-2226f6107064af8020da{margin-top:22px}
+.p-pri p+p{margin-top:14px!important}
+.p-pri .fe-block-7f704f61deb5364d3154,.b-people .fe-block-fa70ae84f7614980a984{height:var(--btn);margin-top:26px}
+/* the chart: the words, then the two receipts side by side. The words above them take two lines each at every width, so --rt is known */
+.p-chart{margin-top:var(--gap);--s:min(calc(100vw/390),1.6px);--rt:calc(54px + 2.24*var(--big) + 8px + 56px + 52*var(--s))}
+.p-chart .art{top:0;bottom:0}
+.p-chart>.content-wrapper{padding:54px 0 60px!important}
+.p-chart .table{top:-12px;left:-1.5vw;width:103vw;height:calc(100% + 24px);object-fit:cover}
+.p-chart .bills{left:calc(50% - 300*var(--s));top:calc(var(--rt) - 100*var(--s));width:calc(600*var(--s));height:calc(570*var(--s));background:var(--p) calc(137*var(--s)) calc(107*var(--s))/calc(152*var(--s)) calc(353*var(--s)) no-repeat,var(--p) calc(311*var(--s)) calc(107*var(--s))/calc(154*var(--s)) calc(249*var(--s)) no-repeat}
+.p-chart .tfc-chart-title{height:calc(2.24*var(--big));max-width:12em;margin:0 0 8px;text-wrap:balance!important}
+.p-chart .tfc-chart-sub{height:56px;max-width:21em;margin:0 0 calc(52*var(--s))}
+.p-chart .tfc-chart-rows{width:calc(339.4*var(--s));height:calc(14.1*26*var(--s));margin:0 auto}
+.p-chart .tfc-row{width:calc(159.9*var(--s))}
+.p-chart .tfc-row--low{height:calc(14.1*26*var(--s));transform:rotate(-.8deg)}.p-chart .tfc-row--top{height:calc(10.1*26*var(--s));transform:rotate(.69deg)}
+.p-chart .tfc-row-label{left:calc(17.4*var(--s));top:calc(17*var(--s))}
+.p-chart .tfc-row-label strong{font-size:calc(19.5*var(--s))}
+.p-chart .tfc-row-label span{font-size:max(13.5px,calc(14.5*var(--s)));line-height:1.3;margin-top:3px}
+.p-chart .tfc-row .tfc-row-value{left:calc(13.6*var(--s));bottom:calc(10.5*var(--s));font-size:calc(59*var(--s))}
+.p-chart .tfc-chart-caption{margin:calc(48*var(--s)) 0 26px}
+.p-chart a.tfc-chart-btn{display:flex!important;align-items:center;justify-content:center;box-sizing:border-box;width:100%;height:var(--btn);padding:0}
+/* what taxes pay for: each amount right under its own small painting, with clear space before the next */
+.p-pays>.content-wrapper{padding:var(--gap) 0 0!important}
+.p-pays h4{margin:8px 0 0!important}
+.b-lead,.b-rest{display:block}
+.b-rest{margin-top:14px;font-family:"open-sans","Open Sans",sans-serif;font-weight:400;letter-spacing:0}
+.p-pays .tfc-icon-grid{display:grid;grid-template-columns:1fr;gap:46px;padding:36px 0 0}
+.p-pays .place{display:block;width:107%;max-width:none;height:auto;margin:0 -3.5% 12px}
+.p-pays .tfc-card-title{font-size:21px;line-height:1.25}
+.p-pays .tfc-card-cost{font-size:min(46px,11.8vw);line-height:1.1;margin:2px 0 6px}
+.p-pays .tfc-card-desc{font-size:var(--txt);line-height:1.5;text-wrap:pretty}
+/* our priorities: the heading stands in the sky, the signs follow down the lawn, then the words on white */
+.p-pri{--sw:min(85vw,460px);--leg:calc(var(--sw)*.0964);--pw:1.3554;--px:.38;--py:.2048;--up:calc(30px + 1.12*var(--big) + 6vw)}
+.p-pri>.content-wrapper{padding:calc(var(--gap) + 30px) 0 0!important}
+.p-pri .air{bottom:0}
+.p-pri .art{top:var(--gap);bottom:auto;height:calc(var(--up) + 45vw);-webkit-mask:var(--e1) 50% 0/var(--ew) var(--eh) no-repeat,var(--solid) 0 calc(var(--eh) - 1px)/100% 100% no-repeat;mask:var(--e1) 50% 0/var(--ew) var(--eh) no-repeat,var(--solid) 0 calc(var(--eh) - 1px)/100% 100% no-repeat}
+.p-pri .ground{top:-39vw;bottom:0;-webkit-mask:var(--solid) 0 0/100% calc(100% - var(--eh) + 1px) no-repeat,var(--e2) 50% 100%/var(--ew) var(--eh) no-repeat;mask:var(--solid) 0 0/100% calc(100% - var(--eh) + 1px) no-repeat,var(--e2) 50% 100%/var(--ew) var(--eh) no-repeat}
+.p-pri .ground img{left:-2vw;width:104vw;top:0}
+.p-pri .b-signs{margin-top:calc(6vw + 39vw);padding-bottom:calc(var(--leg) + 46px)}
+.signs{display:flex;flex-direction:column;align-items:center;gap:calc(var(--leg) + 26px)}
+.signs li{padding:15px 16px 18px;--t:-1.4deg;--at:36%;margin-left:-4vw}
+.signs li:nth-child(2){--t:1.2deg;--at:63%;margin-left:5vw}.signs li:nth-child(3){--t:-.8deg;--at:44%;margin-left:-2vw}
+.signs h3{font-size:clamp(20px,5.9vw,27px)!important}
+.p-pri .signs p{font-size:16.5px!important;line-height:1.38!important;margin-top:.42em!important}
+/* the evening: the sky comes up out of the white page */
+.b-people{margin-top:var(--gap)}
+.b-people>.content-wrapper{padding:64px 0 60vw!important}
+.b-evening{top:0;-webkit-mask-image:linear-gradient(transparent,#000 180px);mask-image:linear-gradient(transparent,#000 180px)}
+.b-evening img{left:-3.08vw;width:106.16vw;height:auto}
+.b-evening .sky{bottom:0;top:0;height:100%;object-fit:cover;object-position:50% 100%}
+.b-evening .people{bottom:-3.08vw}
+/* footer: the same left edge as the page */
+footer .fluid-engine{grid-template-rows:none!important;grid-auto-rows:auto;row-gap:0}
+footer .content-wrapper{padding:34px 0 40px!important}
+footer .fe-block-yui_3_17_2_1_1673664362491_24125{grid-area:1/2/2/7;height:70px}
+footer .fe-block-eda662d0f77d1f9cfb87{grid-area:1/7/2/10;align-self:center}
+footer .fe-block-ac25f3ac236c9509e5c7{grid-area:2/2/3/10;margin-top:18px}
+footer .fe-block-yui_3_17_2_1_1673664362491_78699{grid-area:3/2/4/10;margin-top:18px}
+footer ul{list-style:none!important;margin:0!important;padding:0!important}
+footer li{margin:0!important;padding:0!important}
+footer li p::before{content:none!important}
+footer .fe-block-yui_3_17_2_1_1673664362491_24125 .sqs-block-alignment-wrapper{justify-content:flex-start!important}
+footer li p{margin:0!important}
+footer p{text-wrap:pretty}
+footer li a{display:inline-block;padding:9px 0}
+footer .sqs-svg-icon--list{justify-content:flex-end!important}
+}
+@media (min-width:600px) and (max-width:767px){.p-pays .tfc-icon-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:46px 30px}.p-pays .tfc-card-cost{font-size:min(42px,6.7vw)}}
