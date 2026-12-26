@@ -112,8 +112,11 @@
 .p-chart .tfc-row-label strong{font-size:calc(28*var(--s))}
 .p-chart .tfc-row-label span{font-size:max(14px,calc(17.6*var(--s)));margin-top:4px}
 .p-chart .tfc-row .tfc-row-value{left:calc(25*var(--s));bottom:calc(25*var(--s));font-size:calc(92*var(--s))}
-.p-pays>.content-wrapper{padding-top:calc(var(--c)*.058)!important;padding-bottom:calc(24.4vw + 28px)!important}
-.p-pays .art{bottom:calc(var(--under)*-1 - 1.75vw)}
+.p-pays{--col:min(1399.75px,96vw)}   /* how wide the words really run: the site stops them at 1,400 */
+.p-pays>.content-wrapper{padding-top:calc(var(--c)*.058)!important;padding-bottom:calc(var(--col)*.2542 + 28px)!important}
+.p-pays .art{bottom:calc(var(--under)*-1 - var(--col)*.0182)}
+/* each building starts under its own amount. Where the words stop growing the street does too, and a wider painting of it fills the screen (street-wide: 2640 units, the usual one is its middle 1440) */
+@media (min-width:1459px){.p-pays .land img{width:max(calc(var(--col)*1.967),103vw);left:calc(50% - max(var(--col)*1.967,103vw)/2)}}
 .p-pays .fe-block-c9b45aabec86ca721724{grid-area:1/2/2/26}
 .p-pays .fe-block-d60e00c69685e0c257cc{grid-area:2/2/3/26}
 .p-pays .fe-block-2bd7de2a2020398f763d{grid-row:3/4!important}
