@@ -7,7 +7,7 @@ from scipy import ndimage as nd
 from PIL import Image
 P = HERE+'planes/'
 W, H = 1160, 674                                                     # picture size: 3x of 387 x 225 css px
-NAMED = {'clinic': 'clinic2', 'school': 'school2'}                    # a changed picture needs a new name: the old address stays cached
+NAMED = {'clinic': 'clinic2', 'walkup': 'walkup2', 'school': 'school2'}                    # a changed picture needs a new name: the old address stays cached
 SPOT = {'clinic': 3, 'walkup': 8, 'school': 15, 'grocery': 22}; SKY = {'clinic': (700, 860), 'walkup': (1240, 850), 'school': (1330, 1010), 'grocery': (912, 770, 'mirrored'), 'homes-phone': (1010, 700)}
 def patch(seed, w=W, h=H, inset=(38, 20, 38, 20), rows=6):
     """a patch of paint laid in sideways strokes: each stroke lands and lifts where it likes, the bristles run dry at its ends, and the long sides wander a little. inset: left, top, right, bottom"""
