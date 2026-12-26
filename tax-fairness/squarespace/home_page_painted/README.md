@@ -96,6 +96,8 @@ The phone's receipts are drawn 0.9 as long as `pct` would make them, so in `char
 
 The street (`street` in `jobs.json`) is laid out so each building starts under its own amount on the page: `cx`, `wx`, `sx`, `gx` place the health center, apartments, school and store. It is painted wide; laptops show the middle, screens over 1,458 px all of it, scaled with the words. `checks/suite.mjs` does not check this line-up, so look at 1440 and 1920 after moving anything.
 
+To look at the street from any side, set `TFC_TURN` to a file name ending in `.html`: `paint-all.sh` then writes the model there as one page at every redraw (`turn.mjs`, `scene/turn.js`). Served from a web server, an open tab picks up the newer model by itself and keeps its view.
+
 Picket fences, and the grass at the foot of a tree, are painted by `yard.py` over the finished scene: `fence` and a tree's `seat` in `jobs.json`. The general brushes are wider than a picket and smear them.
 
 Set `OUT=DIR/` on `export.py`, `spots.py` or `evening.py` to try a picture without replacing the published one. Each script's first lines list its names. Repainting gives the published pictures back exactly, except `front-evening-sky.webp`, which comes out a touch darker than the one in use (it was painted with an earlier version of the script).
