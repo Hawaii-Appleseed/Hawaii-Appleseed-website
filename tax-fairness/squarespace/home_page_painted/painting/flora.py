@@ -81,15 +81,27 @@ def leaves(L, lim, cam, W3, Ax, area, tone, k, rng, size=9., cover=5., green=GRE
             j = o[at]; at += 1; l = s*(.55+.45*min(1., ln[j]))*rng.uniform(.75, 1.25)*(1.25-.35*i/13); a = an[j]+rng.normal(0, .25); ux, uy = math.cos(a)*l*.5, math.sin(a)*l*.5; b = rng.normal(0, .06)*l; xs[:] = X[j]-ux, X[j]+b*math.sin(a), X[j]+ux; ys[:] = Y[j]-uy, Y[j]-b*math.cos(a), Y[j]+uy; c = col[j]*(1+rng.normal(0, jit)); dab(L.C, L.h, L.A, xs, ys, 3, l*rng.uniform(*fat), c[0], c[1], c[2], rng.uniform(*op), rng.uniform(0, 50), lim, spill*k, .35, .8)
 
 
+def seat(V, T, flare):                                   # leave out the flat disc some models stand on; let the trunk widen into the ground instead
+    T = T[V[T][:, :, 1].max(1) > .012]; lo = V[np.unique(T)]; lo = lo[lo[:, 1] < .07]; c = (lo.min(0)+lo.max(0))/2; V = V.copy(); f = 1+flare*np.clip(1-V[:, 1]/.05, 0, 1)**2; near = V[:, 1] < .05
+    for i in (0, 2): V[near, i] = c[i]+(V[near, i]-c[i])*f[near]
+    return V, T
+
+
+def stem(name, x, z, tall, yaw, o):                      # where the trunk meets the ground, and how wide it is there (metres)
+    M = shape(name); V, T = seat(M['V'], M['F'], o['seat']); lo = V[np.unique(T)]; lo = turn(lo[lo[:, 1] < .03], yaw)*tall; return x+(lo[:, 0].min()+lo[:, 0].max())/2, z+(lo[:, 2].min()+lo[:, 2].max())/2, (lo[:, 0].max()-lo[:, 0].min())/2
+
+
 def tree(L, lim, cam, name, x, z, tall, yaw=0., o={}, k=1., seed=5):
     """one tree standing at x, z (metres). lim: how far each point of the picture lies inside the region the tree may cover"""
     M = shape(name); rng = np.random.default_rng(seed); sd = sun(cam.t); wide = np.array([o.get('wide', 1.), 1, o.get('wide', 1.)]); low = o.get('low', 0.); base = np.array([x, o.get('y', 0.)-low*tall, z]); P, Ax, ar = turn(M['P']*wide, yaw), turn(M['A'].astype(np.float32), yaw), M['L']*M['W']
     if low: keep = P[:, 1] > low; P, Ax, ar = P[keep], Ax[keep], ar[keep]
     tone, air = tones(P, ar, sd, o.get('ks', .55)); W3 = base+P*tall; limbs = None
     if not o.get('bare') and len(M['F']):
-        V = base+turn(M['V']*wide, yaw)*tall; X, Y, _ = cam.to(V); x0, y0, x1, y1 = int(max(0, X.min()-4)), int(max(0, Y.min()-4)), int(min(cam.W, X.max()+4)), int(min(cam.H, Y.max()+4))
+        V, T = M['V'], M['F']
+        if o.get('seat') is not None: V, T = seat(V, T, o['seat'])
+        V = base+turn(V*wide, yaw)*tall; X, Y, _ = cam.to(V); x0, y0, x1, y1 = int(max(0, X.min()-4)), int(max(0, Y.min()-4)), int(min(cam.W, X.max()+4)), int(min(cam.H, Y.max()+4))
         if x1-x0 > 3 and y1-y0 > 3:
-            T = M['F']; n = np.cross(V[T[:, 1]]-V[T[:, 0]], V[T[:, 2]]-V[T[:, 0]]); n /= np.linalg.norm(n, axis=1, keepdims=True)+1e-9; n *= np.where(n[:, 2:] < 0, -1, 1); mid = (V[T].mean(1)-base)/tall; sh = (.18+.52*np.clip(n@sd, 0, 1)*np.exp(-air.through(mid, sd, 1.6)*.5)+.30*(n[:, 1]*.5+.5)).astype(np.float32)
+            n = np.cross(V[T[:, 1]]-V[T[:, 0]], V[T[:, 2]]-V[T[:, 0]]); n /= np.linalg.norm(n, axis=1, keepdims=True)+1e-9; n *= np.where(n[:, 2:] < 0, -1, 1); mid = (V[T].mean(1)-base)/tall; sh = (.18+.52*np.clip(n@sd, 0, 1)*np.exp(-air.through(mid, sd, 1.6)*.5)+.30*(n[:, 1]*.5+.5)).astype(np.float32)
             zb = np.full(((y1-y0)*2, (x1-x0)*2), -1e9, np.float32); im = np.zeros_like(zb); raster(X.astype(np.float32)*2, Y.astype(np.float32)*2, V[:, 2].astype(np.float32), T, sh, zb.shape[1], zb.shape[0], x0*2, y0*2, zb, im); limbs = (zb, im, x0, y0)
     leaves(L, lim, cam, W3, Ax, ar, tone, k, rng, o.get('leaf', 7.), o.get('cover', 6.), o.get('green', GREEN), limbs, o.get('bark', BARK), o.get('jit', .05), o.get('tj', .07))
 

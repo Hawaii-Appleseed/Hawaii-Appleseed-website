@@ -11,11 +11,11 @@ def shrink(im, w):                                                   # resize wi
     if im.mode != 'RGBA': return im.resize((w, h), Image.LANCZOS)
     a = np.asarray(im).astype(np.float32)/255; a[..., :3] *= a[..., 3:]; r = np.stack([np.asarray(Image.fromarray(a[..., c]).resize((w, h), Image.LANCZOS)) for c in range(4)], -1); r[..., :3] /= np.maximum(r[..., 3:], 1e-3); return Image.fromarray((np.clip(r, 0, 1)*255+.5).astype(np.uint8), 'RGBA')
 def put(im, name, q=82): f = OUT+'front-'+name+'.webp'; im.save(f, quality=q, method=6, alpha_quality=88); return name, im.size, os.path.getsize(f)//1024
-def planes(n, widths): f = Image.open(P+n+'-front.png'); return [put(shrink(f, w), f'{n}-front-{w}', 82) for w in widths]
+def planes(n, widths, v=''): f = Image.open(P+n+'-front.png'); return [put(shrink(f, w), f'{n}-front{v}-{w}', 82) for w in widths]
 def clear(n, widths, q=82): i = Image.open(P+n+'.png'); return [put(shrink(i, w), n+(f'-{w}' if len(widths) > 1 or n == 'table' else ''), q) for w in widths]
 def named(n, out, widths, q): i = Image.open(P+n+'.png'); return [put(shrink(i, w), out+(f'-{w}' if len(widths) > 1 or n == 'table' else ''), q) for w in widths]
 def flat(n, widths, q=80): i = Image.open(P+n+'.png').convert('RGB'); return [put(shrink(i, w), n+(f'-{w}' if len(widths) > 1 or n == 'table' else ''), q) for w in widths]
-JOB = {'homes': lambda: planes('homes', (2880, 1440)), 'street': lambda: planes('street', (2880, 1440)), 'table': lambda: flat('table', (2480,), 76), 'table-phone': lambda: flat('table-phone', (1040,), 74), 'receipts': lambda: clear('receipts', (2040, 1020)), 'receipts-phone': lambda: clear('receipts-phone', (1500,)), 
+JOB = {'homes': lambda: planes('homes', (2880, 1440), 2), 'street': lambda: planes('street', (2880, 1440)), 'table': lambda: flat('table', (2480,), 76), 'table-phone': lambda: flat('table-phone', (1040,), 74), 'receipts': lambda: clear('receipts', (2040, 1020)), 'receipts-phone': lambda: clear('receipts-phone', (1500,)), 
     # our priorities (paintland.py): the Capitol and its lawn, its sky, the two sign boards and the stake with its shadow
     'capitol': lambda: named('land', 'capitol-front', (2880, 1440), 80)+named('sky', 'capitol-sky', (2225, 1440), 78), 'capitol-phone': lambda: named('land-phone', 'capitol-front-phone', (1200,), 78)+named('sky-phone', 'capitol-sky-phone', (1200,), 74),
     'signs': lambda: named('board-white', 'board-white', (1000,), 80)+named('board-blue', 'board-blue', (1000,), 80)+named('post', 'post', (1120,), 84)+named('post-phone', 'post-phone', (1200,), 84)}

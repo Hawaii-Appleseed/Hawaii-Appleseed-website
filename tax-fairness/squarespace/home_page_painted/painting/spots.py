@@ -33,7 +33,7 @@ def spot(n):
     f = load(n, 'front'); w, h = f.size; im = over(sky(w, h, SKY[n], .80), f); im = np.asarray(Image.fromarray((np.clip(im, 0, 1)*255+.5).astype(np.uint8)).resize((W, H), Image.LANCZOS)); A = np.asarray(Image.open(P+f'spot-{n}.png')).astype(np.float32)/255
     o = Image.fromarray(np.dstack([im, (A*255+.5).astype(np.uint8)]), 'RGBA'); f = OUT+'front-'+n+'.webp'; o.save(f, quality=80, method=6, alpha_quality=85); print(n, o.size, os.path.getsize(f)//1024, 'KB')
 def homes():
-    f = load('homes-phone', 'front'); w, h = f.size; im = sky(w, h, SKY['homes-phone'], .72); o = shrink(Image.fromarray((np.clip(im, 0, 1)*255+.5).astype(np.uint8)), 1200); q = OUT+'front-homes-phone-sky.webp'; o.save(q, quality=80, method=6); print('homes-phone-sky', o.size, os.path.getsize(q)//1024, 'KB'); o = shrink(f, 1200); q = OUT+'front-homes-phone-front.webp'; o.save(q, quality=80, method=6, alpha_quality=88); print('homes-phone-front', o.size, os.path.getsize(q)//1024, 'KB')
+    f = load('homes-phone', 'front'); w, h = f.size; im = sky(w, h, SKY['homes-phone'], .72); o = shrink(Image.fromarray((np.clip(im, 0, 1)*255+.5).astype(np.uint8)), 1200); q = OUT+'front-homes-phone-sky.webp'; o.save(q, quality=80, method=6); print('homes-phone-sky', o.size, os.path.getsize(q)//1024, 'KB'); o = shrink(f, 1200); q = OUT+'front-homes-phone-front2.webp'; o.save(q, quality=80, method=6, alpha_quality=88); print('homes-phone-front', o.size, os.path.getsize(q)//1024, 'KB')
 if __name__ == '__main__':
     a = sys.argv[1:]; names = [n for n in a if n != 'marks'] or (['clinic', 'walkup', 'school', 'grocery', 'homes-phone'] if 'marks' not in a else [])
     if 'marks' in a:
