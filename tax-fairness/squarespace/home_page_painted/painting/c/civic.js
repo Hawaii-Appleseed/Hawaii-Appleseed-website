@@ -27,13 +27,7 @@ export function clinic(k) {
   rail(k, 4.3, 12, .2, 8.0, .95, '#e9e4da', .3, .035); hedge(k, 4.2, 12.4, 9.3, .8, '#5c9f5f', '#f6f0e0'); for (const x of [4.6, 6.6, 9.4, 11.6]) ti(k, x, 5.4, 1.5, x > 7 ? '#b8456a' : '#4d9a63', .2); pot(k, -2.3, 4.1, .2, 1.1, B); pot(k, -8.8, 4.1, .2, 1.1, B); bench(k, .6, 5.0, 2);
 }
 
-const FINE = { e: .9 };                                                                                // signs, flags, carts: painted with the finest brush (scenes.py)
-// Two flags on one pole, the US flag above the Hawaiʻi flag as on public campuses. c(u, v): colour at u along the flag, v down it
-const FLAGS = {
-  us: (u, v) => u < .42 && v < 4 / 7 ? '#33508c' : Math.floor(v * 7) % 2 ? '#fdfaf4' : '#c4434a',
-  hi: (u, v) => { if (u < .42 && v < .5) { const a = u / .42 - .5, b = v / .5 - .5; if (Math.abs(a) < .085 || Math.abs(b) < .11) return '#c4434a'; if (Math.abs(a) < .17 || Math.abs(b) < .22) return '#fdfaf4'; return Math.abs(Math.abs(a) - Math.abs(b)) < .10 ? '#fdfaf4' : '#33508c'; } return ['#fdfaf4', '#c4434a', '#3f5f9f'][Math.floor(v * 8) % 3]; } };
-export function flag(k, x, y, z, L, h, kind, ph = 0) { const nx = 60, ny = 56, p = (i, j) => { const u = i / nx, v = j / ny; return V(x + L * u * .97, y - h * v - .10 * u * u + .055 * Math.sin(u * 6.6 + ph) * u, z + .15 * Math.sin(u * 7.4 + ph + v * .7) * Math.min(1, u * 2.2)); }; for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) k.quad(p(i, j + 1), p(i + 1, j + 1), p(i + 1, j), p(i, j), FLAGS[kind]((i + .5) / nx, (j + .5) / ny), FINE); }
-export function flagpole(k, x, z, h, y0 = .14, L = 2.05) { k.cyl(.34, .4, .16, x, y0, z, '#d9d2c6', { seg: 18 }); k.cyl(.065, .10, h, x, y0, z, '#98a4ad', { seg: 12 }); k.ball(.15, x, y0 + h + .08, z, '#d9b45a', { seg: 12, seg2: 9 }); flag(k, x + .09, y0 + h - .12, z, L, L * .6, 'us', .4); flag(k, x + .09, y0 + h - .12 - L * .6 - .22, z, L * .94, L * .56, 'hi', 1.3); }
+const FINE = { e: .9 };                                                                                // signs, carts: painted with the finest brush (scenes.py)
 
 // Public elementary school as they are built here now: cream walls with blue bands, sunshades over the classroom windows, a covered walk along the front that carries the sign, a tall glass entrance under a slanted roof
 export function school(k, n = 4, o = {}) {

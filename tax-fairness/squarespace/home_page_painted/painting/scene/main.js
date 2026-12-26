@@ -15,7 +15,7 @@ const V = {
     add(k => { P.hedge(k, -21, -16.6, 9.6, .95, 0, '#e79c90'); P.hedge(k, -12, -9.2, 9.6, .95, 0, '#e79c90'); if (!q.solo) { P.rock(k, 9.6, 12.4, 9.9, .8); P.rock(k, 16, 21.5, 9.9, .8); } for (const [a, b, z] of q.fence || []) P.fence(k.ghost, a, b, z); /* painted afterwards (yard.py); here only its shadow */ for (const x of q.solo ? [-10.2] : [-18.8, -10.2, 10.2, 18.6]) P.ti(k, x, 6.6, 1.7, x > 0 ? '#b8456a' : '#4d9a63'); P.hedge(k, -4.6, -.6, 6.6, .7, 0, '#fff6e4'); P.hedge(k, 1.6, 4.5, 6.6, .7, 0, '#fff6e4'); }, 23); },
   clinic(x = 0) { add(k => k.at(x, 0, 0, k => { C.clinic(k); k.at(0, .2, 0, k => F.ambulance(k, -9.6, 7.2)); })); },
   walkup(x = 0) { add(k => k.at(x, 0, 0, k => C.walkup(k))); },
-  school(x = 0, bus = -3) { add(k => k.at(x, 0, 0, k => { C.school(k, q.bays || 4, q.sign || {}); F.bus(k, bus, 8.6); C.flagpole(k, q.pole ?? -7, 7.0, q.poleh || 11); if (q.cross != null) for (let i = 0; i < 6; i++) k.box(3.4, .012, 1.12, q.cross, .016, 13.95 + i * 2.18, '#f1efe8'); })); },
+  school(x = 0, bus = -3) { add(k => k.at(x, 0, 0, k => { C.school(k, q.bays || 4, q.sign || {}); F.bus(k, bus, 8.6); if (q.cross != null) for (let i = 0; i < 6; i++) k.box(3.4, .012, 1.12, q.cross, .016, 13.95 + i * 2.18, '#f1efe8'); })); },
   grocery(x = 0) { add(k => k.at(x, 0, -1, k => C.grocery(k, q.store || {}), 0, q.gs ?? 1)); },
   street() { hills({ seed: 4 }); add(k => G.ground(k, [[-32, 8, 3], [12, 9, 4], [25, 17, 5]])); V.clinic(q.cx ?? -28.5); V.walkup(q.wx ?? -9.0); V.school(q.sx ?? 18.4, q.bus ?? -9.2); V.grocery(q.gx ?? 22.0); add(k => P.hedge(k, -21, -16.4, 9.6, .8, 0, '#e79c90'), 23); },
   one() { hills({ seed: { clinic: 1, walkup: 4, school: 7, grocery: 11 }[q.b] }); add(k => G.ground(k, [])); V[q.b](0, q.bus); },

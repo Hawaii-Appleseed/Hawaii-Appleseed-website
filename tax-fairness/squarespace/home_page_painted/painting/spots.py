@@ -7,6 +7,7 @@ from scipy import ndimage as nd
 from PIL import Image
 P = HERE+'planes/'
 W, H = 1160, 674                                                     # picture size: 3x of 387 x 225 css px
+NAMED = {'clinic': 'clinic2', 'school': 'school2'}                    # a changed picture needs a new name: the old address stays cached
 SPOT = {'clinic': 3, 'walkup': 8, 'school': 15, 'grocery': 22}; SKY = {'clinic': (700, 860), 'walkup': (1240, 850), 'school': (1330, 1010), 'grocery': (912, 770, 'mirrored'), 'homes-phone': (1010, 700)}
 def patch(seed, w=W, h=H, inset=(38, 20, 38, 20), rows=6):
     """a patch of paint laid in sideways strokes: each stroke lands and lifts where it likes, the bristles run dry at its ends, and the long sides wander a little. inset: left, top, right, bottom"""
@@ -31,7 +32,7 @@ def shrink(im, w):
     a = np.asarray(im).astype(np.float32)/255; a[..., :3] *= a[..., 3:]; r = np.stack([np.asarray(Image.fromarray(a[..., c]).resize((w, h), Image.LANCZOS)) for c in range(4)], -1); r[..., :3] /= np.maximum(r[..., 3:], 1e-3); return Image.fromarray((np.clip(r, 0, 1)*255+.5).astype(np.uint8), 'RGBA')
 def spot(n):
     f = load(n, 'front'); w, h = f.size; im = over(sky(w, h, SKY[n], .80), f); im = np.asarray(Image.fromarray((np.clip(im, 0, 1)*255+.5).astype(np.uint8)).resize((W, H), Image.LANCZOS)); A = np.asarray(Image.open(P+f'spot-{n}.png')).astype(np.float32)/255
-    o = Image.fromarray(np.dstack([im, (A*255+.5).astype(np.uint8)]), 'RGBA'); f = OUT+'front-'+n+'.webp'; o.save(f, quality=80, method=6, alpha_quality=85); print(n, o.size, os.path.getsize(f)//1024, 'KB')
+    o = Image.fromarray(np.dstack([im, (A*255+.5).astype(np.uint8)]), 'RGBA'); f = OUT+'front-'+NAMED.get(n, n)+'.webp'; o.save(f, quality=80, method=6, alpha_quality=85); print(n, o.size, os.path.getsize(f)//1024, 'KB')
 def homes():
     f = load('homes-phone', 'front'); w, h = f.size; im = sky(w, h, SKY['homes-phone'], .72); o = shrink(Image.fromarray((np.clip(im, 0, 1)*255+.5).astype(np.uint8)), 1200); q = OUT+'front-homes-phone-sky.webp'; o.save(q, quality=80, method=6); print('homes-phone-sky', o.size, os.path.getsize(q)//1024, 'KB'); o = shrink(f, 1200); q = OUT+'front-homes-phone-front2.webp'; o.save(q, quality=80, method=6, alpha_quality=88); print('homes-phone-front', o.size, os.path.getsize(q)//1024, 'KB')
 if __name__ == '__main__':

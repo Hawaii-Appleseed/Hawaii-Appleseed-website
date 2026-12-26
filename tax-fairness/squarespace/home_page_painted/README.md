@@ -92,7 +92,7 @@ $PY -I coast/evening.py                                 # the last section
 (cd priorities && node land.mjs land.json post && $PY -I paintland.py post) && $PY -I export.py signs
 ```
 
-The phone's receipts are drawn 0.75 as long as `pct` would make them, so in `chart/jobs.json` their `pct` is 14.1 and 10.1 times 0.75. Keep both on one factor: their lengths are the chart.
+The phone's receipts are drawn 0.9 as long as `pct` would make them, so in `chart/jobs.json` their `pct` is 14.1 and 10.1 times 0.9. Keep both on one factor: their lengths are the chart. `obj` is what lies on a receipt, `at` how far down.
 
 Picket fences, and the grass at the foot of a tree, are painted by `yard.py` over the finished scene: `fence` and a tree's `seat` in `jobs.json`. The general brushes are wider than a picket and smear them.
 
