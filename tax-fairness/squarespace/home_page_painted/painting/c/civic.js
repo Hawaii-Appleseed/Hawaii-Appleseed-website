@@ -1,7 +1,7 @@
 // What the taxes pay for, and the two staircases
 import { T, V, col } from './kit.js';
 import { W, boards, rail, railZ, louver, pane, door, lamp, steps, hip, gable, palm, clump, plumeria, ti, hedge, rock, leaf } from './parts.js';
-import { person, slab, SKIN } from './folk.js';
+import { person, slab, SKIN, ambulance } from './folk.js';
 const GLASS = '#5f93a6';
 const plus = (k, s, x, y, z, c, d = .16) => { k.box(s * .32, s, d, x, y - s / 2, z, c, { under: 1 }); k.box(s, s * .32, d - .002, x, y - s * .16, z, c, { under: 1 }); };
 export { plus };
@@ -25,6 +25,22 @@ export function clinic(k) {
   k.box(2.5, 9.4, .8, 2.75, .2, 3.4, Wt); plus(k, 1.7, 2.75, 7.6, 3.86, B, .2);
   // ramp rail, planting
   rail(k, 4.3, 12, .2, 8.0, .95, '#e9e4da', .3, .035); hedge(k, 4.2, 12.4, 9.3, .8, '#5c9f5f', '#f6f0e0'); for (const x of [4.6, 6.6, 9.4, 11.6]) ti(k, x, 5.4, 1.5, x > 7 ? '#b8456a' : '#4d9a63', .2); pot(k, -2.3, 4.1, .2, 1.1, B); pot(k, -8.8, 4.1, .2, 1.1, B); bench(k, .6, 5.0, 2);
+}
+
+// The health center on the page's street, condensed: the sign pier and a wing two windows wide.
+// The ambulance stands beside it, nose to the street, under an overhang of its own
+export function clinicSmall(k) {
+  const A = '#7cc7c9', B = '#3c73b9', Wt = '#fbf7ef', S = '#d9d2c6', w = 5.7, x0 = 3.8, x1 = x0 + w, c = x0 + w / 2, r = 13.5;
+  const cover = (a, b, z0, z1, h, posts) => { k.box(b - a, .3, z1 - z0, (a + b) / 2, h, (z0 + z1) / 2, Wt, { under: 1 }); k.box(b - a + .06, .1, z1 - z0 + .06, (a + b) / 2, h + .09, (z0 + z1) / 2, A); for (const [x, z] of posts) k.cyl(.1, .1, h - .18, x, .2, z, Wt, { seg: 14 }); };
+  k.box(r - .9, .2, 12.5, (r + .9) / 2, 0, 2.2, S); k.box(3.4, .06, 3.2, 11.6, 0, 9.4, '#cfc8bc');
+  k.box(w, 7.5, 7.4, c, .2, -.7, Wt); for (let i = 0; i < 2; i++) pane(k, 2.4, 1.8, c + (i - .5) * 2.7, 4.9, 3.0, Wt, { nx: 3, glass: GLASS });
+  for (const y of [4.2, 7.1]) k.box(w + .1, .22, 1.25, c + .05, y, 3.6, Wt, { under: 1 }); for (let i = 0; i <= 12; i++) k.box(.09, 2.7, .72, x0 + .15 + i * .455, 4.42, 3.75, [A, '#a9dcd9', B, A, '#dff1ee'][i % 5]);
+  k.box(w + .5, .32, 8.6, c + .3, 7.7, -.4, Wt); k.box(w + .52, .12, 8.66, c + .3, 7.78, -.4, B);
+  k.box(2.5, 9.4, .8, 2.75, .2, 3.4, Wt); plus(k, 1.7, 2.75, 7.6, 3.86, B, .2);
+  for (const s of [-1, 1]) { pane(k, 1.3, 2.5, 5.5 + s * .66, .24, 3.1, '#e9e4da', { glass: '#7fb1be', ny: 1, e: .1 }); k.box(.05, .7, .05, 5.5 + s * .12, 1.0, 3.3, '#5b6472', { under: 1 }); } louver(k, 1.7, 1.5, 8.35, 1.2, 3.0, Wt, { mid: 2 });
+  cover(4.05, 7.1, 3, 4.5, 3.05, []); cover(9.5, 13.3, -2.2, 5.0, 3.2, [[13.05, 4.7], [13.05, -1.9]]);
+  hedge(k, 7.4, 9.5, 5.2, .75, '#5c9f5f', '#f6f0e0'); hedge(k, 1.4, 3.1, 6.6, .75, '#5c9f5f', '#f6f0e0'); ti(k, 2.3, 5.2, 1.5, '#b8456a', .2);
+  k.at(11.45, .2, 1.7, k => ambulance(k, 0, 0), -Math.PI / 2, .9);
 }
 
 const FINE = { e: .9 };                                                                                // signs, carts: painted with the finest brush (scenes.py)
