@@ -12,7 +12,7 @@ The page's words, buttons, chart and cards are ordinary Squarespace blocks, edit
 | The code | Home > Page Settings > Advanced > Page Header Code Injection |
 | The pictures | Assets > "Front page paintings" |
 | The page before this one | Pages > **Home (old, Dec 2026)**, disabled |
-| The chart and the cards | two code blocks on the page: `../home_page_sections/treemap_section.html` and `taxes_pay_for_section.html` |
+| The chart and the cards | two code blocks on the page: `../../home_page_sections/treemap_section.html` and `taxes_pay_for_section.html` |
 
 ## Change something
 
@@ -48,7 +48,7 @@ NEW=../front-page-code.html node suite.mjs same         # then move, load, phone
 | `checks/` | see below |
 | `painting/` | how the pictures were made |
 
-Section and block ids are Squarespace's own. If the page or a block is ever duplicated or recreated it gets new ones; update them in `build.mjs`, `page.css`, `scenes.js`, `checks/suite.mjs` and the two files in `../home_page_sections/`. The phone rules in `../squarespace/custom.css` that name the old home page's blocks do nothing here; `build.mjs` carries its own copies.
+Section and block ids are Squarespace's own. If the page or a block is ever duplicated or recreated it gets new ones; update them in `build.mjs`, `page.css`, `scenes.js`, `checks/suite.mjs` and the two files in `../../home_page_sections/`. The phone rules in `../custom.css` that name the old home page's blocks do nothing here; `build.mjs` carries its own copies.
 
 ## Checks
 

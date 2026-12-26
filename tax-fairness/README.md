@@ -65,7 +65,7 @@ Static HTML/CSS/JS for the Hawaiʻi Tax Fairness Coalition site
   `home_page_sections/taxes_pay_for_section.html`.
 - **Homepage paintings**: the painted front page (live since December 25, 2026)
   is one code injection on the Home page. Its source, pictures, checks and
-  how-to are in `home_page_painted/`; start with the README there. The older
+  how-to are in `squarespace/home_page_painted/`; start with the README there. The older
   `home_page_squarespace.html` and `home_page_sections/priorities_section.html`
   are not on the live page.
 - **Other live Squarespace sources**: `tax_credits_squarespace.html` is the
