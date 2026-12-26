@@ -1,0 +1,18 @@
+/* The opening view. Everything else on the page keeps the site's own styles.
+   --hh header height, --hz how far below the header the horizon sits (between the paragraph and the buttons), --w width of the painting, --u one unit of the photo */
+.hero{--hh:107px;--hz:min(142px + 21.9vw,400px + 4vw);--w:max(100vw,1150px);--u:calc(var(--w)*.000412);--ink:#253551;padding-top:var(--hh)!important;min-height:calc(var(--hh) + max(min(100svh - var(--hh),var(--hz) + 770*var(--u)),var(--hz) + 560*var(--u)))!important;align-items:flex-start!important;background:#dfe8ef;overflow:hidden}
+.oil{position:absolute;inset:var(--hh) 0 0;overflow:hidden;background:#dfe8ef}
+.oil img{display:block;position:absolute;max-width:none;top:calc(var(--hz) + var(--t)*var(--u));left:calc((100% - var(--w))*var(--x,.5) - var(--w)*.015);width:calc(2500*var(--u));height:auto;backface-visibility:hidden}
+.oil.moves img{will-change:transform}
+.hero h1,.hero p,.hero p *{color:var(--ink)!important}
+.hero .sqs-block-button-element{transition:background-color .2s,color .2s!important}
+.hero .sqs-button-element--primary{background:var(--ink)!important;color:#fff!important;border-color:var(--ink)!important}
+.hero .sqs-button-element--primary:hover{background:#3c73b9!important;border-color:#fff!important}
+.hero .sqs-button-element--secondary:not(#a):not(#b):not(#c){background:#fff!important;color:var(--ink)!important;border-color:var(--ink)!important}
+.hero .sqs-button-element--secondary:not(#a):not(#b):not(#c):hover{background:#e2eefb!important}
+.hero a:focus-visible{outline:3px solid var(--ink)!important;outline-offset:3px;box-shadow:0 0 0 3px #fff!important}
+.preFade{opacity:1!important}
+/* Phones: the site already leaves room above the headline, so the painting goes there and the words sit on plain color below it. */
+@media (max-width:767px){.hero{--ph:clamp(218px,40vw,300px);--hz:calc(var(--ph)*.32);--w:max(100vw,min(150vw,640px));--x:.42;min-height:0!important;background:#fff}.hero>.content-wrapper{margin-top:calc(var(--ph) - 218px)}.oil{bottom:auto;height:var(--ph)}}
+/* Tablets: no gap between the paragraph and the buttons, so the horizon goes below them (drift.js sets the exact spot; this is the fallback). */
+@media (min-width:768px) and (max-width:1022px){.hero{--hz:492px}}

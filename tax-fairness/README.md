@@ -63,6 +63,11 @@ Static HTML/CSS/JS for the Hawaiʻi Tax Fairness Coalition site
   page. The homepage's two code blocks (the tax-share chart and the "What
   Taxes Pay For" cards) are `home_page_sections/treemap_section.html` and
   `home_page_sections/taxes_pay_for_section.html`.
+- **Homepage paintings**: the painted front page (live since December 25, 2026)
+  is one code injection on the Home page. Its source, pictures, checks and
+  how-to are in `squarespace/home_page_painted/`; start with the README there. The older
+  `home_page_squarespace.html` and `home_page_sections/priorities_section.html`
+  are not on the live page.
 - **Other live Squarespace sources**: `tax_credits_squarespace.html` is the
   Tax Credits page's Code Block (/tax-credits-2; it used to be in the page's
   header code injection, which should stay empty), `faq_squarespace.html` is

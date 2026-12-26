@@ -1,0 +1,11 @@
+{
+  "name": "tfc-front-page",
+  "private": true,
+  "type": "module",
+  "description": "Checks and 3D references for the painted front page of hitaxfairness.org. build.mjs itself needs nothing installed.",
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "playwright": "1.61.1",
+    "three": "0.188.0"
+  }
+}
