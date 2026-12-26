@@ -192,12 +192,12 @@ main p,main .b-rest{font-size:var(--txt)!important;line-height:1.6!important;tex
 .p-chart .art{top:0;bottom:0}
 .p-chart>.content-wrapper{padding:54px 0 60px!important}
 .p-chart .table{top:-12px;left:-1.5vw;width:103vw;height:calc(100% + 24px);object-fit:cover}
-.p-chart .bills{left:calc(50% - 300*var(--s));top:calc(var(--rt) - 100*var(--s));width:calc(600*var(--s));height:calc(478*var(--s));background:var(--p) calc(137*var(--s)) calc(107*var(--s))/calc(152*var(--s)) calc(261*var(--s)) no-repeat,var(--p) calc(311*var(--s)) calc(107*var(--s))/calc(154*var(--s)) calc(183*var(--s)) no-repeat}
+.p-chart .bills{left:calc(50% - 300*var(--s));top:calc(var(--rt) - 100*var(--s));width:calc(600*var(--s));height:calc(533*var(--s));background:var(--p) calc(137*var(--s)) calc(107*var(--s))/calc(152*var(--s)) calc(316*var(--s)) no-repeat,var(--p) calc(311*var(--s)) calc(107*var(--s))/calc(154*var(--s)) calc(223*var(--s)) no-repeat}
 .p-chart .tfc-chart-title{height:calc(2.24*var(--big));max-width:12em;margin:0 0 8px;text-wrap:balance!important}
 .p-chart .tfc-chart-sub{height:56px;max-width:21em;margin:0 0 calc(52*var(--s))}
-.p-chart .tfc-chart-rows{width:calc(339.4*var(--s));height:calc(14.1*19.5*var(--s));margin:0 auto}
+.p-chart .tfc-chart-rows{width:calc(339.4*var(--s));height:calc(14.1*23.4*var(--s));margin:0 auto}
 .p-chart .tfc-row{width:calc(159.9*var(--s))}
-.p-chart .tfc-row--low{height:calc(14.1*19.5*var(--s));transform:rotate(-.8deg)}.p-chart .tfc-row--top{height:calc(10.1*19.5*var(--s));transform:rotate(.69deg)}
+.p-chart .tfc-row--low{height:calc(14.1*23.4*var(--s));transform:rotate(-.8deg)}.p-chart .tfc-row--top{height:calc(10.1*23.4*var(--s));transform:rotate(.69deg)}
 .p-chart .tfc-row-label{left:calc(17.4*var(--s));top:calc(17*var(--s))}
 .p-chart .tfc-row-label strong{font-size:calc(19.5*var(--s))}
 .p-chart .tfc-row-label span{font-size:max(13.5px,calc(14.5*var(--s)));line-height:1.3;margin-top:3px}
