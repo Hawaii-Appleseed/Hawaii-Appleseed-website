@@ -53,6 +53,25 @@
             --snap-mid: #84A98C;     /* the same for SNAP: brand Teal. design-lint: allow */
             --delay: #F4D58D;        /* "Delayed" chip: the one warm neutral, on neither track. design-lint: allow */
 
+            /* Side panels: a deep version of each track's color, white text */
+            --deep-medicaid: #A83A2E;  /* design-lint: allow */
+            --deep-snap: var(--snap-ink);
+            --on-deep-fill: rgba(255,255,255,.13);  /* design-lint: allow */
+            --on-deep-mid: rgba(255,255,255,.42);   /* design-lint: allow */
+
+            /* The line down the middle: a strip of pills for Medicaid, a
+               checkout belt for SNAP. Both narrow with the window. */
+            --strip-w: clamp(130px, 17vw, 200px);
+            --belt-w: clamp(112px, 15vw, 176px);
+            --mark-size: calc(var(--belt-w) * .9);
+            --belt-a: #3A4C54;  /* design-lint: allow */
+            --belt-b: #35464E;  /* design-lint: allow */
+            --belt-edge: linear-gradient(90deg, #aeb8b6, #f3f6f5 35%, #dfe5e3 60%, #98a4a3);  /* design-lint: allow */
+            --belt-shadow: inset 14px 0 12px -10px rgba(28,37,46,.34), inset -14px 0 12px -10px rgba(28,37,46,.22), 6px 0 16px rgba(28,37,46,.20);  /* design-lint: allow */
+            --plate-shadow: 0 1px 2px rgba(28,37,46,.20), 0 9px 18px rgba(28,37,46,.28);  /* design-lint: allow */
+            --col-w: 40.4%;     /* cards and panels, either side of the line */
+            --tie-y: 53px;      /* level with a card's date */
+
             /* Layered elevation (tinted toward Charcoal, not flat black) */
             --shadow-card: 0 1px 2px rgba(28,37,46,.06), 0 4px 8px rgba(28,37,46,.06), 0 12px 28px rgba(28,37,46,.08);
             --shadow-card-hover: 0 2px 4px rgba(28,37,46,.08), 0 8px 16px rgba(28,37,46,.10), 0 22px 48px rgba(28,37,46,.14);
@@ -61,8 +80,8 @@
                --rail-x is the rail's centre, measured from the wrapper's left
                edge; --card-inset is how far cards sit in from the gutter. */
             --gutter: 20px;
-            --rail-x: 30px;
-            --card-inset: 40px;
+            --rail-x: 42px;
+            --card-inset: 74px;
 
             position: relative;
             overflow-x: hidden;
@@ -134,7 +153,7 @@
             font-weight: 500;
         }
 
-        #snap-medicaid-timeline :is(button, .timeline-dot, .snap-timeline-dot, .total-cost-medicaid, .total-cost-snap):focus-visible {
+        #snap-medicaid-timeline :is(button, .total-cost-medicaid, .total-cost-snap):focus-visible {
             outline: 3px solid var(--primary);
             outline-offset: 3px;
             border-radius: 6px;
@@ -173,7 +192,7 @@
         }
 
         #snap-medicaid-timeline .container {
-            max-width: 1000px;
+            max-width: 1140px;
             margin: 0 auto;
             padding: 0 var(--gutter);
         }
@@ -323,9 +342,11 @@
         /* The two cost boxes, lined up with the card and panel columns */
         #snap-medicaid-timeline .total-costs {
             display: grid;
-            grid-template-columns: 45% 45%;
+            position: relative;
+            z-index: 3;
+            grid-template-columns: var(--col-w) var(--col-w);
             justify-content: space-between;
-            max-width: 1000px;
+            max-width: 1140px;
             margin: 0 auto 40px;
             padding: 0 var(--gutter);
         }
@@ -341,38 +362,100 @@
             gap: 64px;
         }
 
-        #snap-medicaid-timeline .timeline-line-container {
+        #snap-medicaid-timeline .rail {
             position: absolute;
             left: 50%;
             top: 0;
             bottom: 0;
-            width: 6px;
-            margin-left: -3px;
+            z-index: 0;
+            width: var(--strip-w);
+            transform: translateX(-50%);
+            background: url(../assets/timeline/pills.webp) 50% 0 / 100% auto repeat-y;
+            pointer-events: none;
+        }
+        /* Pills behind the reader are popped; the script grows this in whole pills */
+        #snap-medicaid-timeline .rail-popped {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 0;
+            background: var(--bg) url(../assets/timeline/pills-popped.webp) 50% 0 / 100% auto repeat-y;
+        }
+        #snap-medicaid-timeline .snap-active .rail {
+            width: var(--belt-w);
+            background: repeating-linear-gradient(var(--belt-a) 0 7px, var(--belt-b) 7px 14px);
+            box-shadow: var(--belt-shadow);
+        }
+        #snap-medicaid-timeline .snap-active .rail-popped {
+            display: none;
+        }
+        #snap-medicaid-timeline .snap-active .rail::before,
+        #snap-medicaid-timeline .snap-active .rail::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: -5px;
+            width: 9px;
+            background: var(--belt-edge);
+        }
+        #snap-medicaid-timeline .snap-active .rail::after {
+            left: auto;
+            right: -5px;
+        }
+
+        /* A short tie from each card's date to the line */
+        #snap-medicaid-timeline .track-group::before {
+            content: '';
+            position: absolute;
+            left: var(--col-w);
+            right: calc(50% + var(--strip-w) * .31);
+            top: calc(var(--tie-y) - 2px);
+            height: 4px;
+            background: var(--accent-medicaid);
+        }
+        #snap-medicaid-timeline .snap-active .track-group::before {
+            right: calc(50% + var(--belt-w) / 2 + 4px);
+            background: var(--accent-snap);
+        }
+
+        /* One plain food shape on the belt per SNAP change: green while it is
+           ahead of the reader, cream once reached */
+        #snap-medicaid-timeline .belt-mark {
+            position: absolute;
+            left: 50%;
+            top: var(--tie-y);
             z-index: 1;
-            cursor: pointer;
-            border-radius: 3px;
+            width: var(--mark-size);
+            height: var(--mark-size);
+            transform: translate(-50%, -50%);
+            pointer-events: none;
         }
-
-        #snap-medicaid-timeline .timeline-line-bg {
+        #snap-medicaid-timeline .belt-mark::before,
+        #snap-medicaid-timeline .belt-mark::after {
+            content: '';
             position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: var(--path-color);
-            border-radius: 3px;
+            inset: 0;
+            background: var(--ahead) center / contain no-repeat;
+            transition: opacity 0.35s ease;
         }
-
-        #snap-medicaid-timeline .timeline-line-progress {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 0%;
-            background: var(--accent);
-            transition: background 0.3s ease;
-            border-radius: 3px;
+        #snap-medicaid-timeline .belt-mark::after {
+            background-image: var(--reached);
+            opacity: 0;
         }
+        #snap-medicaid-timeline .belt-mark.reached::before {
+            opacity: 0;
+        }
+        #snap-medicaid-timeline .belt-mark.reached::after {
+            opacity: 1;
+        }
+        #snap-medicaid-timeline .mark-loaf { --ahead: url(../assets/timeline/loaf-ahead.webp); --reached: url(../assets/timeline/loaf-reached.webp); }
+        #snap-medicaid-timeline .mark-apple { --ahead: url(../assets/timeline/apple-ahead.webp); --reached: url(../assets/timeline/apple-reached.webp); }
+        #snap-medicaid-timeline .mark-carton { --ahead: url(../assets/timeline/carton-ahead.webp); --reached: url(../assets/timeline/carton-reached.webp); }
+        #snap-medicaid-timeline .mark-can { --ahead: url(../assets/timeline/can-ahead.webp); --reached: url(../assets/timeline/can-reached.webp); }
+        #snap-medicaid-timeline .mark-egg { --ahead: url(../assets/timeline/egg-ahead.webp); --reached: url(../assets/timeline/egg-reached.webp); }
+        #snap-medicaid-timeline .mark-bottle { --ahead: url(../assets/timeline/bottle-ahead.webp); --reached: url(../assets/timeline/bottle-reached.webp); }
 
         #snap-medicaid-timeline .timeline-item {
             position: relative;
@@ -402,82 +485,28 @@
             position: relative;
             z-index: 12;
             align-self: center;
+            width: calc(var(--belt-w) - 26px);
             margin-bottom: 22px;
-            padding: 5px 20px;
-            border-radius: 999px;
-            background: var(--ink);
-            font-size: 1.5rem;
+            padding: 8px 0;
+            border-radius: 7px;
+            background: var(--card-bg);
+            box-shadow: var(--plate-shadow);
+            text-align: center;
+            font-size: clamp(1.6rem, 2.6vw, 2.1rem);
             font-weight: 800;
             letter-spacing: -0.02em;
             line-height: 1.3;
-            color: white;
+            color: var(--ink);
         }
         #snap-medicaid-timeline .timeline-container:not(.snap-active) .year-marker.for-med,
         #snap-medicaid-timeline .timeline-container.snap-active .year-marker.for-snap {
             display: block;
         }
-        #snap-medicaid-timeline .timeline-container.snap-active .year-marker {
-            transform: translateX(22px); /* centre on the SNAP rail */
-        }
-
-        #snap-medicaid-timeline .timeline-dot {
-            position: absolute;
-            left: 50%;
-            top: 50px; /* level with the card title */
-            transform: translate(-50%, -50%);
-            width: 24px;
-            height: 24px;
-            background: white;
-            border: 5px solid var(--path-color);
-            border-radius: 50%;
-            box-shadow: 0 1px 4px rgba(28,37,46,0.2);
-            cursor: pointer;
-            transition: all 0.3s ease;
-            z-index: 10;
-        }
-
-        /* SNAP dot on the parallel line */
-        #snap-medicaid-timeline .snap-timeline-dot {
-            position: absolute;
-            left: 50%;
-            top: 50px;
-            margin-left: 22px;
-            transform: translate(-50%, -50%);
-            width: 24px;
-            height: 24px;
-            background: white;
-            border: 5px solid var(--ash);
-            border-radius: 50%;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            z-index: 10;
-        }
-
-        #snap-medicaid-timeline .snap-timeline-dot.active {
-            background: var(--accent-snap);
-            border-color: var(--accent-snap);
-            box-shadow: 0 0 0 6px rgba(82,121,111,0.2), 0 1px 4px rgba(28,37,46,0.2);
-            transform: translate(-50%, -50%) scale(1.2);
-        }
-
-        #snap-medicaid-timeline .snap-timeline-dot.passed {
-            border-color: var(--accent-snap);
-        }
-
-        #snap-medicaid-timeline .timeline-dot.active {
-            background: var(--accent);
-            border-color: var(--accent);
-            box-shadow: 0 0 0 6px rgba(192,71,58,0.18), 0 1px 4px rgba(28,37,46,0.2);
-            transform: translate(-50%, -50%) scale(1.2);
-        }
-
-        #snap-medicaid-timeline .timeline-dot.passed {
-            border-color: var(--accent);
-        }
 
         #snap-medicaid-timeline .timeline-card {
-            width: 45%;
-            max-width: 450px;
+            width: var(--col-w);
+            max-width: none;
+            z-index: 3;
             margin-left: 0;
             margin-right: auto;
             padding: 28px 30px;
@@ -895,8 +924,8 @@
             top: 0;
             right: 0;
             left: auto;
-            width: 45%;
-            max-width: 450px;
+            width: var(--col-w);
+            max-width: none;
             display: flex;
             flex-direction: column;
             gap: 12px;
@@ -1235,9 +1264,6 @@
         #snap-medicaid-timeline .today-marker.before-year {
             order: -3; /* the next event is in a later year than today */
         }
-        #snap-medicaid-timeline .timeline-container.snap-active .today-marker span {
-            transform: translateX(22px);
-        }
         #snap-medicaid-timeline .today-marker span {
             display: inline-block;
             padding: 5px 16px;
@@ -1277,81 +1303,6 @@
         #snap-medicaid-timeline .sources-updated {
             margin-top: 10px;
             font-size: 0.8rem;
-        }
-
-        /* === SNAP Parallel Line (always visible) === */
-        #snap-medicaid-timeline .snap-parallel-line {
-            position: absolute;
-            left: 50%;
-            top: 0;
-            bottom: 0;
-            width: 4px;
-            margin-left: 20px;
-            z-index: 1;
-            cursor: pointer;
-            border-radius: 2px;
-            transition: all 0.3s ease;
-        }
-
-        #snap-medicaid-timeline .snap-parallel-bg {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: var(--ash);
-            border-radius: 2px;
-        }
-
-        #snap-medicaid-timeline .snap-parallel-progress {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 0%;
-            background: var(--ash);
-            border-radius: 2px;
-            transition: background 0.3s ease;
-        }
-
-        /* When SNAP is active, color the SNAP line green */
-        #snap-medicaid-timeline .timeline-container.snap-active .snap-parallel-progress {
-            background: var(--accent-snap);
-        }
-
-        /* When SNAP is active, grey out the Medicaid line */
-        #snap-medicaid-timeline .timeline-container.snap-active .timeline-line-container {
-            opacity: 0.4;
-            transition: opacity 0.3s ease;
-        }
-
-        #snap-medicaid-timeline .timeline-container.snap-active .timeline-line-container:hover {
-            opacity: 1;
-        }
-
-        #snap-medicaid-timeline .timeline-container.snap-active .timeline-line-container:hover .timeline-line-bg {
-            background: rgba(192,71,58, 0.3);
-        }
-
-        #snap-medicaid-timeline .timeline-container.snap-active .timeline-line-progress {
-            background: var(--ash);
-        }
-
-        #snap-medicaid-timeline .timeline-container.snap-active .timeline-line-bg {
-            background: rgba(202, 210, 197, 0.6);
-        }
-
-        /* When Medicaid is active, grey out the SNAP line (default) */
-        #snap-medicaid-timeline .timeline-container:not(.snap-active) .snap-parallel-line {
-            opacity: 0.4;
-        }
-
-        #snap-medicaid-timeline .timeline-container:not(.snap-active) .snap-parallel-line:hover {
-            opacity: 1;
-        }
-
-        #snap-medicaid-timeline .timeline-container:not(.snap-active) .snap-parallel-line:hover .snap-parallel-bg {
-            background: rgba(82, 121, 111, 0.3);
         }
 
         /* Total Cost: the active track's box is filled, the other outlined
@@ -1404,17 +1355,21 @@
         /* Events with no detail panel: on desktop the card takes the full width
            (the rail runs behind it, the dot pins its top edge) and its
            changes flow in two columns to keep lines a readable length. */
-        @media (min-width: 769px) {
+        @media (min-width: 921px) {
             #snap-medicaid-timeline .track-group.is-wide > .timeline-card {
                 z-index: 2;
                 width: 100%;
                 max-width: none;
-                margin-top: 12px;
+                margin-top: 24px;
                 padding: 32px 36px 30px;
             }
-            #snap-medicaid-timeline .track-group.is-wide > .timeline-dot,
-            #snap-medicaid-timeline .track-group.is-wide > .snap-timeline-dot {
-                top: 12px;
+            #snap-medicaid-timeline .track-group.is-wide::before {
+                display: none;
+            }
+            #snap-medicaid-timeline .track-group.is-wide > .belt-mark {
+                --mark-size: calc(var(--belt-w) * .66);
+                top: 24px;
+                z-index: 4;
             }
             #snap-medicaid-timeline .track-group.is-wide > .timeline-card > p,
             #snap-medicaid-timeline .track-group.is-wide .card-meta + h3 {
@@ -1446,11 +1401,58 @@
         }
 
         /* =================== Mobile =================== */
-        @media (max-width: 768px) {
+        /* Deep side panels, white words */
+        #snap-medicaid-timeline .timeline-card.second-card,
+        #snap-medicaid-timeline .timeline-card.second-card.snap-card,
+        #snap-medicaid-timeline .timeline-card.second-card.panel-stat {
+            --p-num: white;
+            --p-mid: var(--on-deep-mid);
+            --p-solid: white;
+            background: var(--deep-medicaid);
+            color: white;
+            box-shadow: var(--shadow-card-hover);
+        }
+        #snap-medicaid-timeline .timeline-card.second-card.snap-card,
+        #snap-medicaid-timeline .timeline-card.second-card.snap-card.panel-stat {
+            background: var(--deep-snap);
+        }
+        #snap-medicaid-timeline .second-card :is(.p-list-mark, .p-inset, .p-callout, .p-compare-box, .p-bar-track, .p-lists li) {
+            background: var(--on-deep-fill);
+            color: white;
+        }
+        #snap-medicaid-timeline .second-card .p-compare-box.is-now {
+            background: white;
+            color: var(--deep-medicaid);
+        }
+        #snap-medicaid-timeline .second-card.snap-card .p-compare-box.is-now {
+            color: var(--deep-snap);
+        }
+        #snap-medicaid-timeline .second-card .p-compare-box.is-now :is(.p-compare-label, strong) {
+            color: inherit;
+        }
+        #snap-medicaid-timeline .second-card .p-icons-item span {
+            color: white;
+        }
+        #snap-medicaid-timeline .second-card :is(.p-chip, .p-lists-head .p-icon) {
+            background: white;
+            color: var(--deep-snap);
+        }
+        #snap-medicaid-timeline .second-card .p-lists-group.is-no .p-lists-head .p-icon {
+            background: var(--on-deep-mid);
+            color: white;
+        }
+
+        @media (max-width: 920px) {
             /* Break out of Squarespace's mobile page padding to the full
                screen width: that padding plus two rails left cards 210px wide. */
             #snap-medicaid-timeline {
                 --gutter: 12px;
+                --rail-x: 42px;
+                --card-inset: 74px;
+                --strip-w: 84px;
+                --belt-w: 72px;
+                --mark-size: 78px;
+                --tie-y: 38px;
                 width: 100vw;
                 max-width: 100vw;
                 margin-left: calc(50% - 50vw);
@@ -1505,42 +1507,27 @@
                 min-height: 0;
             }
 
-            /* One rail, the active track's, near the left edge */
-            #snap-medicaid-timeline .timeline-line-container {
+            /* The line runs down the left edge */
+            #snap-medicaid-timeline .rail {
                 left: var(--rail-x);
-                margin-left: -3px;
             }
-            #snap-medicaid-timeline .snap-parallel-line {
-                left: var(--rail-x);
-                margin-left: -2px;
+            #snap-medicaid-timeline .belt-mark {
+                left: calc(var(--rail-x) - var(--gutter)); /* groups sit inside the padded .container */
             }
-            #snap-medicaid-timeline .timeline-container.snap-active .timeline-line-container,
-            #snap-medicaid-timeline .timeline-container:not(.snap-active) .snap-parallel-line {
-                display: none;
+            #snap-medicaid-timeline .track-group::before,
+            #snap-medicaid-timeline .snap-active .track-group::before {
+                left: 46px;
+                right: auto;
+                width: calc(var(--card-inset) - 46px);
             }
 
-            /* Dots are positioned inside the padded .container, the rails
-               outside it: subtract the gutter so they land on the rail. */
-            #snap-medicaid-timeline .timeline-dot,
-            #snap-medicaid-timeline .snap-timeline-dot {
-                left: calc(var(--rail-x) - var(--gutter));
-                margin-left: 0;
-                width: 20px;
-                height: 20px;
-                border-width: 4px;
-            }
-            #snap-medicaid-timeline .timeline-dot.active,
-            #snap-medicaid-timeline .snap-timeline-dot.active {
-                transform: translate(-50%, -50%) scale(1.2);
-            }
-
-            #snap-medicaid-timeline .year-marker,
-            #snap-medicaid-timeline .timeline-container.snap-active .year-marker {
+            #snap-medicaid-timeline .year-marker {
                 align-self: flex-start; /* starts at the gutter, across the rail */
+                width: 66px;
+                margin-left: -3px;
                 margin-bottom: 16px;
-                padding: 4px 14px;
+                padding: 6px 0;
                 font-size: 1.25rem;
-                transform: none;
             }
 
             #snap-medicaid-timeline .timeline-card {
@@ -1626,10 +1613,6 @@
                 margin-bottom: 16px;
                 text-align: left;
             }
-            #snap-medicaid-timeline .today-marker span,
-            #snap-medicaid-timeline .timeline-container.snap-active .today-marker span {
-                transform: none;
-            }
             #snap-medicaid-timeline {
                 border-radius: 0;
                 padding-top: 20px;
@@ -1646,6 +1629,36 @@
             }
             #snap-medicaid-timeline .legend-item {
                 margin-left: 0;
+            }
+        }
+
+        /* Very narrow phones: a slimmer line, so the panels keep their room */
+        @media (max-width: 360px) {
+            #snap-medicaid-timeline {
+                --rail-x: 34px;
+                --card-inset: 58px;
+                --strip-w: 66px;
+                --belt-w: 56px;
+                --mark-size: 60px;
+            }
+            #snap-medicaid-timeline .year-marker {
+                width: 52px;
+                margin-left: -4px;
+                font-size: 1.05rem;
+            }
+            #snap-medicaid-timeline .track-group::before,
+            #snap-medicaid-timeline .snap-active .track-group::before {
+                left: 38px;
+                width: 20px;
+            }
+            #snap-medicaid-timeline .panel-stat .p-value {
+                font-size: 1.65rem;
+            }
+            #snap-medicaid-timeline .p-columns:not(.has-arrow) {
+                gap: 2px;
+            }
+            #snap-medicaid-timeline .p-columns:not(.has-arrow) .p-col-value {
+                font-size: 0.65rem;
             }
         }
     </style>
@@ -1675,6 +1688,7 @@
     </div>
 
     <div class="timeline-container" id="timeline-container">
+        <div class="rail" id="rail" aria-hidden="true"><div class="rail-popped" id="rail-popped"></div></div>
         <div class="total-costs">
             <div class="total-cost-medicaid" onclick="setActiveTimeline('medicaid')">
                 <div class="total-cost-label">Medicaid</div>
@@ -1688,14 +1702,6 @@
             </div>
         </div>
         <div class="timeline-track">
-            <div class="timeline-line-container" id="medicaid-line">
-                <div class="timeline-line-bg"></div>
-                <div class="timeline-line-progress" id="timeline-progress"></div>
-            </div>
-            <div class="snap-parallel-line" id="snap-parallel-line">
-                <div class="snap-parallel-bg"></div>
-                <div class="snap-parallel-progress" id="snap-parallel-progress"></div>
-            </div>
             <div class="container" id="timeline-items">
                 <!-- Injected by JS -->
             </div>
@@ -1756,15 +1762,16 @@
             { source:'hr1', date: '2029-10-01', title: 'Rural Health Fund’s Final Year', desc: 'The $50 billion Rural Health Transformation Program created by H.R. 1 pays out its last <mark class="hl">$10 billion</mark> in fiscal year 2030, which begins October 1, 2029, to states with approved rural health plans.' },
         ];
 
+        // mark: the food shape on the belt (.mark-* in the CSS)
         const snapData = [
-            { source:'hr1', date: '2025-07-04', title: 'Initial Implementation', desc: 'H.R. 1 introduces major changes to SNAP, including the elimination of SNAP-Ed programs, expanded work requirements for adults who are able to work, new restrictions for immigrants, and increased state administrative costs.' },
-            { source:'hr1', date: '2025-10-01', title: 'SNAP-Ed Eliminated', desc: 'Hawaiʻi will lose over <mark class="hl">$2.5 million</mark> for SNAP education programs across the state.',
+            { source:'hr1', date: '2025-07-04', mark: 'loaf', title: 'Initial Implementation', desc: 'H.R. 1 introduces major changes to SNAP, including the elimination of SNAP-Ed programs, expanded work requirements for adults who are able to work, new restrictions for immigrants, and increased state administrative costs.' },
+            { source:'hr1', date: '2025-10-01', mark: 'apple', title: 'SNAP-Ed Eliminated', desc: 'Hawaiʻi will lose over <mark class="hl">$2.5 million</mark> for SNAP education programs across the state.',
               secondCard: { type: 'list', title: 'SNAP-Ed Programs', items: [
                   { icon: 'school', title: 'Direct education', text: 'Nutrition and cooking classes, physical activity promotion, gardening programs' },
                   { icon: 'globe', title: 'Policy and environment work', text: 'School wellness, farm-to-keiki, active transportation, community gardens' },
                   { icon: 'basket', title: 'Food access initiatives', text: 'EBT at farmers\u0027 markets, DA BUX, produce prescriptions, food banks' } ] } },
-            { source:'hr1', date: '2025-11-01', title: 'Major SNAP Restrictions Begin', desc: 'Restricted utility deductions and new immigrant restrictions take effect.', moreContent: '<h4 class="detail-head">Restricted Utility Deductions</h4><p>Energy assistance programs will be limited to kūpuna and people with disabilities.</p><h4 class="detail-head">New Immigrant Restrictions</h4><p>Refugees and asylum seekers will lose SNAP eligibility as they apply or recertify. COFA citizens and Cuban/Haitian immigrants will still have access.</p>' },
-            { source:'hr1', date: '2026-10-01', title: 'Expanded Work Requirements (ABAWD)', desc: 'The ABAWD age range expands from 18–54 to 18–64, and work requirements now also apply to households with dependent children aged 14 and older.',
+            { source:'hr1', date: '2025-11-01', mark: 'carton', title: 'Major SNAP Restrictions Begin', desc: 'Restricted utility deductions and new immigrant restrictions take effect.', moreContent: '<h4 class="detail-head">Restricted Utility Deductions</h4><p>Energy assistance programs will be limited to kūpuna and people with disabilities.</p><h4 class="detail-head">New Immigrant Restrictions</h4><p>Refugees and asylum seekers will lose SNAP eligibility as they apply or recertify. COFA citizens and Cuban/Haitian immigrants will still have access.</p>' },
+            { source:'hr1', date: '2026-10-01', mark: 'can', title: 'Expanded Work Requirements (ABAWD)', desc: 'The ABAWD age range expands from 18–54 to 18–64, and work requirements now also apply to households with dependent children aged 14 and older.',
               secondCard: { type: 'list', title: 'Previously exempt groups now impacted', items: [
                   { icon: 'person', title: 'Adults ages 55–64', value: '16,570', unit: 'individuals' },
                   { icon: 'home', title: 'Households with children 14–18', value: '10,303', unit: 'households' },
@@ -1772,22 +1779,22 @@
               thirdCard: { type: 'icons', title: 'Work Requirements', value: '80 hrs/month', items: [
                   { icon: 'work', label: 'Work' }, { icon: 'training', label: 'Training' }, { icon: 'school', label: 'School' }, { icon: 'service', label: 'Service' } ],
                   callout: { icon: 'clock', text: 'If you do not meet that minimum, you will generally be limited to <strong>3 months of SNAP in a 36-month period</strong>' } } },
-            { source:'hr1', date: '2026-10-01', title: 'Administrative Cost Increase', desc: 'States must pay <mark class="hl">75%</mark> of SNAP administrative costs (up from 50%). For Hawaiʻi, this means paying around <mark class="hl">$15 million more</mark>.', moreContent: '<strong>Allotments Frozen:</strong> Allotments determined by the Thrifty Food Plan will not see an increase; future changes only account for inflation.',
+            { source:'hr1', date: '2026-10-01', mark: 'egg', title: 'Administrative Cost Increase', desc: 'States must pay <mark class="hl">75%</mark> of SNAP administrative costs (up from 50%). For Hawaiʻi, this means paying around <mark class="hl">$15 million more</mark>.', moreContent: '<strong>Allotments Frozen:</strong> Allotments determined by the Thrifty Food Plan will not see an increase; future changes only account for inflation.',
               secondCard: { type: 'bars', title: 'Cost Increase Breakdown', items: [
                   { label: 'Before: State paid 50%', pct: 50 },
                   { label: 'After: State pays 75%', pct: 75, highlight: true } ],
                   total: { value: '+25% State Share', label: '$15M additional cost' } } },
-            { source:'usda', date: '2026-10-01', title: 'SNAP Monthly Allotment Decrease', desc: 'A USDA re-evaluation of the Thrifty Food Plan—the federal formula that sets benefit levels nationwide—lowers monthly SNAP benefits for Hawaiʻi households, phasing down each October 1 (2026, 2027, and 2028).', moreContent: 'On average, benefits fall about $8 per person per month. In October 2026, the maximum fell $10 for a single-person household and $34 for a family of four.',
+            { source:'usda', date: '2026-10-01', mark: 'loaf', title: 'SNAP Monthly Allotment Decrease', desc: 'A USDA re-evaluation of the Thrifty Food Plan—the federal formula that sets benefit levels nationwide—lowers monthly SNAP benefits for Hawaiʻi households, phasing down each October 1 (2026, 2027, and 2028).', moreContent: 'On average, benefits fall about $8 per person per month. In October 2026, the maximum fell $10 for a single-person household and $34 for a family of four.',
               secondCard: { type: 'columns', title: 'Maximum Monthly Allotment', subtitle: 'Family of four in Hawaiʻi', height: 135, columns: [
                   { value: '$1,794', label: 'FFY23', h: 135 }, { value: '$1,759', label: 'FFY24', h: 132 }, { value: '$1,723', label: 'FFY25', h: 129 },
                   { value: '$1,689', label: 'FFY26', h: 127 }, { value: '$1,655', label: 'FFY27', h: 124 }, { value: '$1,622', label: 'FFY28*', h: 122, projected: true } ],
                   note: 'Source: Hawaiʻi DHS and USDA · *projected' } },
-            { source:'state', date: '2027-04-01', was: '2026-08-01', delay: '8 months', title: 'SNAP Sugary Soda Restrictions', desc: 'USDA approved Hawaiʻi’s request to restrict SNAP purchases of soft drinks in December 2025, then agreed in June 2026 to the state’s request for a later start. The restrictions would apply to all SNAP participants at SNAP-authorized retailers statewide—with no feasibility study, pilot project, or phased implementation before full rollout.', moreContent: 'Definition: a "soft drink" is any nonalcoholic beverage made with carbonated water and sweetened with more than 10 grams of sugar per serving. It does not include any beverage that contains milk, milk products, soy, rice, or other milk substitutes, or that is more than 50% vegetable or fruit juice by volume.',
+            { source:'state', date: '2027-04-01', mark: 'bottle', was: '2026-08-01', delay: '8 months', title: 'SNAP Sugary Soda Restrictions', desc: 'USDA approved Hawaiʻi’s request to restrict SNAP purchases of soft drinks in December 2025, then agreed in June 2026 to the state’s request for a later start. The restrictions would apply to all SNAP participants at SNAP-authorized retailers statewide—with no feasibility study, pilot project, or phased implementation before full rollout.', moreContent: 'Definition: a "soft drink" is any nonalcoholic beverage made with carbonated water and sweetened with more than 10 grams of sugar per serving. It does not include any beverage that contains milk, milk products, soy, rice, or other milk substitutes, or that is more than 50% vegetable or fruit juice by volume.',
               secondCard: { type: 'lists', title: 'What SNAP could buy under the waiver', groups: [
                   { kind: 'no', label: 'Not eligible', items: ['Sparkling lemonade', 'Regular soda', 'Carbonated juice drinks with less than 50% juice (e.g., sparkling juice cocktail)', 'Carbonated energy drinks'] },
                   { kind: 'yes', label: 'Still eligible', items: ['Noncarbonated lemonade or powdered lemonade mix', 'Sweetened teas, coffees, diet and lower-sugar sodas (e.g., prebiotic sodas), and sports drinks', 'Carbonated juice drinks with at least 50% juice (e.g., sparkling apple cider) and noncarbonated juice drinks (e.g., cranberry juice cocktail)', 'Noncarbonated energy drinks'] } ],
                   note: 'Source: FRAC' } },
-            { source:'hr1', date: '2029-10-01', was: '2027-10-01', delay: '2 years', title: 'State Cost-Share Begins', desc: 'For the first time, Hawaiʻi must pay for a share of SNAP benefits, depending on the state’s payment error rate. The farm bill signed December 23, 2026, pushed the start back two years.<span class="callout"><span class="callout-title">Hawaiʻi’s payment error rate from FY25 is <mark class="hl">10.92%</mark></span><span class="callout-source">Source: <a href="https://fna-bwbufwdzbabpezgc.z01.azurefd.us/sites/default/files/resource-files/snap-qcfy25-per.pdf" target="_blank" rel="noopener">USDA</a></span></span>', moreContent: 'Hawaiʻi’s first share will be based on its FY27 payment error rate, which covers <strong>October 2026 through September 2027</strong>. Below 6%, the state would pay nothing. At 10% or higher, it would pay 15% of benefits, or around $104M a year.',
+            { source:'hr1', date: '2029-10-01', mark: 'carton', was: '2027-10-01', delay: '2 years', title: 'State Cost-Share Begins', desc: 'For the first time, Hawaiʻi must pay for a share of SNAP benefits, depending on the state’s payment error rate. The farm bill signed December 23, 2026, pushed the start back two years.<span class="callout"><span class="callout-title">Hawaiʻi’s payment error rate from FY25 is <mark class="hl">10.92%</mark></span><span class="callout-source">Source: <a href="https://fna-bwbufwdzbabpezgc.z01.azurefd.us/sites/default/files/resource-files/snap-qcfy25-per.pdf" target="_blank" rel="noopener">USDA</a></span></span>', moreContent: 'Hawaiʻi’s first share will be based on its FY27 payment error rate, which covers <strong>October 2026 through September 2027</strong>. Below 6%, the state would pay nothing. At 10% or higher, it would pay 15% of benefits, or around $104M a year.',
               secondCard: { type: 'bars', title: 'Yearly Cost for Hawaiʻi by Error Rate', items: [
                   { label: 'Under 6%', value: '$0', pct: 0 },
                   { label: '6–8%', value: '$34.7M', pct: 33.3 },
@@ -2012,36 +2019,10 @@
 
             if (!itemElements.length) return;
 
-            // Active rail: colored up to its first dot, then grows with the scroll
-            [
-                ['medicaid', 'medicaid-line', 'timeline-progress', '.timeline-dot'],
-                ['snap', 'snap-parallel-line', 'snap-parallel-progress', '.snap-timeline-dot']
-            ].forEach(([track, lineId, progressId, dotSelector]) => {
-                const line = document.getElementById(lineId);
-                const progress = document.getElementById(progressId);
-                const firstDot = Array.from(document.querySelectorAll('#timeline-items ' + dotSelector)).find(isShown);
-                if (track !== activeTimeline || !firstDot || !isShown(line)) {
-                    progress.style.height = '0%';
-                    return;
-                }
-                const lineRect = line.getBoundingClientRect();
-                const lineTop = lineRect.top + scrollTop;
-                const lineHeight = lineRect.height || 1;
-                const dotRect = firstDot.getBoundingClientRect();
-                const minProgressPx = dotRect.top + scrollTop + dotRect.height / 2 - lineTop;
-                const progressPx = Math.max(minProgressPx, Math.min(lineHeight, readingLine - lineTop));
-                progress.style.height = Math.min(100, (progressPx / lineHeight) * 100) + '%';
-            });
+            updateLine();
 
             itemElements.forEach(el => {
                 if (!isShown(el)) return;
-                el.querySelectorAll('.timeline-dot, .snap-timeline-dot').forEach(dot => {
-                    if (!isShown(dot)) return;
-                    const r = dot.getBoundingClientRect();
-                    const center = r.top + scrollTop + r.height / 2;
-                    dot.classList.toggle('passed', readingLine >= center);
-                    dot.classList.toggle('active', Math.abs(readingLine - center) < 150);
-                });
                 const rect = el.getBoundingClientRect();
                 if (rect.top < window.innerHeight * 0.85 && rect.bottom > 0) {
                     el.querySelectorAll('.timeline-card').forEach(card => card.classList.add('visible'));
@@ -2049,11 +2030,32 @@
             });
         }
 
+        // The line: pills pop behind the reader, a whole pill at a time and none
+        // before the first card; belt shapes turn cream once they are reached.
+        const PILL_PITCH = 0.31; // a pill's share of the strip's width, from pills.webp
+        function updateLine() {
+            const readingLine = window.innerHeight * 0.35;
+            const rail = document.getElementById('rail').getBoundingClientRect();
+            const popped = document.getElementById('rail-popped');
+            const firstShown = itemElements.find(isShown);
+            if (activeTimeline === 'medicaid' && firstShown) {
+                const pill = rail.width * PILL_PITCH;
+                const card = firstShown.querySelector('.medicaid-card').getBoundingClientRect();
+                const px = card.top > readingLine ? 0 : Math.min(rail.height, readingLine - rail.top);
+                popped.style.height = Math.max(0, Math.round(px / pill) * pill) + 'px';
+            }
+            document.querySelectorAll('#timeline-items .belt-mark').forEach(mark => {
+                if (!isShown(mark)) return;
+                const r = mark.getBoundingClientRect();
+                mark.classList.toggle('reached', r.top + r.height / 2 <= readingLine);
+            });
+        }
+
         // Detail panels (secondCard/thirdCard) are position:absolute, so they don't add
         // height to their group. Reserve room equal to the *visible* panel for each group,
         // recomputed per active track (a hidden panel measures 0). Desktop only.
         function equalizeDetailHeights() {
-            const isDesktop = window.innerWidth > 768;
+            const isDesktop = window.innerWidth > 920;
             document.querySelectorAll('#snap-medicaid-timeline [data-detail]').forEach(function (g) {
                 g.style.minHeight = '';
                 if (!isDesktop) return;
@@ -2232,14 +2234,6 @@
                     medGroup.className = 'track-group' + (snapItems.length ? ' shared-date-med' : '') + (medItem.secondCard ? '' : ' is-wide');
                     if (mi > 0) medGroup.style.marginTop = '28px';
 
-                    // Only the first card at this date gets the dot
-                    if (mi === 0) {
-                        const dot = document.createElement('div');
-                        dot.className = 'timeline-dot';
-                        dot.onclick = () => scrollToItem(i);
-                        medGroup.appendChild(dot);
-                    }
-
                     const card = document.createElement('div');
                     card.className = 'timeline-card medicaid-card';
                     card.innerHTML = buildCardHTML(medItem);
@@ -2256,13 +2250,11 @@
                     // Separate stacked SNAP cards that share a date
                     if (si > 0) snapGroup.style.marginTop = '28px';
 
-                    // SNAP Dot — only the first card at this date gets the dot
-                    if (si === 0) {
-                        const snapDot = document.createElement('div');
-                        snapDot.className = 'snap-timeline-dot';
-                        snapDot.onclick = () => scrollToItem(i);
-                        snapGroup.appendChild(snapDot);
-                    }
+                    // Its shape on the belt
+                    const mark = document.createElement('div');
+                    mark.className = 'belt-mark mark-' + (snapItem.mark || 'loaf');
+                    mark.setAttribute('aria-hidden', 'true');
+                    snapGroup.appendChild(mark);
 
                     const snapCard = document.createElement('div');
                     snapCard.className = 'timeline-card snap-card';
@@ -2289,8 +2281,6 @@
         // Initialize
         document.getElementById('btn-medicaid').onclick = () => setActiveTimeline('medicaid');
         document.getElementById('btn-snap').onclick = () => setActiveTimeline('snap');
-        document.getElementById('snap-parallel-line').onclick = () => setActiveTimeline('snap');
-        document.getElementById('medicaid-line').onclick = () => setActiveTimeline('medicaid');
 
         window.addEventListener('scroll', updateScrollProgress, { passive: true });
         // Nothing needs a rebuild on resize. Rebuilding also fired whenever a
