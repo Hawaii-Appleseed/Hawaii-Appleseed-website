@@ -27,21 +27,49 @@ def blades(L, lim, xs, ys, tall, k, rng, near=None):                 # grass, a 
         dab(L.C, L.h, L.A, np.array([xs[i], xs[i]+lean*.35, xs[i]+lean]), np.array([ys[i], ys[i]-h*.55, ys[i]-h]), 3, rng.uniform(1.9, 3.1)*k, c[0], c[1], c[2], .92, rng.uniform(0, 50), lim, 1.*k, .45, .7)
 
 
-def fence(C, h, A, cam, x0, x1, z, k, tall=.95, pitch=.27, wide=.145, seed=40, keep=None):
+def fence(C, h, A, cam, x0, x1, z, k, tall=.95, pitch=.27, wide=.145, seed=40, keep=None, worn=0, gone=(), lean={}):
     """pickets with clear gaps, two rails behind them, grass along the foot"""
     rng = np.random.default_rng(seed); shp = A.shape; m = cam.ppm(z); X = lambda x: cam.W/2+(x-cam.x)*m; Y = lambda y: cam.hz*cam.H+(cam.y-y)*m; n = round((x1-x0-wide)/pitch); xs = np.linspace(x0+wide/2, x1-wide/2, n+1)
     rails = [np.array([(X(x0+.02), Y(y+.045)), (X(x1-.02), Y(y+.045)), (X(x1-.02), Y(y-.045)), (X(x0+.02), Y(y-.045))]) for y in (tall*.27, tall*.72)]; K = 1. if keep is None else np.clip(keep/k+.5, 0, 1); L = flora.Layer(shp, BACK); M = _shape(shp, rails)*K; L.A[:] = M; lim = sdist(M > .5).astype(np.float32)
     for r in rails:
         for a in np.arange(r[0, 0], r[1, 0], 26*k): _stroke(L, a, r[:, 1].mean(), min(a+34*k, r[1, 0]), r[:, 1].mean()+rng.normal(0, .3), .07*m, hx(BACK)*(1+rng.normal(0, .02)), lim, rng, k)
     L.A[:] = np.minimum(L.A, M); L.over(C, h, A)
-    boards = []
-    for x in xs: w, t, l = wide/2*rng.uniform(.95, 1.05), tall*(1+rng.normal(0, .010)), rng.normal(0, .005); boards.append(np.array([(X(x-w), Y(.0)), (X(x+w), Y(.0)), (X(x+w+l), Y(t-.09)), (X(x+l), Y(t)), (X(x-w+l), Y(t-.09))]))
+    boards = []; white, dim = (hx(WHITE), hx(SHADE)) if not worn else (hx('#e9e4d7'), hx('#bdb8aa'))
+    for i, x in enumerate(xs):
+        w, t, l = wide/2*rng.uniform(.95, 1.05), tall*(1+rng.normal(0, .010)), rng.normal(0, .005)+lean.get(i, 0)
+        if i in gone: continue
+        boards.append(np.array([(X(x-w), Y(.0)), (X(x+w), Y(.0)), (X(x+w+l), Y(t-.09)), (X(x+l), Y(t)), (X(x-w+l), Y(t-.09))]))
     L = flora.Layer(shp, WHITE); M = _shape(shp, boards)*K; L.A[:] = M; lim = sdist(M > .5).astype(np.float32)
     for b in boards:
         xa, xb = b[0, 0], b[1, 0]; xm, w = (xa+xb)/2, xb-xa; yt, yb = b[3, 1], b[0, 1]
-        _stroke(L, xm, yb, b[3, 0], yt, w*1.1, np.minimum(hx(WHITE)*(1+rng.normal(0, .012)), 1), lim, rng, k); _stroke(L, xb-w*.10, yb, b[2, 0]-w*.10, b[2, 1], w*.30, hx(SHADE), lim, rng, k, .75)
+        _stroke(L, xm, yb, b[3, 0], yt, w*1.1, np.minimum(white*(1+rng.normal(0, .012+.02*(worn > 0))), 1), lim, rng, k); _stroke(L, xb-w*.10, yb, b[2, 0]-w*.10, b[2, 1], w*.30, dim, lim, rng, k, .75)
+        for _ in range(rng.integers(0, 3) if worn else 0):           # bare wood where the paint has come off, mostly low down
+            y0 = yb-(yb-yt)*rng.uniform(.03, .30); q = xm+rng.uniform(-.28, .28)*w; _stroke(L, q, y0, q+rng.normal(0, .3), y0-(yb-yt)*rng.uniform(.10, .30), w*rng.uniform(.16, .30), hx('#aaa294'), lim, rng, k, .75, .2)
     L.A[:] = M; L.over(C, h, A)
     n = int((x1-x0)*17); L = flora.Layer(shp, BLADE[1][1]); blades(L, np.full(shp, 99, np.float32) if keep is None else keep, X(rng.uniform(x0-.12, x1+.12, n)), Y(rng.uniform(-.03, .02, n)), .13*m, k, rng); L.over(C, h, A)
+
+
+def wear(C, h, dist, cam, k, level, x=0., seed=80):
+    """old paint on the gable-front house at x: flakes that follow the boards, thickest low down and under the eaves, seams between the boards, water marks. Light and shade underneath stay as they are"""
+    rng = np.random.default_rng(seed); H, W = dist.shape; m = cam.ppm(4.5); G = lambda a, sy, sx: nd.gaussian_filter(a, (sy, sx)); norm = lambda a: (a-a.mean())/a.std(); X0, X1 = [int(cam.to(np.array([x+s*6.2, 0., 5.8]))[0]) for s in (-1, 1)]; X0, X1 = max(X0, 0), min(X1, W); Y0, Y1 = [int(cam.to(np.array([x, y, 5.8]))[1]) for y in (7.2, 0.)]
+    q = (slice(max(Y0, 0), Y1), slice(X0, X1)); D = dist[q]; hh, ww = D.shape; yy, xx = np.mgrid[q].astype(np.float32); c = C[q].copy(); n = lambda: rng.normal(0, 1, (hh, ww)).astype(np.float32)
+    long, fine, big = norm(G(n(), .15*m, .022*m)), norm(G(n(), .035*m, .012*m)), norm(G(n(), .45*m, .40*m)); f = long*.72+fine*.42+big*.62
+    def at(z): p = cam.ppm(z); return x+(xx-cam.W/2)/p+cam.x-x, cam.y-(yy-cam.hz*cam.H)/p                      # where on an upright plane at z each point lies
+    def flakes(c, on, w, cut, bare, paint, rim):                    # on: the painted surface; w: where it wears first
+        t = f+w-cut; a = np.clip(t/.16+.5, 0, 1)*on; edge = np.clip(1-np.abs(t+.10)/.13, 0, 1)*on; k_ = hx(bare)/hx(paint); c = c+(np.minimum(c*rim, 1)-c)*(edge*.55)[..., None]; return c+(c*k_*(1+long[..., None]*.05)-c)*(a*.88)[..., None]
+    soft = lambda b: np.clip(G(b.astype(np.float32), .5*k, .5*k), 0, 1); near = lambda z, e: np.abs(D-(cam.d-z)) < e; more = 0. if level > 1 else -.42
+    u, v = at(5.8); gab = near(5.8, .05) & (v > 3.84) & (np.abs(u-x) < 4.2); top = 3.85+2.2*(1-np.abs(u-x)/4.1); g = soft(gab); s, r = at(3.5); wall = near(3.5, .05) & (r > 1.1) & (np.abs(s-x) < 4.1); w_ = soft(wall); dx, dy = at(3.63); door = near(3.63, .04) & (np.abs(dx-x-.49) < .5) & (dy > 1.1) & (dy < 3.2); d_ = soft(door)
+    trim = soft((D > cam.d-7.2) & (D < cam.d-5.55) & (v > .84) & ~nd.binary_dilation(gab, iterations=2) & (c.min(-1) > .30) & (np.ptp(c, axis=-1) < .20) & (u-x > -5.3) & (u-x < 5.3))
+    for on, uu in ((g, u), (w_, s)): j = np.abs(((uu-x+4.1)/.3037+.5) % 1-.5)*.3037*m; c *= (1-.13*on*np.clip(1.3-j/k, 0, 1))[..., None]
+    drip = lambda uu, vv, x0, x1, y0, len_: np.clip((uu-x-x0)/.05, 0, 1)*np.clip((x1-uu+x)/.05, 0, 1)*np.clip((y0-vv)/.03, 0, 1)*np.clip(1-(y0-vv)/(len_*np.clip(1+.45*G(n(), 400, .05*m)*400, .5, 1.5)), 0, 1)
+    col = norm(G(rng.normal(0, 1, (1, ww)).repeat(hh, 0).astype(np.float32), 0, .03*m)); st = drip(u, v, -.27, .27, 4.55, .62)*g+drip(u, v, -2.5, -1.7, 4.6, .6)*g*.7+drip(u, v, 1.5, 2.2, 4.7, .7)*g*.7; st = np.clip(st*(.65+.35*col), 0, 1); c += (c*np.array([.80, .74, .62], np.float32)-c)*(st*.75)[..., None]
+    c = flakes(c, g, 1.15*np.exp(-(v-3.85)/.22)+.75*np.exp(-np.clip(top-v, 0, 9)/.16), 1.62-more, '#a59c8e', '#dccfa8', 1.10); c = flakes(c, w_, 1.0*np.exp(-(r-1.1)/.35)+.5*np.exp(-(3.75-r)/.2), 1.45-more, '#a59c8e', '#dccfa8', 1.10); c = flakes(c, d_, 1.1*np.exp(-(dy-1.1)/.3), 1.95-more, '#aba394', '#e6e3da', 1.06); c = flakes(c, trim, 0, 1.35-more, '#b0a89a', '#e3dccb', 1.05)
+    C[q] = np.clip(c, 0, 1)
+
+
+def weeds(C, h, A, cam, spots, k, seed=70):                 # long grass nobody has cut: (x0, x1, z, height)
+    rng = np.random.default_rng(seed)
+    for x0, x1, z, tall in spots: m = cam.ppm(z); n = int((x1-x0)*46); x = rng.uniform(x0, x1, n); u = (x-x0)/(x1-x0); X, Y, _ = cam.to(np.stack([x, np.zeros(n), np.full(n, z)+rng.uniform(-.12, .12, n)], 1)); L = flora.Layer(A.shape, BLADE[1][1]); blades(L, np.full(A.shape, 99, np.float32), X, Y, tall*m*(.45+.55*np.sin(np.pi*u)), k, rng); L.over(C, h, A)
 
 
 def fence_side(C, h, A, cam, x, z0, z1, lim, k, lit_, tall=.95, pitch=.45, seed=50):
