@@ -1,6 +1,6 @@
 // Views of the round-one street, used as references for the paintings. #hash = JSON {w,h,view,show,pass,...}
 //   show: hills | front | all      pass: color | id (front: red leaves in clumps, magenta single long leaves, green lawn, blue everything built, half blue what needs the finest brush (signs, flags, carts); hills: red near, green middle, blue far)
-import { Town, T } from './town.js'; import { Kit } from '../c/kit.js'; import * as P from '../c/parts.js'; import * as G from '../c/land.js'; import * as F from '../c/folk.js'; import * as C from '../c/civic.js'; import { houses, yard } from './row.js';
+import { Town, T } from './town.js'; import { Kit } from '../c/kit.js'; import * as P from '../c/parts.js'; import * as G from '../c/land.js'; import * as F from '../c/folk.js'; import * as C from '../c/civic.js'; import { house, houses, yard } from './row.js';
 const q = JSON.parse(decodeURIComponent(location.hash.slice(1))), stage = document.querySelector('#stage'); stage.style.cssText = `position:relative;width:${q.w}px;height:${q.h}px`;
 const town = new Town(stage, {}); town.cap = 4; const front = q.show !== 'hills', back = q.show !== 'front';
 const ghosts = [], unseen = new T.MeshBasicMaterial({ colorWrite: false, depthWrite: false }), ghost = g => { const m = g.mesh(unseen); town.scene.add(m); ghosts.push(m); };
@@ -12,7 +12,7 @@ const shade = (k, [, x, z, h, , o = {}]) => { const R = h * .42 * (o.wide || 1);
 // a building at the far end of the street, drawn as if one stood nearly in front of it: what is closer moves over, so an overhang sits square on its wall
 const lean = (k, s, z0) => { for (const g of [k, k.ghost]) if (g) for (let i = 0; i < g.P.length; i += 3) g.P[i] += s * (g.P[i + 2] - z0); for (const b of P.PLANTS) { const d = s * (b.z - z0); b.x0 += d; b.x1 += d; } };
 const V = {
-  homes() { hills(); add(k => G.ground(k, [[-14.9, 1.6, 8], [.45, 1.6, 8], [14.9, 1.6, 8]])); add(q.solo ? k => P.house(k, { w: 8.2, wall: '#f6d88f', roof: '#3f8f86', form: 'gable', dc: '#2f6fb5', side: 1 }) : houses);
+  homes() { hills(); add(k => G.ground(k, [[-14.9, 1.6, 8], [.45, 1.6, 8], [14.9, 1.6, 8]])); add(k => q.solo ? house(k, 2) : houses(k));
     add(k => yard(k, q), 23); },
   clinic(x = 0) { if (q.small) return void add(k => { k.at(x, 0, 0, k => C.clinicSmall(k)); lean(k, q.small.lean || 0, 3.4); }); add(k => k.at(x, 0, 0, k => { C.clinic(k); k.at(0, .2, 0, k => F.ambulance(k, -9.6, 7.2)); })); },
   walkup(x = 0) { add(k => { k.at(x, 0, 0, k => C.walkup(k, q.homes || 4), 0, q.ws || 1); lean(k, q.wl || 0, 3.6); }); },

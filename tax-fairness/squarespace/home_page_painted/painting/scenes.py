@@ -63,11 +63,11 @@ def front(name, k):
     if clump.sum() > 60: go(C, h, A, fill(ref, clump, 2*k), sdist(clump), [9.5*k, 7*k, 4.6*k], (N2-.5)*5.5, .55, .055, 1.7, spill=2.*k, jit=.07, wob=1.4, dry=.35, body=1.1, step=.60, fs=(1.5*k, 5*k), full=2, seed=4)
     if blade.sum() > 200: go(C, h, A, fill(ref, blade, 1.2*k), sdist(blade), [9*k, 5.6*k, 4*k, 2.8*k, 2*k], z, .04, .034, 2.8, spill=1.6*k, jit=.07, wob=.18, dry=.4, body=1.1, step=.55, fs=(1.0*k, 3*k), full=2, seed=5)
     beside = lambda x, z0, z1, m: sdist(dist > cam.along(x, z0, z1)[None]-m).astype(np.float32)      # for what runs away from the eye at x: hidden only by what stands nearer there
-    if 'fence' in job:                                               # round the yard: the back and both sides first, the front (below) over them
-        x0, x1, zb, zf, ga, gb, h0, h1 = job['fence']; clear = free(cam.d-zb-.4)
-        for i, (u, v) in enumerate(((x0, h0), (h1, x1))): yard.fence(C, h, A, cam, u, v, zb, k, seed=60+i, keep=clear)      # from the house's side walls out
+    if 'fence' in job:                                               # round the lot: both sides first, the front (below) over them; the back runs behind the far greenery, unseen
+        x0, x1, zb, zf, ga, gb = job['fence']; zb = max(zb, -14.6)
         for i, x in enumerate((x0, x1)): yard.fence_side(C, h, A, cam, x, zb, zf, beside(x, zb, zf, .35), k, lit_=x > cam.x, seed=50+i)
     for i, b in enumerate(sorted(json.load(open(R+name+'-plants.json')), key=lambda b: b['z'])):
+        if b['z'] < -14.6: continue                                  # behind the far greenery
         L, w = flora.Layer((H, W), '#8fa87a'), b.get('deep'); lim = beside((b['x0']+b['x1'])/2, b['z']-w/2, b['z']+w/2, .9) if w else free(cam.d-b['z']-b['h']*.5); flora.bush(L, lim, cam, b['x0'], b['x1'], b['y'], b['z'], b['h'], k, 20+i, b['fl'], w); L.over(C, h, A)
     if 'fence' in job: yard.fence(C, h, A, cam, x0, ga, zf, k, seed=40); yard.fence(C, h, A, cam, gb, x1, zf, k, seed=41); yard.posts(C, h, A, cam, (x0, ga, gb, x1), zf, k)
     C, A = plug(C, A, k); save(name+'-front', C, h, A, .30)
