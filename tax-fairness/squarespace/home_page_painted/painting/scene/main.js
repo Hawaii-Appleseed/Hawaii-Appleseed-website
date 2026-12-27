@@ -12,7 +12,7 @@ const shade = (k, [, x, z, h, , o = {}]) => { const R = h * .42 * (o.wide || 1);
 // a building at the far end of the street, drawn as if one stood nearly in front of it: what is closer moves over, so an overhang sits square on its wall
 const lean = (k, s, z0) => { for (const g of [k, k.ghost]) if (g) for (let i = 0; i < g.P.length; i += 3) g.P[i] += s * (g.P[i + 2] - z0); for (const b of P.PLANTS) { const d = s * (b.z - z0); b.x0 += d; b.x1 += d; } };
 const V = {
-  homes() { hills(); add(k => G.ground(k, [[-14.9, 1.6, 8], [.45, 1.6, 8], [14.9, 1.6, 8]])); add(k => q.solo ? house(k, 2) : houses(k));
+  homes() { hills(); add(k => G.ground(k, [[-14.9, 1.6, 8], [.45, 1.6, 8], [14.9, 1.6, 8]])); add(k => q.solo ? house(k, 2, q.worn) : houses(k, q.worn)); if (q.worn > 1) add(P.broken, 7);
     add(k => yard(k, q), 23); },
   clinic(x = 0) { if (q.small) return void add(k => { k.at(x, 0, 0, k => C.clinicSmall(k)); lean(k, q.small.lean || 0, 3.4); }); add(k => k.at(x, 0, 0, k => { C.clinic(k); k.at(0, .2, 0, k => F.ambulance(k, -9.6, 7.2)); })); },
   walkup(x = 0) { add(k => { k.at(x, 0, 0, k => C.walkup(k, q.homes || 4), 0, q.ws || 1); lean(k, q.wl || 0, 3.6); }); },

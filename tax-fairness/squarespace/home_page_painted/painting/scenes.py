@@ -71,11 +71,15 @@ def front(name, k):
     if fine.sum() > 60: near = nd.binary_dilation(fine, iterations=int(4*k)) & built; go(C, h, A, fill(ref, built, 1.5*k), sdist(near), [2.9*k, 1.8*k], z, .10, .05, 2.6, spill=.5*k, jit=.03, wob=.10, dry=.30, body=.9, fs=(.8*k, 3*k), seed=6)
     if clump.sum() > 60: go(C, h, A, fill(ref, clump, 2*k), sdist(clump), [9.5*k, 7*k, 4.6*k], (N2-.5)*5.5, .55, .055, 1.7, spill=2.*k, jit=.07, wob=1.4, dry=.35, body=1.1, step=.60, fs=(1.5*k, 5*k), full=2, seed=4)
     if blade.sum() > 200: go(C, h, A, fill(ref, blade, 1.2*k), sdist(blade), [9*k, 5.6*k, 4*k, 2.8*k, 2*k], z, .04, .034, 2.8, spill=1.6*k, jit=.07, wob=.18, dry=.4, body=1.1, step=.55, fs=(1.0*k, 3*k), full=2, seed=5)
+    if job.get('worn'): yard.wear(C, h, dist, cam, k, job['worn'])
     for L in runs: L.A *= np.clip(sdist(built)/k+2, 0, 1); L.over(C, h, A)      # the walls went over the hedges beside them: back in front
     for i, b in enumerate(plants):
         if b.get('deep') or b['z'] < -4: continue
         L = flora.Layer((H, W), '#8fa87a'); flora.bush(L, free(cam.d-b['z']-b['h']*.5), cam, b['x0'], b['x1'], b['y'], b['z'], b['h'], k, 20+i, b['fl']); L.C[:], L.A[:] = plug(L.C, L.A, k); L.over(C, h, A)
-    if 'fence' in job: yard.fence(C, h, A, cam, x0, ga, zf, k, seed=40); yard.fence(C, h, A, cam, gb, x1, zf, k, seed=41); yard.posts(C, h, A, cam, (x0, ga, gb, x1), zf, k)
+    worn = job.get('worn', 0); bad = [dict(gone=(8,), lean={7: .05, 9: -.13, 15: .06}), dict(gone=(13, 14), lean={12: .10, 4: -.05})] if worn > 1 else [{}, {}]
+    if worn > 1: yard.weeds(C, h, A, cam, [(-5.9, -4.5, 8.4, .5), (3.6, 5.6, 8.2, .45)], k)
+    if 'fence' in job: yard.fence(C, h, A, cam, x0, ga, zf, k, seed=40, worn=worn, **bad[0]); yard.fence(C, h, A, cam, gb, x1, zf, k, seed=41, worn=worn, **bad[1]); yard.posts(C, h, A, cam, (x0, ga, gb, x1), zf, k)
+    if worn > 1: yard.weeds(C, h, A, cam, [(-4.9, -3.8, 9.55, .38), (4.4, 5.9, 9.55, .42), (-1.3, -.7, 9.55, .3)], k, 71)
     C, A = plug(C, A, k); save(name+'-front', C, h, A, .30)
 if __name__ == '__main__':
-    for n in sys.argv[1:]: t0 = time.time(); k = {'homes-phone': 1.6, 'clinic': 1.75, 'walkup': 1.75, 'school': 1.75, 'grocery': 1.75}.get(n, 1.); os.environ.get('HILLS') and hills(n, k); front(n, k); print(n, round(time.time()-t0, 1), 's', flush=True)
+    for n in sys.argv[1:]: t0 = time.time(); k = {'homes-phone': 1.6, 'homes-phone-w1': 1.6, 'homes-phone-w2': 1.6, 'clinic': 1.75, 'walkup': 1.75, 'school': 1.75, 'grocery': 1.75}.get(n, 1.); os.environ.get('HILLS') and hills(n, k); front(n, k); print(n, round(time.time()-t0, 1), 's', flush=True)
