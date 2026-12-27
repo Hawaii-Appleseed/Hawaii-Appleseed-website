@@ -82,4 +82,4 @@ def front(name, k):
     if worn > 1: yard.weeds(C, h, A, cam, [(-4.9, -3.8, 9.55, .38), (4.4, 5.9, 9.55, .42), (-1.3, -.7, 9.55, .3)], k, 71)
     C, A = plug(C, A, k); save(name+'-front', C, h, A, .30)
 if __name__ == '__main__':
-    for n in sys.argv[1:]: t0 = time.time(); k = {'homes-phone': 1.6, 'homes-phone-w1': 1.6, 'homes-phone-w2': 1.6, 'clinic': 1.75, 'walkup': 1.75, 'school': 1.75, 'grocery': 1.75}.get(n, 1.); os.environ.get('HILLS') and hills(n, k); front(n, k); print(n, round(time.time()-t0, 1), 's', flush=True)
+    for n in sys.argv[1:]: t0 = time.time(); k = {'homes-phone': 1.6, 'clinic': 1.75, 'walkup': 1.75, 'school': 1.75, 'grocery': 1.75}.get(n, 1.); os.environ.get('HILLS') and hills(n, k); front(n, k); print(n, round(time.time()-t0, 1), 's', flush=True)

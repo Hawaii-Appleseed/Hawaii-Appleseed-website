@@ -9,7 +9,7 @@ add(k => { G.ground(k, [[12, 9, 4], [25, 17, 5]]); k.box(300, .02, 3, 0, -.045, 
 // where each building stands comes from the street's own job, so this is always the street as it is painted now
 add(k => k.at(J.cx, 0, 0, k => C.clinicSmall(k))); add(k => k.at(J.wx, 0, 0, k => C.walkup(k, J.homes), 0, J.ws)); add(k => k.at(J.sx, 0, 0, k => { k.at(0, 0, 0, k => C.school(k, J.bays, J.sign), 0, J.ss); k.at(J.bus, 0, 8.6, k => F.bus(k, 0, 0), 0, J.bs); for (let i = 0; i < 6; i++) k.box(3.4, .012, 1.12, J.cross, .016, 13.95 + i * 2.18, '#f1efe8'); })); add(k => k.at(J.gx, 0, -1, k => C.grocery(k, J.store), 0, J.gs));
 // the row of houses, on its own stretch far down the street
-const HO = -130; add(k => { for (const x of [-14.9, .45, 14.9]) k.box(1.6, .06, 3, HO + x, 0, 9.5, '#cfc8bc'); }); add(k => k.at(HO, 0, 0, houses)); add(k => k.at(HO, 0, 0, k => yard(k, jobs.homes)), 23);
+const HO = -130; add(k => { for (const x of [-14.9, .45, 14.9]) k.box(1.6, .06, 3, HO + x, 0, 9.5, '#cfc8bc'); }); add(k => k.at(HO, 0, 0, k => { houses(k, jobs.homes.worn); if (jobs.homes.worn > 1) P.broken(k); })); add(k => k.at(HO, 0, 0, k => yard(k, jobs.homes)), 23);
 town.hour(2); town.look({ x: J.wx, y: 5, d: 60, hz: .5 }); const cam = town.cam; cam.clearViewOffset(); cam.near = .5; cam.far = 900; town.scene.fog.near = 120; town.scene.fog.far = 420;
 const o = new OrbitControls(cam, town.canvas); o.enableDamping = true; o.dampingFactor = .1; o.minDistance = 3; o.maxDistance = 130; o.maxPolarAngle = 1.55;
 // middle of each building and how much of it to fit across the screen
