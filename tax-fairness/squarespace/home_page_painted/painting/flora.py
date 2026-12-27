@@ -23,6 +23,7 @@ class Cam:                                               # the scene's own camer
     def __init__(s, q): s.k = q.get('dpr', 2); s.W, s.H = round(q['w']*s.k), round(q['h']*s.k); s.x, s.y, s.d, s.hz, s.t = q.get('x', 0), q.get('y', 5.4), q['d'], q['hz'], q.get('t', 2)
     def ppm(s, z): return s.H/2/TAN/(s.d-z)
     def to(s, p): m = s.ppm(p[..., 2]); return s.W/2+(p[..., 0]-s.x)*m, s.hz*s.H+(s.y-p[..., 1])*m, m
+    def along(s, x, z0, z1): return np.clip((x-s.x)*s.H/2/TAN/np.where(np.abs(np.arange(s.W)-s.W/2) < 1, 1e-3, np.arange(s.W)-s.W/2), s.d-z1, s.d-z0).astype(np.float32)      # how far away a fence or hedge running straight back at x is, for each column of the picture
 
 
 def sun(t):                                              # where the light comes from at the hour the scene is lit (same table as c/stage.js)
@@ -108,9 +109,10 @@ def tree(L, lim, cam, name, x, z, tall, yaw=0., o={}, k=1., seed=5):
 
 def bush(L, lim, cam, x0, x1, y, z, h, k=1., seed=7, fl=None, deep=None, green=GREEN, leaf=6.5, cover=6., bump=.07, flat=.35, jit=.045, tj=.06):
     """a clipped hedge: leaves on the skin of a soft-cornered block that is not quite even"""
-    rng = np.random.default_rng(seed); d = deep or h*.95; w = x1-x0; n = int(np.clip(26*w*(h+d*.4)*(cam.ppm(z)/(leaf*k))**2, 900, 160000)); u = np.stack([rng.uniform(-1, 1, n), rng.uniform(0, 1, n), rng.uniform(-1, 1, n)], 1); f = rng.random(n); ft = f < .52; tp = (f >= .52) & (f < .90); sd_ = f >= .90; u[ft, 2] = 1; u[tp, 1] = 1; u[sd_, 0] = np.sign(u[sd_, 0]); hw, r = w/2, min(h, d)*flat
+    rng = np.random.default_rng(seed); d = deep or h*.95; w = x1-x0; n = int(np.clip(26*(w*(h+d*.4)+(deep is not None and d > 3*w)*d*h*2.4)*(cam.ppm(z)/(leaf*k))**2, 900, 160000)); u = np.stack([rng.uniform(-1, 1, n), rng.uniform(0, 1, n), rng.uniform(-1, 1, n)], 1); f = rng.random(n); run = deep is not None and d > 3*w; e0, e1 = (.06, .36) if run else (.52, .90); ft = f < e0; tp = (f >= e0) & (f < e1); sd_ = f >= e1;      # run: a hedge going back beside a house shows its long sides
+    u[ft, 2] = 1; u[tp, 1] = 1; u[sd_, 0] = np.sign(u[sd_, 0]); hw, r = w/2, min(h, d)*flat
     p = np.stack([u[:, 0]*hw, u[:, 1]*h, u[:, 2]*d/2], 1); c = np.stack([np.clip(p[:, 0], -hw+r, hw-r), np.clip(p[:, 1], 0, h-r), np.clip(p[:, 2], -d/2+r, d/2-r)], 1); v = p-c; v /= np.linalg.norm(v, axis=1, keepdims=True)+1e-6; p = c+v*r; s = rng.uniform(0, 40)
-    b = np.sin(p[:, 0]*5.1+s)*np.cos(p[:, 1]*6.3+p[:, 0]*1.7+s)+.7*np.sin(p[:, 0]*11.3+p[:, 2]*8+s*2)*np.cos(p[:, 1]*10.1+s); p += v*(b*bump*.6+rng.normal(0, .035, n))[:, None]; p[:, 1] = np.maximum(p[:, 1], .02); a = rng.normal(0, 1, (n, 3))+v*.7+np.array([0, .5, 0]); a /= np.linalg.norm(a, axis=1, keepdims=True); W3 = p+np.array([(x0+x1)/2, y, z]); ar = np.full(n, 9*w*h/n)
+    b = np.sin(p[:, 0]*5.1+s)*np.cos(p[:, 1]*6.3+p[:, 0]*1.7+s)+.7*np.sin(p[:, 0]*11.3+p[:, 2]*8+s*2)*np.cos(p[:, 1]*10.1+s); p += v*(b*bump*.6+rng.normal(0, .035, n))[:, None]; p[:, 1] = np.maximum(p[:, 1], .02); a = rng.normal(0, 1, (n, 3))+v*.7+np.array([0, .5, 0]); a /= np.linalg.norm(a, axis=1, keepdims=True); W3 = p+np.array([(x0+x1)/2, y, z]); ar = np.full(n, 9*(d if run else w)*h/n)
     tone, _ = tones(p, ar, sun(cam.t), .5); tone = np.clip(tone*.75+.25*np.clip(v@sun(cam.t)*.6+.4, 0, 1)+(b*.06), 0, 1); leaves(L, lim, cam, W3, a, ar, tone, k, rng, leaf, cover, green, jit=jit, tj=tj, spill=1.0)
     if fl:                                               # a few flowers, small
         c = hx(fl); m = int(max(2, w*h*1.5)); q = rng.choice(np.flatnonzero(ft & (u[:, 1] > .25)), m, replace=False); X, Y, _ = cam.to(W3[q]+np.array([0, 0, .06]))
