@@ -51,24 +51,30 @@ def front(name, k):
     # behind the houses: far greenery, then the few trees, farthest first; each only where nothing nearer stands in front of it
     cam = flora.Cam(job); free = lambda d: sdist(dist > d).astype(np.float32); F_ = job.get('far', {})
     if F_ is not None: L = flora.Layer((H, W), '#a9c0a3'); flora.far(L, free(cam.d+13), cam, k, **F_); L.C[:], L.A[:] = plug(L.C, L.A, k, 700); L.over(C, h, A)
+    # what closes a lot at the back and along its sides: before the trees and the houses, which stand in front of it. beside: for what runs away from the eye at x, hidden only by what stands nearer there
+    beside = lambda x, z0, z1, m: sdist(dist > cam.along(x, z0, z1)[None]-m).astype(np.float32); plants = sorted(json.load(open(R+name+'-plants.json')), key=lambda b: b['z']); runs, bare = [], C.copy()
+    for i, b in enumerate(plants):
+        w = b.get('deep')
+        if not w and b['z'] >= -4: continue
+        L = flora.Layer((H, W), '#8fa87a'); lim = beside(min(b['x0'], b['x1'], key=lambda x: abs(x-cam.x)), b['z']-w/2, b['z']+w/2, 1.) if w else free(cam.d-b['z']-b['h']*.5); flora.bush(L, lim, cam, b['x0'], b['x1'], b['y'], b['z'], b['h'], k, 20+i, None if w else b['fl'], w); L.C[:], L.A[:] = plug(L.C, L.A, k); L.over(C, h, A); runs.append(L)
+    if 'fence' in job:
+        x0, x1, zb, zf, ga, gb = job['fence']; yard.fence(C, h, A, cam, x0, x1, zb, k, seed=60, keep=free(cam.d-zb-.4))
+        for i, x in enumerate((x0, x1)): yard.fence_side(C, h, A, cam, x, zb, zf, beside(x, zb, zf, .35), k, lit_=x > cam.x, seed=50+i)
     for i, (n, x, z_, tall, yaw, *o) in enumerate(sorted(job.get('trees', []), key=lambda t: t[2])):
         o = o[0] if o else {}; lim = free(cam.d-z_-1.); at = flora.stem(n, x, z_, tall, yaw, o) if 'seat' in o else None
         if at: yard.shade(C, cam, *at, np.where(lawn, lim, -1))
         L = flora.Layer((H, W), '#8fa87a'); flora.tree(L, lim, cam, n, x, z_, tall, yaw, o, k, 5+i); L.over(C, h, A)
-        if at: yard.foot(C, h, A, cam, *at, lim, k, 60+i)
+        if at: yard.foot(C, h, A, cam, *at, lim, k, 60+i, bare)
     stand = G((built | leaf).astype(np.float32), .7*k); C += (ref-C)*stand[..., None]; h *= 1-stand
     go(C, h, A, fill(ref, built, 1.5*k), sdist(built), [34*k, 19*k, 11*k, 6.6*k, 4.4*k, 3.1*k]+[2.1*k]*(name in ('grocery', 'school')), z, .10, .038, 3.2, spill=1.8*k, jit=.040, wob=.12, dry=.42, body=1., fs=(1.2*k, 5*k), seed=3)
     fine = built & (m[..., 2] > .25) & (m[..., 2] < .75) & (m[..., 0] < .2) & (m[..., 1] < .2)      # signs, flags, carts: once more with the finest brush
     if fine.sum() > 60: near = nd.binary_dilation(fine, iterations=int(4*k)) & built; go(C, h, A, fill(ref, built, 1.5*k), sdist(near), [2.9*k, 1.8*k], z, .10, .05, 2.6, spill=.5*k, jit=.03, wob=.10, dry=.30, body=.9, fs=(.8*k, 3*k), seed=6)
     if clump.sum() > 60: go(C, h, A, fill(ref, clump, 2*k), sdist(clump), [9.5*k, 7*k, 4.6*k], (N2-.5)*5.5, .55, .055, 1.7, spill=2.*k, jit=.07, wob=1.4, dry=.35, body=1.1, step=.60, fs=(1.5*k, 5*k), full=2, seed=4)
     if blade.sum() > 200: go(C, h, A, fill(ref, blade, 1.2*k), sdist(blade), [9*k, 5.6*k, 4*k, 2.8*k, 2*k], z, .04, .034, 2.8, spill=1.6*k, jit=.07, wob=.18, dry=.4, body=1.1, step=.55, fs=(1.0*k, 3*k), full=2, seed=5)
-    beside = lambda x, z0, z1, m: sdist(dist > cam.along(x, z0, z1)[None]-m).astype(np.float32)      # for what runs away from the eye at x: hidden only by what stands nearer there
-    if 'fence' in job:                                               # round the lot: both sides first, the front (below) over them; the back runs behind the far greenery, unseen
-        x0, x1, zb, zf, ga, gb = job['fence']; zb = max(zb, -14.6)
-        for i, x in enumerate((x0, x1)): yard.fence_side(C, h, A, cam, x, zb, zf, beside(x, zb, zf, .35), k, lit_=x > cam.x, seed=50+i)
-    for i, b in enumerate(sorted(json.load(open(R+name+'-plants.json')), key=lambda b: b['z'])):
-        if b['z'] < -14.6: continue                                  # behind the far greenery
-        L, w = flora.Layer((H, W), '#8fa87a'), b.get('deep'); lim = beside((b['x0']+b['x1'])/2, b['z']-w/2, b['z']+w/2, .9) if w else free(cam.d-b['z']-b['h']*.5); flora.bush(L, lim, cam, b['x0'], b['x1'], b['y'], b['z'], b['h'], k, 20+i, b['fl'], w); L.over(C, h, A)
+    for L in runs: L.A *= np.clip(sdist(built)/k+2, 0, 1); L.over(C, h, A)      # the walls went over the hedges beside them: back in front
+    for i, b in enumerate(plants):
+        if b.get('deep') or b['z'] < -4: continue
+        L = flora.Layer((H, W), '#8fa87a'); flora.bush(L, free(cam.d-b['z']-b['h']*.5), cam, b['x0'], b['x1'], b['y'], b['z'], b['h'], k, 20+i, b['fl']); L.C[:], L.A[:] = plug(L.C, L.A, k); L.over(C, h, A)
     if 'fence' in job: yard.fence(C, h, A, cam, x0, ga, zf, k, seed=40); yard.fence(C, h, A, cam, gb, x1, zf, k, seed=41); yard.posts(C, h, A, cam, (x0, ga, gb, x1), zf, k)
     C, A = plug(C, A, k); save(name+'-front', C, h, A, .30)
 if __name__ == '__main__':
