@@ -71,10 +71,7 @@ function __haOnReady(f){document.readyState!=='loading'?setTimeout(f,0):document
             --strip-w: clamp(130px, 17vw, 200px);
             --belt-w: clamp(112px, 15vw, 176px);
             --mark-size: calc(var(--belt-w) * .9);
-            --belt-a: #3A4C54;  /* design-lint: allow */
-            --belt-b: #35464E;  /* design-lint: allow */
-            --belt-edge: linear-gradient(90deg, #aeb8b6, #f3f6f5 35%, #dfe5e3 60%, #98a4a3);  /* design-lint: allow */
-            --belt-shadow: inset 14px 0 12px -10px rgba(28,37,46,.34), inset -14px 0 12px -10px rgba(28,37,46,.22), 6px 0 16px rgba(28,37,46,.20);  /* design-lint: allow */
+            --mark-shadow: drop-shadow(0 5px 6px rgba(12,20,25,.42));  /* design-lint: allow */
             --plate-shadow: 0 1px 2px rgba(28,37,46,.20), 0 9px 18px rgba(28,37,46,.28);  /* design-lint: allow */
             --paper: linear-gradient(90deg, rgba(47,62,70,.05), transparent 5%, transparent 95%, rgba(47,62,70,.05)), linear-gradient(#fff, #FCFBF7);  /* design-lint: allow */
             --label-paper: #FFFEFB;  /* design-lint: allow */
@@ -395,27 +392,14 @@ function __haOnReady(f){document.readyState!=='loading'?setTimeout(f,0):document
             height: 0;
             background: var(--bg) url(https://hawaii-appleseed.github.io/Hawaii-Appleseed-website/assets/timeline/pills-popped.webp) 50% 0 / 100% auto repeat-y;
         }
+        /* The picture holds the belt, its steel rails and their shadow, so it is
+           wider than the belt itself */
         #snap-medicaid-timeline .snap-active .rail {
-            width: var(--belt-w);
-            background: repeating-linear-gradient(var(--belt-a) 0 7px, var(--belt-b) 7px 14px);
-            box-shadow: var(--belt-shadow);
+            width: calc(var(--belt-w) * 1.465);
+            background-image: url(https://hawaii-appleseed.github.io/Hawaii-Appleseed-website/assets/timeline/belt.webp);
         }
         #snap-medicaid-timeline .snap-active .rail-popped {
             display: none;
-        }
-        #snap-medicaid-timeline .snap-active .rail::before,
-        #snap-medicaid-timeline .snap-active .rail::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            bottom: 0;
-            left: -5px;
-            width: 9px;
-            background: var(--belt-edge);
-        }
-        #snap-medicaid-timeline .snap-active .rail::after {
-            left: auto;
-            right: -5px;
         }
 
         /* A short tie from each card's date to the line */
@@ -443,6 +427,7 @@ function __haOnReady(f){document.readyState!=='loading'?setTimeout(f,0):document
             width: var(--mark-size);
             height: var(--mark-size);
             transform: translate(-50%, -50%);
+            filter: var(--mark-shadow);
             pointer-events: none;
         }
         #snap-medicaid-timeline .belt-mark::before,
