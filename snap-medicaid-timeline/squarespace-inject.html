@@ -1530,7 +1530,8 @@ function __haOnReady(f){document.readyState!=='loading'?setTimeout(f,0):document
         }
 
         /* =================== People =================== */
-        /* Panels that count people show them, one paper figure per 100 */
+        /* Panels that count people show them, one small figure per 100: solid for
+           the count or its low estimate, faded for the rest of a range */
         #snap-medicaid-timeline .p-scale {
             font-size: 0.95rem;
             font-weight: 500;
@@ -1539,15 +1540,19 @@ function __haOnReady(f){document.readyState!=='loading'?setTimeout(f,0):document
         #snap-medicaid-timeline .second-card > .p-scale {
             margin-top: 18px;
         }
-        #snap-medicaid-timeline .p-people img {
+        #snap-medicaid-timeline .p-people svg {
             display: block;
-            width: calc(100% + 56px); /* out to the panel's edges */
-            max-width: none;
+            width: calc(100% * var(--cols) / var(--full)); /* a figure is one size in every panel */
+            max-width: calc(var(--cols) * 17px);
             height: auto;
-            margin: 12px -28px 4px;
+            margin: 14px 0 6px;
+            fill: currentColor;
         }
-        #snap-medicaid-timeline .second-card > .p-people img {
-            margin-bottom: -22px;
+        #snap-medicaid-timeline .p-people .rest {
+            opacity: .3;
+        }
+        #snap-medicaid-timeline .p-people .is-narrow {
+            display: none;
         }
         #snap-medicaid-timeline .p-list li.p-list-people {
             display: block;
@@ -1595,7 +1600,7 @@ function __haOnReady(f){document.readyState!=='loading'?setTimeout(f,0):document
             position: relative;
             z-index: 3;
             margin-top: -1px;
-            padding: 16px 14px 14px;
+            padding: 26px 28px 18px;
             border-radius: 16px 0 16px 16px;
             background: var(--deep-medicaid);
             color: white;
@@ -1605,18 +1610,18 @@ function __haOnReady(f){document.readyState!=='loading'?setTimeout(f,0):document
         #snap-medicaid-timeline .people-spill.visible {
             opacity: 1;
         }
-        #snap-medicaid-timeline .people-spill .p-people img {
-            width: 100%;
+        #snap-medicaid-timeline .people-spill .p-people svg {
+            max-width: none;
             margin: 0;
         }
         #snap-medicaid-timeline .spill-marks {
             position: relative;
             height: 40px;
-            margin-top: 2px;
+            margin-top: 10px;
         }
         #snap-medicaid-timeline .spill-marks .p-scale {
             position: absolute;
-            left: 12px;
+            left: 0;
             top: 13px;
         }
         #snap-medicaid-timeline .spill-marks strong {
@@ -1672,10 +1677,15 @@ function __haOnReady(f){document.readyState!=='loading'?setTimeout(f,0):document
             #snap-medicaid-timeline .timeline-card.second-card {
                 padding: 22px 20px 24px;
             }
-            #snap-medicaid-timeline .p-people img {
-                width: calc(100% + 40px);
-                margin-left: -20px;
-                margin-right: -20px;
+            #snap-medicaid-timeline .second-card .p-people .is-wide-set {
+                display: none;
+            }
+            #snap-medicaid-timeline .second-card .p-people .is-narrow {
+                display: block;
+            }
+            #snap-medicaid-timeline .people-spill {
+                padding-left: 20px;
+                padding-right: 20px;
             }
             #snap-medicaid-timeline .date {
                 font-size: 1.85rem;
@@ -1844,23 +1854,14 @@ function __haOnReady(f){document.readyState!=='loading'?setTimeout(f,0):document
                 padding-top: 28px;
                 padding-bottom: 30px;
             }
-            #snap-medicaid-timeline .p-people img {
-                width: calc(100% + 36px);
-                max-width: 560px;
-                margin-left: -18px;
-                margin-right: -18px;
-            }
             #snap-medicaid-timeline .has-spill .second-card:last-child::after {
                 display: none;
             }
             #snap-medicaid-timeline .people-spill {
                 width: calc(100% - var(--card-inset));
                 margin-left: var(--card-inset);
-                padding: 10px 6px 12px;
+                padding: 14px 18px 16px;
                 border-radius: 0 0 16px 16px;
-            }
-            #snap-medicaid-timeline .people-spill .p-people img {
-                max-width: none;
             }
             /* Panels */
             #snap-medicaid-timeline .timeline-card.second-card {
@@ -1917,6 +1918,12 @@ function __haOnReady(f){document.readyState!=='loading'?setTimeout(f,0):document
 
         /* Phones: the range's two marks don't fit under a narrow crowd */
         @media (max-width: 559px) {
+            #snap-medicaid-timeline .p-people .is-wide-set {
+                display: none;
+            }
+            #snap-medicaid-timeline .p-people .is-narrow {
+                display: block;
+            }
             #snap-medicaid-timeline .spill-marks {
                 height: 26px;
             }
@@ -2198,27 +2205,44 @@ function __haOnReady(f){document.readyState!=='loading'?setTimeout(f,0):document
             return `<div class="p-columns${p.arrow ? ' has-arrow' : ''}" style="min-height:${(p.height || 100) + 60}px">${cols}</div>`;
         }
 
-        // The people behind a number, one paper figure per 100. Drawn in two
-        // shapes: a wide one, and a narrow one for phones.
+        // The people behind a number, one small figure per 100, in rows. `wide` and
+        // `narrow` are figures per row; `low` is how many are the low estimate.
         const PEOPLE = {
-            '2400': { wide: [888, 171], phone: [876, 255], alt: '24 figures for 2,400 people: 12 in color for the low estimate, 1,200, and 12 in white for the rest of the range' },
-            '6000': { wide: [888, 318], phone: [876, 435], alt: '60 figures for 6,000 people' },
-            '16570': { wide: [888, 661], phone: [876, 855], alt: '166 figures of older adults for 16,570 people' },
-            '38000': { wide: [2144, 612], phone: [840, 1275], alt: '380 figures for 38,000 people: 190 in color for the low estimate, 19,000, and 190 in white for the rest of the range' }
+            '2400': { count: 24, low: 12, wide: 24, narrow: 12, alt: '24 figures for 2,400 people: 12 solid for the low estimate, 1,200, and 12 faded for the rest of the range' },
+            '6000': { count: 60, low: 60, wide: 30, narrow: 20, alt: '60 figures for 6,000 people' },
+            '16570': { count: 166, low: 166, wide: 30, narrow: 20, alt: '166 figures for 16,570 people' },
+            '38000': { count: 380, low: 190, wide: 76, narrow: 28, spill: true, alt: '380 figures for 38,000 people: 190 solid for the low estimate, 19,000, and 190 faded for the rest of the range' }
         };
         const PEOPLE_SCALE = '<div class="p-scale">One figure = 100 people</div>';
 
+        // One figure in a cell 10 wide and 19 tall: a head, then shoulders to feet
+        const FIGURE = 'm5 .6a2.1 2.1 0 1 1 0 4.2a2.1 2.1 0 1 1 0-4.2zm-3.1 8a3.1 3.1 0 0 1 6.2 0v4.2q0 .9-.9.9h-.5v3q0 .8-.8.8h-1.8q-.8 0-.8-.8v-3h-.5q-.9 0-.9-.9z';
+
+        function peopleRows(p, cols, className, full) {
+            const rows = Math.ceil(p.count / cols);
+            let low = '', rest = '';
+            for (let i = 0; i < p.count; i++) {
+                const col = i % cols, row = Math.floor(i / cols);
+                // the wide range splits left and right, to meet the marks under it
+                const inLow = p.spill && className === 'is-wide-set' ? col < cols / 2 : i < p.low;
+                const figure = `M${col * 10} ${row * 21}` + FIGURE;
+                if (inLow) low += figure; else rest += figure;
+            }
+            return `<svg class="${className}" style="--cols:${cols};--full:${full}" viewBox="0 0 ${cols * 10} ${rows * 21 - 3}" role="img" aria-label="${p.alt}"><path d="${low}"/>`
+                + (rest ? `<path class="rest" d="${rest}"/>` : '') + '</svg>';
+        }
+
         function peopleHTML(key) {
             const p = PEOPLE[key];
-            return `<picture class="p-people"><source media="(max-width: 559px)" srcset="https://hawaii-appleseed.github.io/Hawaii-Appleseed-website/assets/timeline/people-${key}-phone.webp" width="${p.phone[0]}" height="${p.phone[1]}">`
-                + `<img src="https://hawaii-appleseed.github.io/Hawaii-Appleseed-website/assets/timeline/people-${key}-wide.webp" width="${p.wide[0]}" height="${p.wide[1]}" alt="${p.alt}" loading="lazy"></picture>`;
+            return '<div class="p-people">' + peopleRows(p, p.wide, 'is-wide-set', p.spill ? p.wide : 30)
+                + peopleRows(p, p.narrow, 'is-narrow', p.spill ? p.narrow : 20) + '</div>';
         }
 
         // The widest crowd runs under its card, with the range marked below it
         function peopleSpill() {
             const el = document.createElement('div');
             el.className = 'people-spill';
-            el.innerHTML = peopleHTML('38000') + `<div class="spill-marks">${PEOPLE_SCALE}<strong style="--at:50%">19,000</strong><strong style="--at:99.6%">38,000</strong></div>`;
+            el.innerHTML = peopleHTML('38000') + `<div class="spill-marks">${PEOPLE_SCALE}<strong style="--at:50%">19,000</strong><strong style="--at:100%">38,000</strong></div>`;
             return el;
         }
 
