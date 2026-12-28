@@ -10,7 +10,7 @@
   "up": 0.9,
   "fence": [-6.6, 7.0, -10, 9.5, -0.6, 1.6],
   "worn": 1,
-  "trees": [["jacaranda_tree", -7.4, -5.5, 6.4, 0.6, {"seat": 0.25}], ["tree_small_02", 24.0, -5, 6.0, 2.2, {"seat": 0.9}]]
+  "trees": [["jacaranda_tree", -5.95, -8.5, 6.4, 0.6, {"seat": 0.25}], ["tree_small_02", 24.0, -5, 6.0, 2.2, {"seat": 0.9}]]
  },
  "street": {
   "view": "street",
@@ -53,7 +53,7 @@
   "up": 0.86,
   "fence": [-6.6, 7.0, -10, 9.5, -0.6, 1.6],
   "worn": 1,
-  "trees": [["jacaranda_tree", -9.4, -5, 5.5, 0.6, {"seat": 0.25}]]
+  "trees": [["jacaranda_tree", -5.95, -8.5, 6.0, 0.6, {"seat": 0.25}]]
  },
  "clinic": {
   "view": "one",
