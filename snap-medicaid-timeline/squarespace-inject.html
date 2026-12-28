@@ -86,9 +86,8 @@ function __haOnReady(f){document.readyState!=='loading'?setTimeout(f,0):document
             --shadow-card: 0 1px 2px rgba(28,37,46,.06), 0 4px 8px rgba(28,37,46,.06), 0 12px 28px rgba(28,37,46,.08);
             --shadow-card-hover: 0 2px 4px rgba(28,37,46,.08), 0 8px 16px rgba(28,37,46,.10), 0 22px 48px rgba(28,37,46,.14);
 
-            /* Layout. --gutter: side padding of .container. Mobile only:
-               --rail-x is the rail's centre, measured from the wrapper's left
-               edge; --card-inset is how far cards sit in from the gutter. */
+            /* Layout. --gutter: side padding of .container. --card-inset: how
+               far phone cards sit in from the gutter. */
             --gutter: 20px;
             --card-inset: 0px;
 
@@ -1671,6 +1670,15 @@ function __haOnReady(f){document.readyState!=='loading'?setTimeout(f,0):document
             }
             #snap-medicaid-timeline .panel-stat .p-value {
                 font-size: 2.1rem;
+            }
+            #snap-medicaid-timeline .p-compare {
+                gap: 8px;
+            }
+            #snap-medicaid-timeline .p-compare-box {
+                padding: 10px 12px;
+            }
+            #snap-medicaid-timeline .p-compare-value span:first-child {
+                display: block;
             }
             #snap-medicaid-timeline .p-lists {
                 grid-template-columns: 1fr;
