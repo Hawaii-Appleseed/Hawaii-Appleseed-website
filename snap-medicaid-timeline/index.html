@@ -83,8 +83,7 @@
                --rail-x is the rail's centre, measured from the wrapper's left
                edge; --card-inset is how far cards sit in from the gutter. */
             --gutter: 20px;
-            --rail-x: 42px;
-            --card-inset: 74px;
+            --card-inset: 0px;
 
             position: relative;
             overflow-x: hidden;
@@ -386,10 +385,22 @@
             background: var(--bg) url(../assets/timeline/pills-popped.webp) 50% 0 / 100% auto repeat-y;
         }
         /* The picture holds the belt, its steel rails and their shadow, so it is
-           wider than the belt itself */
+           wider than the belt itself. The script slides it one repeat at a time. */
         #snap-medicaid-timeline .snap-active .rail {
             width: calc(var(--belt-w) * 1.465);
-            background-image: url(../assets/timeline/belt.webp);
+            overflow: hidden;
+            background: none;
+        }
+        #snap-medicaid-timeline .rail-belt {
+            display: none;
+            position: absolute;
+            inset: 0;
+            top: calc(var(--belt-w) * -.7442); /* one repeat: the picture is 756 x 384 */
+            background: url(../assets/timeline/belt.webp) 50% 0 / 100% auto repeat-y;
+            will-change: transform;
+        }
+        #snap-medicaid-timeline .snap-active .rail-belt {
+            display: block;
         }
         #snap-medicaid-timeline .snap-active .rail-popped {
             display: none;
@@ -419,7 +430,7 @@
             z-index: 1;
             width: var(--mark-size);
             height: var(--mark-size);
-            transform: translate(-50%, -50%);
+            transform: translate(-50%, calc(-50% + var(--ride, 0px)));
             filter: var(--mark-shadow);
             pointer-events: none;
         }
@@ -1346,7 +1357,7 @@
         /* Events with no detail panel: on desktop the card takes the full width
            (the rail runs behind it, the dot pins its top edge) and its
            changes flow in two columns to keep lines a readable length. */
-        @media (min-width: 921px) {
+        @media (min-width: 741px) {
             #snap-medicaid-timeline .track-group.is-wide > .timeline-card {
                 z-index: 2;
                 width: 100%;
@@ -1365,10 +1376,11 @@
             #snap-medicaid-timeline .track-group.is-wide::before {
                 display: none;
             }
+            #snap-medicaid-timeline .snap-active .track-group.is-wide {
+                padding-top: calc(var(--mark-size) * .82);
+            }
             #snap-medicaid-timeline .track-group.is-wide > .belt-mark {
-                --mark-size: calc(var(--belt-w) * .66);
-                top: 24px;
-                z-index: 4;
+                top: calc(var(--mark-size) * .42);
             }
             #snap-medicaid-timeline .track-group.is-wide > .timeline-card > p,
             #snap-medicaid-timeline .track-group.is-wide .card-meta + h3 {
@@ -1621,17 +1633,55 @@
             max-width: 66%;
         }
 
-        @media (max-width: 920px) {
+        /* Tablets and half-width windows: two sides, with a slimmer line and
+           the full width of the screen */
+        @media (min-width: 741px) and (max-width: 920px) {
+            #snap-medicaid-timeline {
+                --col-w: 42.8%;
+                --strip-w: 92px;
+                --belt-w: 78px;
+                --card-x: 20px;
+                width: 100vw;
+                max-width: 100vw;
+                margin-left: calc(50% - 50vw);
+                margin-right: calc(50% - 50vw);
+                border-radius: 0;
+            }
+            #snap-medicaid-timeline .timeline-card {
+                padding-left: 20px;
+                padding-right: 20px;
+            }
+            #snap-medicaid-timeline .timeline-card.second-card {
+                padding: 22px 20px 24px;
+            }
+            #snap-medicaid-timeline .p-people img {
+                width: calc(100% + 40px);
+                margin-left: -20px;
+                margin-right: -20px;
+            }
+            #snap-medicaid-timeline .date {
+                font-size: 1.85rem;
+            }
+            #snap-medicaid-timeline .panel-stat .p-value {
+                font-size: 2.1rem;
+            }
+            #snap-medicaid-timeline .p-lists {
+                grid-template-columns: 1fr;
+            }
+            #snap-medicaid-timeline .year-marker {
+                width: 82px;
+                font-size: 1.4rem;
+            }
+        }
+        @media (max-width: 740px) {
             /* Break out of Squarespace's mobile page padding to the full
                screen width: that padding plus two rails left cards 210px wide. */
             #snap-medicaid-timeline {
                 --gutter: 12px;
-                --rail-x: 42px;
-                --card-inset: 74px;
-                --strip-w: 84px;
-                --belt-w: 72px;
-                --mark-size: 78px;
-                --tie-y: 38px;
+                --card-inset: 0px;
+                --strip-w: 124px;
+                --belt-w: 108px;
+                --mark-size: 92px;
                 --tooth: 16px;
                 --card-x: 18px;
                 width: 100vw;
@@ -1682,35 +1732,29 @@
             }
 
             #snap-medicaid-timeline #timeline-items {
-                gap: 36px;
+                gap: 76px;
             }
             #snap-medicaid-timeline .timeline-item {
                 min-height: 0;
             }
 
-            /* The line runs down the left edge */
-            #snap-medicaid-timeline .rail {
-                left: var(--rail-x);
+            /* The line stays in the middle; cards take the full width over it, and
+               it shows between them. Each SNAP shape rides in the gap above its card. */
+            #snap-medicaid-timeline .track-group::before {
+                display: none;
+            }
+            #snap-medicaid-timeline .snap-active .track-group {
+                padding-top: var(--mark-size);
             }
             #snap-medicaid-timeline .belt-mark {
-                left: calc(var(--rail-x) - var(--gutter)); /* groups sit inside the padded .container */
+                top: calc(var(--mark-size) * .46);
             }
-            #snap-medicaid-timeline .track-group::before,
-            #snap-medicaid-timeline .snap-active .track-group::before {
-                left: 46px;
-                right: auto;
-                width: calc(var(--card-inset) - 46px);
-            }
-
             #snap-medicaid-timeline .year-marker {
-                align-self: flex-start; /* starts at the gutter, across the rail */
-                width: 66px;
-                margin-left: -3px;
+                width: 96px;
                 margin-bottom: 16px;
                 padding: 6px 0;
-                font-size: 1.25rem;
+                font-size: 1.5rem;
             }
-
             #snap-medicaid-timeline .timeline-card {
                 width: calc(100% - var(--card-inset));
                 max-width: none;
@@ -1760,9 +1804,6 @@
             }
 
             /* Paper cards and people */
-            #snap-medicaid-timeline .snap-active {
-                --tie-y: 45px;
-            }
             #snap-medicaid-timeline .medicaid-card:not(.second-card) {
                 padding-top: 0;
             }
@@ -1826,7 +1867,6 @@
             }
             #snap-medicaid-timeline .today-marker {
                 margin-bottom: 16px;
-                text-align: left;
             }
             #snap-medicaid-timeline {
                 border-radius: 0;
@@ -1858,23 +1898,6 @@
         }
         /* Very narrow phones: a slimmer line, so the panels keep their room */
         @media (max-width: 360px) {
-            #snap-medicaid-timeline {
-                --rail-x: 34px;
-                --card-inset: 58px;
-                --strip-w: 66px;
-                --belt-w: 56px;
-                --mark-size: 60px;
-            }
-            #snap-medicaid-timeline .year-marker {
-                width: 52px;
-                margin-left: -4px;
-                font-size: 1.05rem;
-            }
-            #snap-medicaid-timeline .track-group::before,
-            #snap-medicaid-timeline .snap-active .track-group::before {
-                left: 38px;
-                width: 20px;
-            }
             #snap-medicaid-timeline .panel-stat .p-value {
                 font-size: 1.65rem;
             }
@@ -1912,7 +1935,7 @@
     </div>
 
     <div class="timeline-container" id="timeline-container">
-        <div class="rail" id="rail" aria-hidden="true"><div class="rail-popped" id="rail-popped"></div></div>
+        <div class="rail" id="rail" aria-hidden="true"><div class="rail-popped" id="rail-popped"></div><div class="rail-belt" id="rail-belt"></div></div>
         <div class="total-costs">
             <div class="total-cost-medicaid" onclick="setActiveTimeline('medicaid')">
                 <div class="total-cost-label">Medicaid</div>
@@ -2298,16 +2321,56 @@
             }
             document.querySelectorAll('#timeline-items .belt-mark').forEach(mark => {
                 if (!isShown(mark)) return;
-                const r = mark.getBoundingClientRect();
-                mark.classList.toggle('reached', r.top + r.height / 2 <= readingLine);
+                mark.classList.toggle('reached', markHome(mark) <= readingLine);
             });
+            if (activeTimeline === 'snap' && !beltFrame) {
+                beltTime = 0;
+                beltFrame = requestAnimationFrame(runBelt);
+            }
+        }
+
+        // The belt runs as the reader scrolls and coasts to a stop. Its shapes ride
+        // on it: each one meets its own date as the reader gets there. Everything
+        // moves by the same amount, so nothing slips on the belt.
+        const BELT_RATIO = 0.22;   // belt travel per pixel scrolled
+        const BELT_REPEAT = 384 / 756; // the picture's height over its width
+        const BELT_LAG = 170;      // the most it can trail behind the page
+        const stillBelt = window.matchMedia('(prefers-reduced-motion: reduce)');
+        let beltFrame = 0, beltTime = 0, beltPos = null;
+
+        // Where a shape rests, level with its date, wherever the belt has it now
+        function markHome(mark) {
+            return mark.parentElement.getBoundingClientRect().top + mark.offsetTop;
+        }
+
+        function runBelt(now) {
+            beltFrame = 0;
+            if (activeTimeline !== 'snap') { beltPos = null; return; }
+            const target = window.pageYOffset * BELT_RATIO;
+            if (stillBelt.matches) beltPos = target;
+            else if (beltPos === null) beltPos = target - BELT_LAG; // runs in when SNAP opens
+            const dt = beltTime ? Math.min(60, now - beltTime) : 16;
+            beltTime = now;
+            const lag = Math.max(-BELT_LAG, Math.min(BELT_LAG, target - beltPos)) * Math.exp(-dt / 280);
+            beltPos = target - lag;
+
+            const repeat = document.getElementById('rail').offsetWidth * BELT_REPEAT;
+            const belt = document.getElementById('rail-belt');
+            belt.style.transform = stillBelt.matches ? '' : `translateY(${((beltPos % repeat) + repeat) % repeat}px)`;
+            const readingLine = window.innerHeight * 0.35;
+            document.querySelectorAll('#timeline-items .belt-mark').forEach(mark => {
+                if (!isShown(mark)) return;
+                const ride = stillBelt.matches ? 0 : -(markHome(mark) - readingLine) * BELT_RATIO - lag;
+                mark.style.setProperty('--ride', ride.toFixed(1) + 'px');
+            });
+            if (Math.abs(lag) > 0.3 && !stillBelt.matches) beltFrame = requestAnimationFrame(runBelt);
         }
 
         // Detail panels (secondCard/thirdCard) are position:absolute, so they don't add
         // height to their group. Reserve room equal to the *visible* panel for each group,
         // recomputed per active track (a hidden panel measures 0). Desktop only.
         function equalizeDetailHeights() {
-            const isDesktop = window.innerWidth > 920;
+            const isDesktop = window.innerWidth > 740;
             document.querySelectorAll('#snap-medicaid-timeline [data-detail]').forEach(function (g) {
                 g.style.minHeight = '';
                 if (!isDesktop) return;
