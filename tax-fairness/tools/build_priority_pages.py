@@ -689,13 +689,13 @@ CR_SEG = ('<div class="tfc-pp-seg" aria-hidden="true">' + "".join(f'<i data-est-
           '<ul class="tfc-pp-seg-key">' + "".join(f'<li><b></b>{n} <em>{E("cdcc_total" if k == "cdcc" else k)}</em></li>' for n, k in CR_AMTS) + '</ul>')
 
 CR_FIG0 = fig("What each credit is worth",
-  "Hawai&#699;i Appleseed&rsquo;s estimate for tax year 2028. Our total is lower than the Department of Taxation&rsquo;s, which does not break the loss down by household.",
-  table(["Credit","Households losing","Average loss per household that loses it","Our total for 2028"],
-   [["Earned Income Tax Credit",E("eitc_pct"),E("eitc_avg"),E("eitc_total")],
-    ["Food/excise tax credit",E("food_pct"),E("food_avg"),E("food_total")],
-    [f"Child and dependent care tax credit<small>about {E('cdcc_claimants')} claimants</small>",E("cdcc_pct"),E("cdcc_avg"),E("cdcc_total")]],
-   hi=0, total=["All three",E("all_pct"),E("all_avg"),E("all_total")], cls="hide2"),
-  "Amounts may not add to the total because of rounding. Source: Hawai&#699;i Appleseed estimate, Census-Forecaster tax model, tax year 2028.")
+  "Hawai&#699;i Appleseed&rsquo;s estimate for tax year 2028. The Department of Taxation does not break the loss down by household.",
+  table(["Credit","Households losing","Average loss per household that loses it"],
+   [["Earned Income Tax Credit",E("eitc_pct"),E("eitc_avg")],
+    ["Food/excise tax credit",E("food_pct"),E("food_avg")],
+    [f"Child and dependent care tax credit<small>about {E('cdcc_claimants')} claimants</small>",E("cdcc_pct"),E("cdcc_avg")]],
+   hi=0, total=["All three",E("all_pct"),E("all_avg")]),
+  "Some households lose more than one credit. Source: Hawai&#699;i Appleseed estimate, Census-Forecaster tax model, tax year 2028.")
 CR_FIG1 = fig("The lowest-income families lose the most",
   f"Average loss per household in 2028 if the three credits expire, by household income group. In the lowest-income fifth, {E('q1_pct')} of households would be affected, losing {E('q1_loser')} on average.",
   hb_est("Lowest 20%",f"income under {E('q2_lo')}","q1_bar","q1_avg",True,"Lowest 20%: {q1_avg} average, {q1_pct} of households lose")
@@ -706,11 +706,11 @@ CR_FIG1 = fig("The lowest-income families lose the most",
   "Average across all households in each group, including those who do not claim the credits. Source: Hawai&#699;i Appleseed tax model, tax year 2028.")
 CR_FIG2 = fig("Single parents take the biggest hit",
   "Hawai&#699;i Appleseed&rsquo;s estimate of the loss in 2028 if the three credits expire, by family type.",
-  table(["Family type","Households","Households losing","Average loss per household","Total loss"],
-   [[n] + [E(f"{k}_{c}") for c in ("n","pct","avg","total")] for n, k in
+  table(["Family type","Households","Households losing","Average loss per household","Share of the loss"],
+   [[n] + [E(f"{k}_{c}") for c in ("n","pct","avg","share")] for n, k in
     (("Single parent","sp"),("Couple with children","ck"),("Single, no children","s"),("Couple, no children","c"))],
-   hi=0, total=["All households",E("hh_n"),"","",E("all_total")], cls="hide2"),
-  "Source: same model as above.")
+   hi=0, total=["All households",E("hh_n"),"","","100%"], cls="hide2"),
+  "Shares and averages are from Hawai&#699;i Appleseed&rsquo;s model and cover all three credits. The " + E("state_m0") + " total is the Department of Taxation&rsquo;s, for the first two credits.")
 
 DOTAX_URL = "https://files.hawaii.gov/tax/stats/trc/docs2025/2026-12-11_Revenue_Estimates_TRP-EITC_Food-Excise_Tax_Credit_Act_163_SLH_2023_Extension.pdf"
 WHY_URL = "https://hawaii-appleseed.github.io/Census-Forecaster/itep-comparison/"
