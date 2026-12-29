@@ -500,6 +500,28 @@ function __haOnReady(f){document.readyState!=='loading'?setTimeout(f,0):document
         #snap-medicaid-timeline .line-mark.reached::after {
             opacity: 1;
         }
+        /* While the liquid runs in (pourInto), these layers stand in for the colored face */
+        #snap-medicaid-timeline .line-mark.is-pouring::after {
+            opacity: 0;
+            transition: none;
+        }
+        #snap-medicaid-timeline .pour {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            transition: opacity 0.4s ease;
+        }
+        #snap-medicaid-timeline .pour > i {
+            position: absolute;
+            inset: 0;
+            background: var(--reached) center / contain no-repeat;
+        }
+        #snap-medicaid-timeline .pour > canvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+        }
         #snap-medicaid-timeline .timeline-container:not(.snap-active) {
             --tie-y: 38px; /* level with the date in a card's colored band */
         }
@@ -2420,8 +2442,124 @@ function __haOnReady(f){document.readyState!=='loading'?setTimeout(f,0):document
             }
             document.querySelectorAll('#timeline-items .line-mark').forEach(mark => {
                 if (!isShown(mark)) return;
-                mark.classList.toggle('reached', markHome(mark) <= readAt);
+                // reached once the liquid's edge gets to the top of its colored ring
+                const y = markHome(mark), reached = y <= readAt + 34 + mark.offsetWidth * .25;
+                if (reached === mark.classList.contains('reached')) return;
+                mark.classList.toggle('reached', reached);
+                if (!reached) stopPour(mark);
+                else if (!quietMarks && y > headerOffset()) pourInto(mark);
             });
+        }
+
+        // The liquid enters a mark: it runs round the ring both ways, meets at the bottom,
+        // then rises inside the food shape (or closes in over the stethoscope's ridges).
+        // Plays once per arrival. With motion turned off, the color simply changes.
+        let quietMarks = true; // no show while the page loads or the programs switch
+        const pours = new Map();
+        function stopPour(mark) {
+            const pour = pours.get(mark);
+            if (!pour) return;
+            cancelAnimationFrame(pour.frame);
+            pours.delete(mark);
+            mark.classList.remove('is-pouring');
+            pour.el.style.opacity = 0;
+            setTimeout(() => pour.el.remove(), 420);
+        }
+        function pourInto(mark) {
+            stopPour(mark);
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            const el = document.createElement('div');
+            el.className = 'pour';
+            el.innerHTML = '<i></i><i></i><canvas></canvas>';
+            const [ring, face, canvas] = el.children, pen = canvas.getContext('2d');
+            if (!pen) return;
+            const w = mark.offsetWidth, c = w / 2, inner = w * .195, sharp = Math.min(window.devicePixelRatio || 1, 2);
+            canvas.width = canvas.height = Math.round(w * sharp);
+            const circle = r => `M${c - r} ${c}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0Z`;
+            const mask = (layer, image) => { layer.style.webkitMaskImage = image; layer.style.maskImage = image; };
+            const part = (t, from, length) => Math.min(1, Math.max(0, (t - from) / length));
+            const ease = x => x * x * (3 - 2 * x);
+            const light = liquidColors().light.map(v => Math.round(v * 255)).join(' ');
+            const glow = (x, y, r, a) => {
+                const g = pen.createRadialGradient(x, y, 0, x, y, r);
+                g.addColorStop(0, `rgb(255 255 255 / ${a})`); // design-lint: allow
+                g.addColorStop(.45, `rgb(${light} / ${a * .75})`);
+                g.addColorStop(1, `rgb(${light} / 0)`);
+                pen.fillStyle = g;
+                pen.beginPath();
+                pen.arc(x, y, r, 0, 7);
+                pen.fill();
+            };
+            ring.style.clipPath = `path(evenodd, "${circle(w * .32)}${circle(inner)}")`;
+            mask(face, `radial-gradient(circle, black ${inner - .5}px, transparent ${inner + .5}px)`);
+
+            const pour = { el, frame: 0 }, scope = mark.classList.contains('mark-scope');
+            let start = 0;
+            const step = now => {
+                start = start || now;
+                const t = (now - start) / 1000;
+                const round = ease(part(t, 0, .8)), turn = round * 181, up = ease(part(t, .62, 1.1));
+                mask(ring, round < 1 ? `conic-gradient(black ${turn}deg, transparent ${turn + 3}deg, transparent ${357 - turn}deg, black ${360 - turn}deg)` : 'none');
+
+                const level = c + inner - up * 2.12 * inner, wave = w * .016 * (1 - up);
+                let top = '';
+                for (let i = 0; i <= 16; i++) top += `${i ? 'L' : 'M'}${(c - inner + i / 8 * inner).toFixed(2)} ${(level + wave * Math.sin(i * .55 + t * 7)).toFixed(2)}`;
+                face.style.clipPath = `path("${top}L${c + inner} ${c + inner}L${c - inner} ${c + inner}Z")`;
+
+                pen.setTransform(sharp * w, 0, 0, sharp * w, sharp * c, sharp * c);
+                pen.clearRect(-.5, -.5, 1, 1);
+                if (round < 1) [1, -1].forEach(side => {
+                    const at = side * turn * Math.PI / 180;
+                    glow(Math.sin(at) * .225, -Math.cos(at) * .225, .05, .9);
+                });
+                const meet = 1 - Math.abs(t - .82) / .26;
+                if (meet > 0) glow(0, .225, .11, .75 * meet);
+                const close = part(t, .75, 1);
+                if (scope && close > 0 && close < 1) {
+                    pen.lineWidth = .022;
+                    pen.strokeStyle = `rgb(${light} / ${.75 * Math.sin(Math.PI * close)})`;
+                    pen.beginPath();
+                    pen.arc(0, 0, .19 * (1 - close), 0, 7);
+                    pen.stroke();
+                }
+                const shine = part(t, 1.55, .6);
+                if (shine > 0 && shine < 1) {
+                    pen.save();
+                    pen.beginPath();
+                    pen.arc(0, 0, .255, 0, 7);
+                    pen.clip();
+                    pen.rotate(.5);
+                    const g = pen.createLinearGradient(shine - .5, 0, shine - .3, 0);
+                    g.addColorStop(0, 'rgb(255 255 255 / 0)'); // design-lint: allow
+                    g.addColorStop(.5, `rgb(255 255 255 / ${.5 * Math.sin(Math.PI * shine)})`); // design-lint: allow
+                    g.addColorStop(1, 'rgb(255 255 255 / 0)'); // design-lint: allow
+                    pen.fillStyle = g;
+                    pen.fillRect(-.6, -.6, 1.2, 1.2);
+                    pen.restore();
+                }
+                if (t < 2.2) {
+                    pour.frame = requestAnimationFrame(step);
+                    return;
+                }
+                // hand over to the plain colored face, which fades in underneath first
+                mark.classList.remove('is-pouring');
+                pour.frame = 0;
+                setTimeout(() => { if (pours.get(mark) === pour) { pours.delete(mark); el.remove(); } }, 700);
+            };
+            pours.set(mark, pour);
+            mark.classList.add('is-pouring');
+            step(performance.now());
+            mark.appendChild(el);
+        }
+
+        // The current program's liquid, as 0 to 1 red, green, blue
+        function liquidColors() {
+            const style = getComputedStyle(document.getElementById('rail')), colors = {};
+            ['deep', 'body', 'light'].forEach(name => {
+                const hex = style.getPropertyValue('--liquid-' + name).trim();
+                colors[name] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255);
+            });
+            return colors;
         }
 
         // The liquid in the tube: a curved, lit surface, slow currents and small bubbles
@@ -2532,15 +2670,6 @@ function __haOnReady(f){document.readyState!=='loading'?setTimeout(f,0):document
                 draw(now);
             }
 
-            function readColors() {
-                const style = getComputedStyle(rail);
-                colors = {};
-                ['deep', 'body', 'light'].forEach(name => {
-                    const hex = style.getPropertyValue('--liquid-' + name).trim();
-                    colors[name] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255);
-                });
-            }
-
             function run() {
                 const on = ready && !still.matches;
                 fill.classList.toggle('is-liquid', on);
@@ -2552,10 +2681,10 @@ function __haOnReady(f){document.readyState!=='loading'?setTimeout(f,0):document
             canvas.addEventListener('webglcontextrestored', () => { ready = build(); measure(); run(); });
             if (!(ready = build())) return;
             fill.appendChild(canvas);
-            readColors();
+            colors = liquidColors();
             measure();
             drawLiquid = function () {
-                readColors();
+                colors = liquidColors();
                 if (ready && !still.matches) draw(performance.now());
             };
             window.addEventListener('resize', () => {
@@ -2691,7 +2820,8 @@ function __haOnReady(f){document.readyState!=='loading'?setTimeout(f,0):document
             // were display:none and need a layout pass before they measure correctly, so run
             // after the next paint (double rAF) plus a timeout fallback for late layout.
             requestAnimationFrame(function () { requestAnimationFrame(equalizeDetailHeights); });
-            setTimeout(function () { equalizeDetailHeights(); updateScrollProgress(); }, 200);
+            quietMarks = true;
+            setTimeout(function () { equalizeDetailHeights(); updateScrollProgress(); quietMarks = false; }, 200);
             updateScrollProgress();
             drawLiquid();
         }
