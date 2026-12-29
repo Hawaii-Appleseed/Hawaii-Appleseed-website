@@ -1709,20 +1709,55 @@ function __haOnReady(f){document.readyState!=='loading'?setTimeout(f,0):document
         }
 
         /* =================== Objects =================== */
-        /* A small group in the corner of each cost box, beside the figure */
+        /* One shape pressed into each cost box: a stethoscope, a bag of groceries */
         #snap-medicaid-timeline :is(.total-cost-medicaid, .total-cost-snap) {
             position: relative;
         }
-        #snap-medicaid-timeline .total-cost-objects {
+        #snap-medicaid-timeline .total-cost-object {
             position: absolute;
-            right: 20px;
-            bottom: 0;
-            width: 25%;
-            max-width: 108px;
+            right: 24px;
+            top: 50%;
+            width: 112px;
             height: auto;
+            transform: translateY(-50%);
+            color: #EACFCA;  /* design-lint: allow */
+        }
+        #snap-medicaid-timeline .total-cost-snap .total-cost-object {
+            color: #C9D6D0;  /* design-lint: allow */
+        }
+        #snap-medicaid-timeline .timeline-container:not(.snap-active) .total-cost-medicaid .total-cost-object {
+            color: #7C241A;  /* design-lint: allow */
+        }
+        #snap-medicaid-timeline .timeline-container.snap-active .total-cost-snap .total-cost-object {
+            color: #27443B;  /* design-lint: allow */
         }
         #snap-medicaid-timeline .total-cost-sub {
             max-width: 66%;
+        }
+        /* Beside the figure where there is room; under it, smaller, where there is not */
+        @media (min-width: 741px) and (max-width: 1240px) {
+            #snap-medicaid-timeline .total-cost-object {
+                right: 20px;
+                top: auto;
+                bottom: 12px;
+                width: 56px;
+                transform: none;
+            }
+        }
+        @media (max-width: 740px) {
+            #snap-medicaid-timeline .total-cost-object {
+                right: 20px;
+                width: 84px;
+            }
+        }
+        @media (max-width: 374px) {
+            #snap-medicaid-timeline .total-cost-object {
+                right: 14px;
+                top: auto;
+                bottom: 8px;
+                width: 48px;
+                transform: none;
+            }
         }
 
         /* Tablets and half-width windows: two sides, with a slimmer line and
@@ -2040,13 +2075,13 @@ function __haOnReady(f){document.readyState!=='loading'?setTimeout(f,0):document
                 <div class="total-cost-label">Medicaid</div>
                 <div class="total-cost-amount">$293M&#8211;$488M</div>
                 <div class="total-cost-sub">average yearly federal loss</div>
-                <img class="total-cost-objects" src="https://hawaii-appleseed.github.io/Hawaii-Appleseed-website/assets/timeline/medicaid-objects.webp" width="480" height="346" alt="">
+                <svg class="total-cost-object" viewBox="0 0 120 128" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><filter id="cost-pressed" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB"><feOffset in="SourceAlpha" dy="2.2" result="o"/><feGaussianBlur in="o" stdDeviation="1.7" result="b"/><feComposite in="SourceAlpha" in2="b" operator="out" result="inner"/><feFlood flood-color="black" flood-opacity=".62"/><feComposite in2="inner" operator="in" result="shade"/><feOffset in="SourceAlpha" dy="1.3" result="low"/><feComposite in="low" in2="SourceAlpha" operator="out" result="rim"/><feFlood flood-color="white" flood-opacity=".42"/><feComposite in2="rim" operator="in" result="lip"/><feMerge><feMergeNode in="lip"/><feMergeNode in="SourceGraphic"/><feMergeNode in="shade"/></feMerge></filter><g filter="url(#cost-pressed)"><path d="M30 12C17 14 14 28 17 42C20 59 31 69 45 69C59 69 70 59 73 42C76 28 73 14 60 12M45 69V89C45 108 58 117 73 117C90 117 99 105 99 90V74"/><path stroke-width="12" d="M29 12h3M58 12h3"/><circle cx="99" cy="61" r="15.5" fill="currentColor" stroke="none"/></g></svg>
             </div>
             <div class="total-cost-snap" onclick="setActiveTimeline('snap')">
                 <div class="total-cost-label">SNAP</div>
                 <div class="total-cost-amount">$15M a year</div>
                 <div class="total-cost-sub">cost to Hawai&#699;i now, up to $119M from Oct&nbsp;2029</div>
-                <img class="total-cost-objects" src="https://hawaii-appleseed.github.io/Hawaii-Appleseed-website/assets/timeline/snap-objects.webp" width="480" height="353" alt="">
+                <svg class="total-cost-object" viewBox="0 0 120 128" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><g filter="url(#cost-pressed)"><g fill="currentColor" stroke="none"><path d="M21 58H99L94.500 115a5.500 5.500 0 0 1-5.500 5H31a5.500 5.500 0 0 1-5.500-5Z"/><path d="M27 53V31L34 20H52L59 31V53ZM34 16V9H52V16Z"/><path d="M65 53L74 15a9.500 9.500 0 0 1 18.500 4.500L85 53Z"/></g></g></svg>
             </div>
         </div>
         <div class="timeline-track">
