@@ -543,7 +543,7 @@ function __haOnReady(f){document.readyState!=='loading'?setTimeout(f,0):document
         #snap-medicaid-timeline .mark-loaf { --ahead: url(https://hawaii-appleseed.github.io/Hawaii-Appleseed-website/assets/timeline/loaf-ahead.webp); --reached: url(https://hawaii-appleseed.github.io/Hawaii-Appleseed-website/assets/timeline/loaf-reached.webp); }
         #snap-medicaid-timeline .mark-apple { --ahead: url(https://hawaii-appleseed.github.io/Hawaii-Appleseed-website/assets/timeline/apple-ahead.webp); --reached: url(https://hawaii-appleseed.github.io/Hawaii-Appleseed-website/assets/timeline/apple-reached.webp); }
         #snap-medicaid-timeline .mark-carton { --ahead: url(https://hawaii-appleseed.github.io/Hawaii-Appleseed-website/assets/timeline/carton-ahead.webp); --reached: url(https://hawaii-appleseed.github.io/Hawaii-Appleseed-website/assets/timeline/carton-reached.webp); }
-        #snap-medicaid-timeline .mark-egg { --ahead: url(https://hawaii-appleseed.github.io/Hawaii-Appleseed-website/assets/timeline/egg-ahead.webp); --reached: url(https://hawaii-appleseed.github.io/Hawaii-Appleseed-website/assets/timeline/egg-reached.webp); }
+        #snap-medicaid-timeline .mark-bowl { --ahead: url(https://hawaii-appleseed.github.io/Hawaii-Appleseed-website/assets/timeline/bowl-ahead.webp); --reached: url(https://hawaii-appleseed.github.io/Hawaii-Appleseed-website/assets/timeline/bowl-reached.webp); }
         #snap-medicaid-timeline .mark-bottle { --ahead: url(https://hawaii-appleseed.github.io/Hawaii-Appleseed-website/assets/timeline/bottle-ahead.webp); --reached: url(https://hawaii-appleseed.github.io/Hawaii-Appleseed-website/assets/timeline/bottle-reached.webp); }
 
         #snap-medicaid-timeline .timeline-item {
@@ -769,6 +769,7 @@ function __haOnReady(f){document.readyState!=='loading'?setTimeout(f,0):document
         }
         #snap-medicaid-timeline .p-inset-title {
             margin: 6px 0 4px;
+            text-align: center;
             font-weight: 600;
             font-size: 0.9rem;
         }
@@ -784,11 +785,22 @@ function __haOnReady(f){document.readyState!=='loading'?setTimeout(f,0):document
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 6px;
+            gap: 9px;
             color: var(--p-num);
         }
+        #snap-medicaid-timeline .p-icons-well {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 62px;
+            height: 62px;
+            border-radius: 50%;
+            background: var(--pressed);
+            box-shadow: var(--pressed-edge);
+        }
         #snap-medicaid-timeline .p-icons-item span {
-            font-size: 0.85rem;
+            font-size: 0.9rem;
+            font-weight: 600;
             color: var(--ink);
         }
         #snap-medicaid-timeline .p-callout {
@@ -1145,13 +1157,9 @@ function __haOnReady(f){document.readyState!=='loading'?setTimeout(f,0):document
             --hl-rule: var(--accent-snap);
         }
         #snap-medicaid-timeline mark.hl {
-            padding: 1px 6px;
-            border-radius: 4px;
-            background: var(--hl-bg);
+            background: none;
             color: var(--hl-ink);
             font-weight: 700;
-            -webkit-box-decoration-break: clone;
-            box-decoration-break: clone;
         }
 
         /* One change inside a card: heading, then the old rule as a compact
@@ -1271,9 +1279,6 @@ function __haOnReady(f){document.readyState!=='loading'?setTimeout(f,0):document
             line-height: 1.4;
             color: var(--ink);
         }
-        #snap-medicaid-timeline .callout .hl {
-            background: #fff;
-        }
         #snap-medicaid-timeline .callout-source {
             display: block;
             margin-top: 5px;
@@ -1340,7 +1345,8 @@ function __haOnReady(f){document.readyState!=='loading'?setTimeout(f,0):document
             left: 0;
             right: 0;
             top: 50%;
-            border-top: 2px dashed var(--now);
+            border-top: 1px solid var(--now);
+            opacity: 0.45;
             z-index: -1;
         }
         #snap-medicaid-timeline .timeline-container:not(.snap-active) .today-marker.for-med,
@@ -1355,14 +1361,12 @@ function __haOnReady(f){document.readyState!=='loading'?setTimeout(f,0):document
         }
         #snap-medicaid-timeline .today-marker span {
             display: inline-block;
-            padding: 5px 16px;
-            border-radius: 999px;
-            background: var(--now);
-            color: #fff;
+            padding: 4px 14px;
+            background: var(--bg);
+            color: var(--now);
             font-family: var(--font-head);
-            font-size: 0.95rem;
+            font-size: 1rem;
             font-weight: 800;
-            box-shadow: 0 0 0 4px var(--bg);
             white-space: nowrap;
         }
 
@@ -2151,7 +2155,7 @@ function __haOnReady(f){document.readyState!=='loading'?setTimeout(f,0):document
             { source:'hr1', date: '2025-10-01', mark: 'apple', title: 'SNAP-Ed Eliminated', desc: 'Hawai\u02bbi will lose over <mark class="hl">$2.5 million</mark> for SNAP education programs across the state.',
               secondCard: { type: 'list', title: 'SNAP-Ed Programs', items: [
                   { icon: 'school', title: 'Direct education', text: 'Nutrition and cooking classes, physical activity promotion, gardening programs' },
-                  { icon: 'globe', title: 'Policy and environment work', text: 'School wellness, farm-to-keiki, active transportation, community gardens' },
+                  { icon: 'sprout', title: 'Policy and environment work', text: 'School wellness, farm-to-keiki, active transportation, community gardens' },
                   { icon: 'basket', title: 'Food access initiatives', text: 'EBT at farmers\u0027 markets, DA BUX, produce prescriptions, food banks' } ] } },
             { source:'hr1', date: '2025-11-01', mark: 'carton', title: 'Major SNAP Restrictions Begin', desc: 'Restricted utility deductions and new immigrant restrictions take effect.', moreContent: '<h4 class="detail-head">Restricted Utility Deductions</h4><p>Energy assistance programs will be limited to k\u016bpuna and people with disabilities.</p><h4 class="detail-head">New Immigrant Restrictions</h4><p>Refugees and asylum seekers will lose SNAP eligibility as they apply or recertify. COFA citizens and Cuban/Haitian immigrants will still have access.</p>' },
             { source:'hr1', date: '2026-10-01', mark: 'apple', title: 'Expanded Work Requirements (ABAWD)', desc: 'The ABAWD age range expands from 18\u201354 to 18\u201364, and work requirements now also apply to households with dependent children aged 14 and older.',
@@ -2162,7 +2166,7 @@ function __haOnReady(f){document.readyState!=='loading'?setTimeout(f,0):document
               thirdCard: { type: 'icons', title: 'Work Requirements', value: '80 hrs/month', items: [
                   { icon: 'work', label: 'Work' }, { icon: 'training', label: 'Training' }, { icon: 'school', label: 'School' }, { icon: 'service', label: 'Service' } ],
                   callout: { icon: 'clock', text: 'If you do not meet that minimum, you will generally be limited to <strong>3 months of SNAP in a 36-month period</strong>' } } },
-            { source:'hr1', date: '2026-10-01', mark: 'egg', title: 'Administrative Cost Increase', desc: 'States must pay <mark class="hl">75%</mark> of SNAP administrative costs (up from 50%). For Hawai\u02bbi, this means paying around <mark class="hl">$15 million more</mark>.', moreContent: '<strong>Allotments Frozen:</strong> Allotments determined by the Thrifty Food Plan will not see an increase; future changes only account for inflation.',
+            { source:'hr1', date: '2026-10-01', mark: 'bowl', title: 'Administrative Cost Increase', desc: 'States must pay <mark class="hl">75%</mark> of SNAP administrative costs (up from 50%). For Hawai\u02bbi, this means paying around <mark class="hl">$15 million more</mark>.', moreContent: '<strong>Allotments Frozen:</strong> Allotments determined by the Thrifty Food Plan will not see an increase; future changes only account for inflation.',
               secondCard: { type: 'bars', title: 'Cost Increase Breakdown', items: [
                   { label: 'Before: State paid 50%', pct: 50 },
                   { label: 'After: State pays 75%', pct: 75, highlight: true } ],
@@ -2261,22 +2265,25 @@ function __haOnReady(f){document.readyState!=='loading'?setTimeout(f,0):document
         }
 
         // ---- Detail panels ------------------------------------------------
-        // One stroke icon set (24px grid, stroke = currentColor)
-        const ICONS = {
-            dollar: '<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="4"/><path d="M12 9v6"/><path d="M13.5 10.5a1.5 1.5 0 0 0-3 0c0 1.5 3 1.5 3 3a1.5 1.5 0 0 1-3 0"/>',
-            person: '<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
-            people: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
-            work: '<rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>',
-            training: '<path d="M15 12l-8.5 8.5a2.12 2.12 0 0 1-3-3L12 9"/><path d="M17.64 15L22 10.36"/><path d="M20.91 11.7l-1.25-1.25c-.6-.6-.93-1.4-.93-2.25v-.86L16.01 4.6a5.56 5.56 0 0 0-3.94-1.64H9l.92.82A6.18 6.18 0 0 1 12 8.4v1.56l2 2h2.47l2.26 1.91"/>',
-            school: '<path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 2 6 3 6 3s6-1 6-3v-5"/>',
-            service: '<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/>',
-            globe: '<circle cx="12" cy="12" r="10"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/><path d="M2 12h20"/>',
-            basket: '<path d="m15 11-1 9"/><path d="m19 11-4-7"/><path d="M2 11h20"/><path d="m3.5 11 1.6 7.4a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 2-1.6l1.7-7.4"/><path d="M4.5 15.5h15"/><path d="m5 11 4-7"/><path d="m9 11 1 9"/>',
-            home: '<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>',
-            shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
+        // Two icon sets, both in currentColor: solid pictures (32px grid) and
+        // thin signs (24px grid) for arrows, ticks and notices.
+        const PICTURES = {
+            dollar: '<path fill-rule="evenodd" d="M4.500 7h23A2.500 2.500 0 0 1 30 9.500v13a2.500 2.500 0 0 1-2.500 2.500h-23A2.500 2.500 0 0 1 2 22.500v-13A2.500 2.500 0 0 1 4.500 7zM16 10.500a5.500 5.500 0 1 0 0 11 5.500 5.500 0 0 0 0-11zM6.500 14.500a1.500 1.500 0 1 0 0 3 1.500 1.500 0 0 0 0-3zM25.500 14.500a1.500 1.500 0 1 0 0 3 1.500 1.500 0 0 0 0-3z"/><circle cx="16" cy="16" r="2.800"/>',
+            person: '<circle cx="16" cy="9.500" r="5.800"/><path d="M5 27.500C5 21.200 9.900 17.500 16 17.500s11 3.700 11 10a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z"/>',
+            people: '<circle cx="11.500" cy="10.500" r="5"/><path d="M2 27c0-5.700 4.200-9 9.500-9s9.500 3.300 9.500 9a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1z"/><g opacity=".6"><path d="M18.200 14.400a5 5 0 1 0 .3-8.600 7.500 7.500 0 0 1-.3 8.600z"/><path d="M20.300 17.300c2 2 3.200 4.800 3.200 8.200V28H29a1 1 0 0 0 1-1c0-5.700-4-9.500-9.700-9.700z"/></g>',
+            work: '<path fill-rule="evenodd" d="M10.500 9V7.500A3.500 3.500 0 0 1 14 4h4a3.500 3.500 0 0 1 3.500 3.500V9H26a3 3 0 0 1 3 3v5H18.500v-1.500h-5V17H3v-5a3 3 0 0 1 3-3zM13 9h6V7.500a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1z"/><path d="M3 19h10.500v1.500h5V19H29v6a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3z"/>',
+            training: '<path d="M4.500 20.500c0-6 3.300-10.400 7.700-11.900v7.900h2.300V7.300A1.300 1.300 0 0 1 15.800 6h.4a1.300 1.300 0 0 1 1.300 1.300v9.200h2.300V8.600c4.400 1.500 7.700 5.900 7.700 11.900z"/><path d="M3 22.500h26a1 1 0 0 1 1 1v.500a2.500 2.500 0 0 1-2.500 2.500h-23A2.500 2.500 0 0 1 2 24v-.500a1 1 0 0 1 1-1z"/>',
+            school: '<path d="M16 5L1.500 11.800 16 18.600l14.500-6.800z"/><path d="M7.500 16.800v5.400c0 2 3.900 4.300 8.500 4.300s8.500-2.300 8.500-4.300v-5.400L16 20.800z"/><path d="M27.200 13.900h2v6.600a1.800 1.800 0 1 1-2 0z"/>',
+            service: '<path d="M16 15.200c-4-3-6.600-5.200-6.600-8.100C9.400 5 10.900 3.500 12.900 3.500c1.300 0 2.400.700 3.100 1.800.700-1.100 1.800-1.800 3.100-1.800 2 0 3.500 1.500 3.500 3.600 0 2.900-2.600 5.100-6.600 8.100z"/><rect x="1.500" y="17.500" width="5" height="11" rx="1.300"/><path d="M8.300 18.700c2-1.400 4.300-1.600 6.500-.800l4.300 1.500c1.300.500 1.700 1.600 1.300 2.600-.300.800-1.100 1.200-2 1.100l-3.900-.4v1l4 .700c1.100.200 2.100 0 3-.600l5-3.200c1.200-.800 2.700-.5 3.400.5.600.900.300 2.100-.7 2.800l-7.300 5c-1.400 1-3.100 1.300-4.700.8l-8.900-2.300z"/>',
+            basket: '<path d="M5 14.500h22l-1.300 13a1.600 1.600 0 0 1-1.600 1.500H7.900a1.600 1.600 0 0 1-1.600-1.500z"/><path d="M6.800 12.800V8.200L8.700 5h5l1.900 3.200v4.600zM8.700 3.800V2.500h5v1.300zM17.500 12.800l2.200-9.200a2.400 2.400 0 0 1 4.700 1.100l-1.900 8.100z"/>',
+            home: '<path d="M16 3L2 14.600l1.900 2.300L5.800 15.300V26a2.500 2.500 0 0 0 2.500 2.500h4.900v-8h5.600v8h4.900a2.500 2.500 0 0 0 2.500-2.500V15.300l1.900 1.600 1.900-2.300z"/>',
+            shield: '<path d="M16 2.500L4.500 6.800V15c0 7 5 11.800 11.500 14.500z"/><path opacity=".6" d="M16 2.500l11.500 4.300V15c0 7-5 11.800-11.500 14.500z"/>',
+            stethoscope: '<path fill="none" stroke="currentColor" stroke-width="2.700" stroke-linecap="round" d="M8 3.500C4.800 4 4.200 7.400 4.900 10.800 5.600 15 8.300 17.500 11.800 17.500s6.200-2.500 6.900-6.700c.7-3.400.1-6.800-3.100-7.300M11.800 17.500V22.500c0 4.400 3 6.500 6.700 6.500 4 0 6.200-2.700 6.200-6.300V19.500"/><circle cx="24.700" cy="15.800" r="4.300"/>',
+            flask: '<path d="M11 2.500h10a1.200 1.200 0 0 1 0 2.500H11a1.200 1.200 0 0 1 0-2.500z"/><path fill-rule="evenodd" d="M12 6.500h8v5.600l7 12.200a3 3 0 0 1-2.600 4.500H7.600A3 3 0 0 1 5 24.300l7-12.200zM14.300 6.500v6.200L11.200 18h9.600l-3.100-5.300V6.500z"/>',
+            sprout: '<path d="M17 19.500c0-7 5-11.500 12.500-11.500 0 7.500-4.500 11.500-12.500 11.500z"/><path d="M15 16.500C15 10 10.500 5.500 2.500 5.500c0 7 4.500 11 12.500 11z"/><path d="M14.700 15h2.600v13.500h-2.600z"/>'
+        };
+        const SIGNS = {
             clock: '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',
-            stethoscope: '<path d="M11 2v2"/><path d="M5 2v2"/><path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1"/><path d="M8 15a6 6 0 0 0 12 0v-3"/><circle cx="20" cy="10" r="2"/>',
-            flask: '<path d="M9 3h6"/><path d="M10 3v5l-4 8a1 1 0 0 0 .9 1.5h10.2a1 1 0 0 0 .9-1.5l-4-8V3"/><path d="M8 16h2M10 13h4"/>',
             arrow: '<line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>',
             no: '<line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/>',
             yes: '<polyline points="20 6 9 17 4 12"/>',
@@ -2284,7 +2291,11 @@ function __haOnReady(f){document.readyState!=='loading'?setTimeout(f,0):document
         };
 
         function icon(name, size) {
-            return `<svg class="p-icon" width="${size || 24}" height="${size || 24}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name] || ''}</svg>`;
+            const px = size || 24;
+            const look = PICTURES[name]
+                ? 'viewBox="0 0 32 32" fill="currentColor"'
+                : 'viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"';
+            return `<svg class="p-icon" width="${px}" height="${px}" ${look} aria-hidden="true">${PICTURES[name] || SIGNS[name] || ''}</svg>`;
         }
 
         function panelHead(p) {
@@ -2362,7 +2373,7 @@ function __haOnReady(f){document.readyState!=='loading'?setTimeout(f,0):document
             } else if (p.type === 'icons') {
                 if (p.value) html += `<div class="p-value">${p.value}</div>`;
                 if (p.text) html += `<p class="p-text">${p.text}</p>`;
-                html += '<div class="p-icons">' + p.items.map(it => `<div class="p-icons-item">${icon(it.icon, 30)}<span>${it.label}</span></div>`).join('') + '</div>';
+                html += '<div class="p-icons">' + p.items.map(it => `<div class="p-icons-item"><div class="p-icons-well">${icon(it.icon, 34)}</div><span>${it.label}</span></div>`).join('') + '</div>';
                 if (p.callout) html += `<div class="p-callout">${icon(p.callout.icon, 20)}<div>${p.callout.text}</div></div>`;
             } else if (p.type === 'compare') {
                 const box = (label, b, now) => `<div class="p-compare-box${now ? ' is-now' : ''}"><div class="p-compare-label">${label}</div><div class="p-compare-value"><span>${b.pre}</span> <strong>${b.value}</strong> <span>${b.post}</span></div></div>`;
