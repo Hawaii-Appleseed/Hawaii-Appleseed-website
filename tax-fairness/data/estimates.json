@@ -1,6 +1,6 @@
 {
- "about": "Estimates shown on hitaxfairness.org. Written by a script from the Census-Forecaster tax model and ITEP; do not edit by hand.",
- "updated": "2026-12-23",
+ "about": "Estimates shown on hitaxfairness.org. Written by a script from the Census-Forecaster tax model, the Department of Taxation and ITEP; do not edit by hand.",
+ "updated": "2026-12-28",
  "pages": {
   "act-24": {
    "text": {
@@ -21,6 +21,11 @@
   },
   "tax-credits": {
    "text": {
+    "state_m0": "$94M",
+    "state_m0w": "$94 million",
+    "state_two": "$93.9M",
+    "state_eitc": "$42.9M",
+    "state_food": "$51.0M",
     "low_m0": "$83M",
     "low_m0w": "$83 million",
     "low_m1w": "$82.8 million",
@@ -108,6 +113,8 @@
     "race_all_avg": "$123"
    },
    "size": {
+    "state_eitc_seg": 42.9,
+    "state_food_seg": 51.0,
     "eitc_seg": 40.3,
     "food_seg": 33.2,
     "cdcc_seg": 9.2,
@@ -136,6 +143,11 @@
     "white_food": 38.1
    },
    "raw": {
+    "state_m0": 93.9,
+    "state_m0w": 93.9,
+    "state_two": 93.9,
+    "state_eitc": 42.9,
+    "state_food": 51.0,
     "low_m0": 82.77278,
     "low_m0w": 82.77278,
     "low_m1w": 82.77278,
