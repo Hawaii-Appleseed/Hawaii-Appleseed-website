@@ -59,13 +59,11 @@
             --on-deep-fill: rgba(255,255,255,.13);  /* design-lint: allow */
             --on-deep-mid: rgba(255,255,255,.42);   /* design-lint: allow */
 
-            /* The line down the middle: a stethoscope for Medicaid, a
-               checkout belt for SNAP. */
+            /* The line down the middle: one tube, shared by both programs, and a
+               round mark at each date */
             --strip-w: 90px;    /* the tube and its shadow; the tube itself is .214 of it */
-            --scope-size: 115px;
-            --belt-w: clamp(84px, 9.4vw, 112px);
-            --mark-size: calc(var(--belt-w) * .9);
-            --mark-shadow: drop-shadow(0 5px 6px rgba(12,20,25,.42));  /* design-lint: allow */
+            --mark-size: 115px; /* the mark and its shadow; the mark itself is .62 of it */
+            --year-w: 104px;
             --plate-shadow: 0 1px 2px rgba(28,37,46,.20), 0 9px 18px rgba(28,37,46,.28);  /* design-lint: allow */
             --paper: linear-gradient(90deg, rgba(47,62,70,.05), transparent 5%, transparent 95%, rgba(47,62,70,.05)), linear-gradient(#fff, #FCFBF7);  /* design-lint: allow */
             --label-paper: #FFFEFB;  /* design-lint: allow */
@@ -414,26 +412,8 @@
             height: 0;
             background: var(--bg) url(../assets/timeline/tube-reached.webp) 50% 0 / 100% auto repeat-y;
         }
-        /* The picture holds the belt, its steel rails and their shadow, so it is
-           wider than the belt itself. The script slides it one repeat at a time. */
-        #snap-medicaid-timeline .snap-active .rail {
-            width: calc(var(--belt-w) * 1.465);
-            overflow: hidden;
-            background: none;
-        }
-        #snap-medicaid-timeline .rail-belt {
-            display: none;
-            position: absolute;
-            inset: 0;
-            top: calc(var(--belt-w) * -.7442); /* one repeat: the picture is 756 x 384 */
-            background: url(../assets/timeline/belt.webp) 50% 0 / 100% auto repeat-y;
-            will-change: transform;
-        }
-        #snap-medicaid-timeline .snap-active .rail-belt {
-            display: block;
-        }
         #snap-medicaid-timeline .snap-active .rail-popped {
-            display: none;
+            background-image: url(../assets/timeline/tube-reached-snap.webp);
         }
 
         /* A short tie from each card's date to the line */
@@ -447,55 +427,50 @@
             background: var(--accent-medicaid);
         }
         #snap-medicaid-timeline .snap-active .track-group::before {
-            right: calc(50% + var(--belt-w) / 2 + 4px);
             background: var(--accent-snap);
         }
 
-        /* One mark on the line per change. SNAP: a plain food shape, green while it
-           is ahead of the reader, cream once reached. Medicaid: the stethoscope's
-           round end, its ring grey, then coral. */
-        #snap-medicaid-timeline .belt-mark {
+        /* One mark on the line per change, grey-green until it is reached. Medicaid:
+           the stethoscope's round end. SNAP: the same piece as a plate, with a food
+           shape on it. Their shadows are in the pictures. */
+        #snap-medicaid-timeline .line-mark {
             position: absolute;
             left: 50%;
             top: var(--tie-y);
             z-index: 1;
             width: var(--mark-size);
             height: var(--mark-size);
-            transform: translate(-50%, calc(-50% + var(--ride, 0px)));
-            filter: var(--mark-shadow);
+            transform: translate(-50%, -50%);
             pointer-events: none;
         }
-        #snap-medicaid-timeline .belt-mark::before,
-        #snap-medicaid-timeline .belt-mark::after {
+        #snap-medicaid-timeline .line-mark::before,
+        #snap-medicaid-timeline .line-mark::after {
             content: '';
             position: absolute;
             inset: 0;
             background: var(--ahead) center / contain no-repeat;
             transition: opacity 0.35s ease;
         }
-        #snap-medicaid-timeline .belt-mark::after {
+        #snap-medicaid-timeline .line-mark::after {
             background-image: var(--reached);
             opacity: 0;
         }
-        #snap-medicaid-timeline .belt-mark.reached::before {
+        #snap-medicaid-timeline .line-mark.reached::before {
             opacity: 0;
         }
-        #snap-medicaid-timeline .belt-mark.reached::after {
+        #snap-medicaid-timeline .line-mark.reached::after {
             opacity: 1;
         }
         #snap-medicaid-timeline .timeline-container:not(.snap-active) {
-            --mark-size: var(--scope-size);
             --tie-y: 38px; /* level with the date in a card's colored band */
         }
         #snap-medicaid-timeline .mark-scope {
             --ahead: url(../assets/timeline/scope-ahead.webp);
             --reached: url(../assets/timeline/scope-reached.webp);
-            filter: none; /* its shadow is in the picture */
         }
         #snap-medicaid-timeline .mark-loaf { --ahead: url(../assets/timeline/loaf-ahead.webp); --reached: url(../assets/timeline/loaf-reached.webp); }
         #snap-medicaid-timeline .mark-apple { --ahead: url(../assets/timeline/apple-ahead.webp); --reached: url(../assets/timeline/apple-reached.webp); }
         #snap-medicaid-timeline .mark-carton { --ahead: url(../assets/timeline/carton-ahead.webp); --reached: url(../assets/timeline/carton-reached.webp); }
-        #snap-medicaid-timeline .mark-can { --ahead: url(../assets/timeline/can-ahead.webp); --reached: url(../assets/timeline/can-reached.webp); }
         #snap-medicaid-timeline .mark-egg { --ahead: url(../assets/timeline/egg-ahead.webp); --reached: url(../assets/timeline/egg-reached.webp); }
         #snap-medicaid-timeline .mark-bottle { --ahead: url(../assets/timeline/bottle-ahead.webp); --reached: url(../assets/timeline/bottle-reached.webp); }
 
@@ -527,7 +502,7 @@
             position: relative;
             z-index: 12;
             align-self: center;
-            width: calc(var(--belt-w) - 6px);
+            width: var(--year-w);
             margin-bottom: 22px;
             padding: 8px 0;
             border-radius: 7px;
@@ -1419,7 +1394,7 @@
             #snap-medicaid-timeline .track-group.is-wide {
                 padding-top: calc(var(--mark-size) * .82);
             }
-            #snap-medicaid-timeline .track-group.is-wide > .belt-mark {
+            #snap-medicaid-timeline .track-group.is-wide > .line-mark {
                 top: calc(var(--mark-size) * .42);
             }
             #snap-medicaid-timeline .track-group.is-wide > .timeline-card > p,
@@ -1684,8 +1659,7 @@
             #snap-medicaid-timeline {
                 --col-w: 44%;
                 --strip-w: 73px;
-                --scope-size: 94px;
-                --belt-w: 58px;
+                --mark-size: 94px;
                 --card-x: 20px;
                 width: 100vw;
                 max-width: 100vw;
@@ -1740,9 +1714,7 @@
                 --gutter: 12px;
                 --card-inset: 0px;
                 --strip-w: 66px;
-                --scope-size: 85px;
-                --belt-w: 72px;
-                --mark-size: 66px;
+                --mark-size: 85px;
                 --tooth: 16px;
                 --card-x: 18px;
                 width: 100vw;
@@ -1807,7 +1779,7 @@
             #snap-medicaid-timeline .track-group {
                 padding-top: var(--mark-size);
             }
-            #snap-medicaid-timeline .belt-mark {
+            #snap-medicaid-timeline .line-mark {
                 top: calc(var(--mark-size) * .46);
             }
             #snap-medicaid-timeline .year-marker {
@@ -1993,7 +1965,7 @@
     </div>
 
     <div class="timeline-container" id="timeline-container">
-        <div class="rail" id="rail" aria-hidden="true"><div class="rail-popped" id="rail-popped"></div><div class="rail-belt" id="rail-belt"></div></div>
+        <div class="rail" id="rail" aria-hidden="true"><div class="rail-popped" id="rail-popped"></div></div>
         <div class="total-costs">
             <div class="total-cost-medicaid" onclick="setActiveTimeline('medicaid')">
                 <div class="total-cost-label">Medicaid</div>
@@ -2069,7 +2041,7 @@
             { source:'hr1', date: '2029-10-01', title: 'Rural Health Fund’s Final Year', desc: 'The $50 billion Rural Health Transformation Program created by H.R. 1 pays out its last <mark class="hl">$10 billion</mark> in fiscal year 2030, which begins October 1, 2029, to states with approved rural health plans.' },
         ];
 
-        // mark: the food shape on the belt (.mark-* in the CSS)
+        // mark: the food shape on its plate (.mark-* in the CSS)
         const snapData = [
             { source:'hr1', date: '2025-07-04', mark: 'loaf', title: 'Initial Implementation', desc: 'H.R. 1 introduces major changes to SNAP, including the elimination of SNAP-Ed programs, expanded work requirements for adults who are able to work, new restrictions for immigrants, and increased state administrative costs.' },
             { source:'hr1', date: '2025-10-01', mark: 'apple', title: 'SNAP-Ed Eliminated', desc: 'Hawaiʻi will lose over <mark class="hl">$2.5 million</mark> for SNAP education programs across the state.',
@@ -2078,7 +2050,7 @@
                   { icon: 'globe', title: 'Policy and environment work', text: 'School wellness, farm-to-keiki, active transportation, community gardens' },
                   { icon: 'basket', title: 'Food access initiatives', text: 'EBT at farmers\u0027 markets, DA BUX, produce prescriptions, food banks' } ] } },
             { source:'hr1', date: '2025-11-01', mark: 'carton', title: 'Major SNAP Restrictions Begin', desc: 'Restricted utility deductions and new immigrant restrictions take effect.', moreContent: '<h4 class="detail-head">Restricted Utility Deductions</h4><p>Energy assistance programs will be limited to kūpuna and people with disabilities.</p><h4 class="detail-head">New Immigrant Restrictions</h4><p>Refugees and asylum seekers will lose SNAP eligibility as they apply or recertify. COFA citizens and Cuban/Haitian immigrants will still have access.</p>' },
-            { source:'hr1', date: '2026-10-01', mark: 'can', title: 'Expanded Work Requirements (ABAWD)', desc: 'The ABAWD age range expands from 18–54 to 18–64, and work requirements now also apply to households with dependent children aged 14 and older.',
+            { source:'hr1', date: '2026-10-01', mark: 'apple', title: 'Expanded Work Requirements (ABAWD)', desc: 'The ABAWD age range expands from 18–54 to 18–64, and work requirements now also apply to households with dependent children aged 14 and older.',
               secondCard: { type: 'list', title: 'Previously exempt groups now impacted', items: [
                   { icon: 'person', title: 'Adults ages 55–64', value: '16,570', unit: 'individuals', people: '16570' },
                   { icon: 'home', title: 'Households with children 14–18', value: '10,303', unit: 'households' },
@@ -2387,56 +2359,20 @@
             const rail = document.getElementById('rail').getBoundingClientRect();
             const popped = document.getElementById('rail-popped');
             const firstShown = itemElements.find(isShown);
-            if (activeTimeline === 'medicaid' && firstShown) {
-                const card = firstShown.querySelector('.medicaid-card').getBoundingClientRect();
+            if (firstShown) {
+                const card = [...firstShown.querySelectorAll('.timeline-card')].find(isShown).getBoundingClientRect();
                 const px = card.top > readingLine ? 0 : Math.min(rail.height, readingLine - rail.top);
                 popped.style.height = Math.max(0, px) + 'px';
             }
-            document.querySelectorAll('#timeline-items .belt-mark').forEach(mark => {
+            document.querySelectorAll('#timeline-items .line-mark').forEach(mark => {
                 if (!isShown(mark)) return;
                 mark.classList.toggle('reached', markHome(mark) <= readingLine);
             });
-            if (activeTimeline === 'snap' && !beltFrame) {
-                beltTime = 0;
-                beltFrame = requestAnimationFrame(runBelt);
-            }
         }
 
-        // The belt runs as the reader scrolls and coasts to a stop. Its shapes ride
-        // on it: each one meets its own date as the reader gets there. Everything
-        // moves by the same amount, so nothing slips on the belt.
-        const BELT_RATIO = 0.22;   // belt travel per pixel scrolled
-        const BELT_REPEAT = 384 / 756; // the picture's height over its width
-        const BELT_LAG = 170;      // the most it can trail behind the page
-        const stillBelt = window.matchMedia('(prefers-reduced-motion: reduce)');
-        let beltFrame = 0, beltTime = 0, beltPos = null;
-
-        // Where a shape rests, level with its date, wherever the belt has it now
+        // Where a mark sits on screen, level with its date
         function markHome(mark) {
             return mark.parentElement.getBoundingClientRect().top + mark.offsetTop;
-        }
-
-        function runBelt(now) {
-            beltFrame = 0;
-            if (activeTimeline !== 'snap') { beltPos = null; return; }
-            const target = window.pageYOffset * BELT_RATIO;
-            if (stillBelt.matches) beltPos = target;
-            else if (beltPos === null) beltPos = target; // already in step when SNAP opens
-            const dt = beltTime ? Math.min(60, now - beltTime) : 16;
-            beltTime = now;
-            const lag = Math.max(-BELT_LAG, Math.min(BELT_LAG, target - beltPos)) * Math.exp(-dt / 280);
-            beltPos = target - lag;
-
-            const repeat = document.getElementById('rail').offsetWidth * BELT_REPEAT;
-            const belt = document.getElementById('rail-belt');
-            belt.style.transform = stillBelt.matches ? '' : `translateY(${((beltPos % repeat) + repeat) % repeat}px)`;
-            const readingLine = window.innerHeight * 0.35;
-            document.querySelectorAll('#timeline-items .belt-mark').forEach(mark => {
-                if (!isShown(mark)) return;
-                const ride = stillBelt.matches ? 0 : -(markHome(mark) - readingLine) * BELT_RATIO - lag;
-                mark.style.setProperty('--ride', ride.toFixed(1) + 'px');
-            });
-            if (Math.abs(lag) > 0.3 && !stillBelt.matches) beltFrame = requestAnimationFrame(runBelt);
         }
 
         // Detail panels (secondCard/thirdCard) are position:absolute, so they don't add
@@ -2479,7 +2415,7 @@
 
         // Where the reader is on the line: the height on screen of the current event's mark
         function markOf(index) {
-            return itemElements[index] && [...itemElements[index].querySelectorAll('.belt-mark')].find(isShown);
+            return itemElements[index] && [...itemElements[index].querySelectorAll('.line-mark')].find(isShown);
         }
         function markInView(index) {
             const mark = markOf(index);
@@ -2673,7 +2609,7 @@
                     if (mi > 0) medGroup.style.marginTop = '28px';
 
                     const mark = document.createElement('div');
-                    mark.className = 'belt-mark mark-scope';
+                    mark.className = 'line-mark mark-scope';
                     mark.setAttribute('aria-hidden', 'true');
                     medGroup.appendChild(mark);
 
@@ -2697,9 +2633,9 @@
                     // Separate stacked SNAP cards that share a date
                     if (si > 0) snapGroup.style.marginTop = '28px';
 
-                    // Its shape on the belt
+                    // Its plate on the line
                     const mark = document.createElement('div');
-                    mark.className = 'belt-mark mark-' + (snapItem.mark || 'loaf');
+                    mark.className = 'line-mark mark-' + (snapItem.mark || 'loaf');
                     mark.setAttribute('aria-hidden', 'true');
                     snapGroup.appendChild(mark);
 
