@@ -407,19 +407,25 @@ function __haOnReady(f){document.readyState!=='loading'?setTimeout(f,0):document
             z-index: 0;
             width: var(--strip-w);
             transform: translateX(-50%);
-            background: url(https://hawaii-appleseed.github.io/Hawaii-Appleseed-website/assets/timeline/tube-ahead.webp) 50% 0 / 100% auto repeat-y;
+            background: url(https://hawaii-appleseed.github.io/Hawaii-Appleseed-website/assets/timeline/tube-ahead.webp) 0 0 / 100% 100% no-repeat;
+            clip-path: inset(0);
             pointer-events: none;
         }
-        /* The tube fills with color down to the reader; the script grows this */
-        #snap-medicaid-timeline .rail-popped {
-            position: absolute;
-            left: 0;
-            top: 0;
-            width: 100%;
-            height: 0;
-            background: var(--bg) url(https://hawaii-appleseed.github.io/Hawaii-Appleseed-website/assets/timeline/tube-reached.webp) 50% 0 / 100% auto repeat-y;
+        /* The color inside the tube. It is sticky, so the browser itself holds its
+           leading edge at the reader's place, in step with every scroll; no script
+           moves it. It starts at the first card (--fill-from) and softens to
+           nothing at the edge. */
+        #snap-medicaid-timeline .rail-fill {
+            --fill-h: 2400px; /* taller than any screen; .rail clips what sticks out */
+            position: sticky;
+            top: calc(var(--read-at, 300px) + 34px - var(--fill-h));
+            height: var(--fill-h);
+            margin-top: calc(var(--fill-from, 0px) - var(--fill-h));
+            background: url(https://hawaii-appleseed.github.io/Hawaii-Appleseed-website/assets/timeline/tube-reached.webp) 0 0 / 100% 100% no-repeat;
+            -webkit-mask-image: linear-gradient(to top, transparent, rgba(0,0,0,.35) 40px, #000 120px);  /* design-lint: allow */
+            mask-image: linear-gradient(to top, transparent, rgba(0,0,0,.35) 40px, #000 120px);  /* design-lint: allow */
         }
-        #snap-medicaid-timeline .snap-active .rail-popped {
+        #snap-medicaid-timeline .snap-active .rail-fill {
             background-image: url(https://hawaii-appleseed.github.io/Hawaii-Appleseed-website/assets/timeline/tube-reached-snap.webp);
         }
 
@@ -439,7 +445,8 @@ function __haOnReady(f){document.readyState!=='loading'?setTimeout(f,0):document
 
         /* One mark on the line per change, grey-green until it is reached. Medicaid:
            the stethoscope's round end. SNAP: the same piece as a plate, with a food
-           shape on it. Their shadows are in the pictures. */
+           shape on it. The colored face fades in over the grey one, which stays put
+           with its shadow, so nothing shows through on the way. */
         #snap-medicaid-timeline .line-mark {
             position: absolute;
             left: 50%;
@@ -456,14 +463,11 @@ function __haOnReady(f){document.readyState!=='loading'?setTimeout(f,0):document
             position: absolute;
             inset: 0;
             background: var(--ahead) center / contain no-repeat;
-            transition: opacity 0.35s ease;
         }
         #snap-medicaid-timeline .line-mark::after {
             background-image: var(--reached);
             opacity: 0;
-        }
-        #snap-medicaid-timeline .line-mark.reached::before {
-            opacity: 0;
+            transition: opacity 0.6s ease;
         }
         #snap-medicaid-timeline .line-mark.reached::after {
             opacity: 1;
@@ -1972,7 +1976,7 @@ function __haOnReady(f){document.readyState!=='loading'?setTimeout(f,0):document
     </div>
 
     <div class="timeline-container" id="timeline-container">
-        <div class="rail" id="rail" aria-hidden="true"><div class="rail-popped" id="rail-popped"></div></div>
+        <div class="rail" id="rail" aria-hidden="true"><div class="rail-fill"></div></div>
         <div class="total-costs">
             <div class="total-cost-medicaid" onclick="setActiveTimeline('medicaid')">
                 <div class="total-cost-label">Medicaid</div>
@@ -2321,9 +2325,8 @@ function __haOnReady(f){document.readyState!=='loading'?setTimeout(f,0):document
         function updateScrollProgress() {
             const scrollTop = window.pageYOffset;
             const allDates = getAllDates();
-            // An event is current once its top passes the reading line, a
-            // third of the way down the screen.
-            const readingLine = scrollTop + window.innerHeight * 0.35;
+            setReadAt();
+            const readingLine = scrollTop + readAt;
 
             let current = -1;
             let first = -1;
@@ -2359,21 +2362,37 @@ function __haOnReady(f){document.readyState!=='loading'?setTimeout(f,0):document
             });
         }
 
-        // The line: the tube fills with color down to the reader, starting at the
-        // first card; each mark changes color once it is reached.
+        // A third of the way down the screen: an event is current, and its mark lit,
+        // once it gets there. Held steady while a phone's toolbar slides in and out,
+        // which would otherwise nudge the line mid-scroll.
+        let readAt = 0, readWidth = 0, readHeight = 0;
+        function setReadAt() {
+            const width = window.innerWidth, height = window.innerHeight;
+            if (width === readWidth && Math.abs(height - readHeight) < 140) return;
+            readWidth = width;
+            readHeight = height;
+            readAt = Math.round(height * 0.35);
+            document.getElementById('rail').style.setProperty('--read-at', readAt + 'px');
+        }
+
+        // The line: CSS moves the color (.rail-fill). This says where it starts and
+        // lights each mark as it is reached.
+        let fillFrom = -1;
         function updateLine() {
-            const readingLine = window.innerHeight * 0.35;
-            const rail = document.getElementById('rail').getBoundingClientRect();
-            const popped = document.getElementById('rail-popped');
+            const rail = document.getElementById('rail');
             const firstShown = itemElements.find(isShown);
             if (firstShown) {
-                const card = [...firstShown.querySelectorAll('.timeline-card')].find(isShown).getBoundingClientRect();
-                const px = card.top > readingLine ? 0 : Math.min(rail.height, readingLine - rail.top);
-                popped.style.height = Math.max(0, px) + 'px';
+                const card = [...firstShown.querySelectorAll('.timeline-card')].find(isShown);
+                let top = 0; // offsets, not rects: the cards slide as they appear
+                for (let el = card; el && el !== rail.offsetParent; el = el.offsetParent) top += el.offsetTop;
+                if (top !== fillFrom) {
+                    fillFrom = top;
+                    rail.style.setProperty('--fill-from', top + 'px');
+                }
             }
             document.querySelectorAll('#timeline-items .line-mark').forEach(mark => {
                 if (!isShown(mark)) return;
-                mark.classList.toggle('reached', markHome(mark) <= readingLine);
+                mark.classList.toggle('reached', markHome(mark) <= readAt);
             });
         }
 
