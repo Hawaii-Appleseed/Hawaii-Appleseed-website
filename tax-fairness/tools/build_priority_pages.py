@@ -684,9 +684,9 @@ cg = page("cg", 2,
  root_cls="tfc-pp-ch tfc-pp-cg", est_page="capital-gains")
 
 
-CR_AMTS = [("Earned Income Tax Credit", "state_eitc"), ("Food/excise tax credit", "state_food")]
+CR_AMTS = [("Earned Income Tax Credit", "state_eitc"), ("Food/excise tax credit", "state_food"), ("Child and dependent care tax credit (our estimate)", "cdcc")]
 CR_SEG = ('<div class="tfc-pp-seg" aria-hidden="true">' + "".join(f'<i data-est-flex="{k}_seg" style="flex:{EST["size"][k + "_seg"]}"></i>' for _, k in CR_AMTS) + '</div>'
-          '<ul class="tfc-pp-seg-key">' + "".join(f'<li><b></b>{n} <em>{E(k)}</em></li>' for n, k in CR_AMTS) + '</ul>')
+          '<ul class="tfc-pp-seg-key">' + "".join(f'<li><b></b>{n} <em>{E("cdcc_total" if k == "cdcc" else k)}</em></li>' for n, k in CR_AMTS) + '</ul>')
 
 CR_FIG0 = fig("What each credit is worth",
   "Hawai&#699;i Appleseed&rsquo;s estimate for tax year 2028. Our total is lower than the Department of Taxation&rsquo;s, which does not break the loss down by household.",
@@ -721,7 +721,7 @@ def why(i):
     return (f'<span class="tfc-pp-why"><a href="{WHY_URL}" target="_blank" rel="noopener" aria-describedby="tfc-pp-why-{i}">Why the estimates differ &rarr;</a>'
             f'<span class="tfc-pp-why-tip" id="tfc-pp-why-{i}" role="tooltip">{WHY_TIP}</span></span>')
 CR_NOTE = (f'<p class="tfc-pp-stat-note"><span aria-hidden="true">*</span>Department of Taxation estimate for fiscal year 2028, earned income and refundable food/excise credits only. '
-           f'Hawai&#699;i Appleseed&rsquo;s estimate for those two credits is lower, {E("two_total")}. We estimate another {E("cdcc_total")} for the child and dependent care tax credit, which the Department did not estimate. '
+           f'Hawai&#699;i Appleseed&rsquo;s estimate for those two credits is lower, {E("two_total")}. The child and dependent care figure is ours, because the Department did not estimate that credit. '
            + why("note") + '</p>')
 
 CR_FIG_EST = fig("Three estimates of the same loss",
@@ -774,7 +774,7 @@ cr = page("cr", 3,
  "Preserve Working Families&rsquo; Tax Credits",
  "Extend the earned income and food/excise tax credits before they expire.",
  "Two credits that help Hawai&#699;i families afford groceries and other basics are set to shrink after 2027 unless the Legislature acts. The child and dependent care tax credit also helps working parents with the cost of childcare.",
- [(f"{E('state_m0')}<span class=\"tfc-pp-star\" aria-hidden=\"true\">*</span>","that working families would lose in 2028 if the credits expire", CR_SEG, CR_NOTE),("78,000","households claim the state EITC each year",'<div class="tfc-pp-stat-race"><b>' + E("nhpi_both") + '</b><p>of the loss would fall on Native Hawaiian and Pacific Islander filers, who are ' + E("nhpi_ret") + ' of tax returns. <a href="#tfc-pp-race">See who loses, by race and ethnicity &darr;</a></p></div>')],
+ [(f"{E('state_m0')}<span class=\"tfc-pp-star\" aria-hidden=\"true\">*</span>",f"that working families would lose in 2028 if the credits expire, plus {E('cdcc_total')} from the child and dependent care tax credit", CR_SEG, CR_NOTE),("78,000","households claim the state EITC each year",'<div class="tfc-pp-stat-race"><b>' + E("nhpi_both") + '</b><p>of the loss would fall on Native Hawaiian and Pacific Islander filers, who are ' + E("nhpi_ret") + ' of tax returns. <a href="#tfc-pp-race">See who loses, by race and ethnicity &darr;</a></p></div>')],
  [
   sec("What is at stake", f"""        <p>In 2023, Act 163 doubled two of Hawai&#699;i&rsquo;s most important credits for working families: the state <strong>Earned Income Tax Credit</strong> (to 40 percent of the federal credit) and the refundable <strong>food/excise tax credit</strong>, which helps offset the general excise tax on groceries and other basics.</p>
         <p>Those expansions end after the 2027 tax year.</p>
@@ -784,7 +784,7 @@ cr = page("cr", 3,
                 <li><b>2023</b>Act 163 doubles the EITC and the food/excise credit.</li>
                 <li><b>2026</b>The Legislature does not extend them (HB 2306 did not pass).</li>
                 <li><b>December 31, 2027</b>The expansions are repealed.</li>
-                <li class="end"><b>2028</b>First tax year without them: an estimated {E('state_m0w')} less for working families.</li>
+                <li class="end"><b>2028</b>First tax year without them: an estimated {E('state_m0w')} less for working families, plus {E('cdcc_total')} from the child and dependent care credit.</li>
             </ol>
         </div>"""),
   sec("What we are asking for", """        <p>Extend these credits at their current levels, so families do not take a pay cut from the tax code in 2028.</p>""") + "\n    </section>\n" + '    <div class="tfc-pp-figs">\n' + CR_FIG0 + CR_FIG1 + CR_FIG2 + '    </div>\n' + '    <div class="tfc-pp-itep">\n' + CR_FIG_RACE + CR_FIG_EST + '    </div>\n' + '    <section class="tfc-pp-section">\n        <p class="tfc-pp-source">Estimates: Department of Taxation, December 11, 2026, fiscal year 2028; Hawai&#699;i Appleseed tax model, tax year 2028; Institute on Taxation and Economic Policy (ITEP), December 2026; EITC claims from the Department of Taxation, tax year 2024.</p>',
