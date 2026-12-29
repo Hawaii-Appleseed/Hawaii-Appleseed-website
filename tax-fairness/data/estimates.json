@@ -105,7 +105,12 @@
     "white_eitc": "14.2%",
     "white_food": "17.2%",
     "white_avg": "$93",
-    "race_all_avg": "$123"
+    "race_all_avg": "$123",
+    "state_m0": "$94M",
+    "state_m0w": "$94 million",
+    "state_two": "$93.9M",
+    "state_eitc": "$42.9M",
+    "state_food": "$51.0M"
    },
    "size": {
     "eitc_seg": 40.3,
@@ -133,7 +138,9 @@
     "asian_food": 89.7,
     "white_ret": 46.6,
     "white_eitc": 31.7,
-    "white_food": 38.1
+    "white_food": 38.1,
+    "state_eitc_seg": 42.9,
+    "state_food_seg": 51.0
    },
    "raw": {
     "low_m0": 82.77278,
