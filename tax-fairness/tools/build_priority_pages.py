@@ -384,6 +384,7 @@ CR_EXTRA = """
 .tfc-pp-cr .tfc-pp-steps b { margin-bottom: 10px; font-size: 1.7rem; line-height: 1.15; font-weight: 600; }
 .tfc-pp-cr .tfc-pp-steps li.end { font-weight: 600; color: var(--tfc-ink); }
 .tfc-pp-cr .tfc-pp-steps li.end b { color: #9a5a00; }
+.tfc-pp-cr .tfc-pp-figs > .tfc-pp-fig { align-self: stretch; }
 .tfc-pp-cr .tfc-pp-figs > .tfc-pp-fig:nth-child(3) { grid-column: 1 / -1; }
 .tfc-pp-cr .tfc-pp-figs .tfc-pp-fig:nth-child(1) th:first-child { width: 44%; }
 .tfc-pp-cr .tfc-pp-figs .tfc-pp-fig:nth-child(1) tbody tr td:first-child::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 10px; border-radius: 50%; }
@@ -608,7 +609,7 @@ def table(head, rows, hi=0, total=None, cls=''):
     th = "".join(f"<th>{h}</th>" for h in head)
     tr = ""
     for i, r in enumerate(rows):
-        tr += f'<tr{" class=hi" if i == hi else ""}>' + "".join(f"<td>{c}</td>" for c in r) + "</tr>"
+        tr += f'<tr{" class=hi" if i in (hi if isinstance(hi, tuple) else (hi,)) else ""}>' + "".join(f"<td>{c}</td>" for c in r) + "</tr>"
     if total: tr += '<tr class="tot">' + "".join(f"<td>{c}</td>" for c in total) + "</tr>"
     return f'<div class="tfc-pp-tablewrap"><table class="tfc-pp-table {cls}"><thead><tr>{th}</tr></thead><tbody>{tr}</tbody></table></div>'
 
@@ -688,22 +689,28 @@ CR_AMTS = [("Earned Income Tax Credit", "state_eitc"), ("Food/excise tax credit"
 CR_SEG = ('<div class="tfc-pp-seg" aria-hidden="true">' + "".join(f'<i data-est-flex="{k}_seg" style="flex:{EST["size"][k + "_seg"]}"></i>' for _, k in CR_AMTS) + '</div>'
           '<ul class="tfc-pp-seg-key">' + "".join(f'<li><b></b>{n} <em>{E("cdcc_total" if k == "cdcc" else k)}</em></li>' for n, k in CR_AMTS) + '</ul>')
 
+# ITEP's figures (workbook emailed December 17, 2026; also Census-Forecaster data/itep/act163_by_income_group.csv).
+# Typed, not live: ITEP does not rerun them. Dollars are its Results Master tab; the shares are its Results tab.
+# Its groups count tax returns, not households, and add to 99% of its total.
 CR_FIG0 = fig("What each credit is worth",
-  "Hawai&#699;i Appleseed&rsquo;s estimate for tax year 2028. The Department of Taxation does not break the loss down by household.",
-  table(["Credit","Households losing","Average loss per household that loses it"],
-   [["Earned Income Tax Credit",E("eitc_pct"),E("eitc_avg")],
-    ["Food/excise tax credit",E("food_pct"),E("food_avg")],
-    [f"Child and dependent care tax credit<small>about {E('cdcc_claimants')} claimants</small>",E("cdcc_pct"),E("cdcc_avg")]],
-   hi=0, total=["All three",E("all_pct"),E("all_avg")]),
-  "Some households lose more than one credit. Source: Hawai&#699;i Appleseed estimate, Census-Forecaster tax model, tax year 2028.")
-CR_FIG1 = fig("The lowest-income families lose the most",
-  f"Average loss per household in 2028 if the three credits expire, by household income group. In the lowest-income fifth, {E('q1_pct')} of households would be affected, losing {E('q1_loser')} on average.",
-  hb_est("Lowest 20%",f"income under {E('q2_lo')}","q1_bar","q1_avg",True,"Lowest 20%: {q1_avg} average, {q1_pct} of households lose")
-  + hb_est("Second 20%",f"{E('q2_lo')}&ndash;{E('q2_hi')}","q2_bar","q2_avg",False,"Second 20%: {q2_avg}")
-  + hb_est("Middle 20%",f"{E('q3_lo')}&ndash;{E('q3_hi')}","q3_bar","q3_avg",False,"Middle 20%: {q3_avg}")
-  + hb_est("Fourth 20%",f"{E('q4_lo')}&ndash;{E('q4_hi')}","q4_bar","q4_avg",False,"Fourth 20%: {q4_avg}")
-  + hb_est("Top 20%",f"over {E('q5_lo')}","q5_bar","q5_avg",False,"Top 20%: {q5_avg}"),
-  "Average across all households in each group, including those who do not claim the credits. Source: Hawai&#699;i Appleseed tax model, tax year 2028.")
+  "ITEP&rsquo;s estimate for the first two credits, by tax return at 2027 incomes. ITEP did not model the child and dependent care credit, so that row is Hawai&#699;i Appleseed&rsquo;s estimate, by household, for 2028.",
+  table(["Credit","Share losing","Average loss for those who lose it"],
+   [["Earned Income Tax Credit","11%","$529"],
+    ["Food/excise tax credit","42%","$160"],
+    [f"Child and dependent care tax credit<small>our estimate, about {E('cdcc_claimants')} claimants</small>",E("cdcc_pct"),E("cdcc_avg")]],
+   hi=0),
+  "Some families lose more than one credit. Sources: ITEP, December 2026; Hawai&#699;i Appleseed tax model, tax year 2028.")
+ITEP_INC = [("Lowest 20%","under $28,400","$16.3M","$23.9M","$40.2M","43%"),
+            ("Second 20%","$28,400&ndash;$54,000","$22.0M","$18.3M","$40.2M","43%"),
+            ("Middle 20%","$54,000&ndash;$89,100","$4.6M","$6.9M","$11.5M","12%"),
+            ("Fourth 20%","$89,100&ndash;$158,100","$0.4M","$0.7M","$1.1M","1%"),
+            ("Top 20%","over $158,100","$0.1M","$0.1M","$0.2M","&lt;1%")]
+CR_FIG1 = fig("Lower-income families lose the most",
+  "ITEP&rsquo;s estimate of the loss if the earned income and food/excise expansions end, by income group. The lower-income 40% would bear 85% of it.",
+  table(["Income group","EITC","Food/&#8203;excise","Both credits","Share of the loss"],
+   [[f"{n}<small>{rng}</small>",*v] for n, rng, *v in ITEP_INC], hi=(0, 1),
+   total=["All",E("itep_eitc"),E("itep_food"),E("itep_two"),"100%"]),
+  "Each group is a fifth of tax returns, at 2027 incomes. Amounts may not add to the totals because of rounding and because ITEP&rsquo;s groups cover 99% of the loss. Source: ITEP, December 2026.")
 CR_FIG2 = fig("Single parents take the biggest hit",
   "Hawai&#699;i Appleseed&rsquo;s estimate of the loss in 2028 if the three credits expire, by family type.",
   table(["Family type","Households","Households losing","Average loss per household","Share of the loss"],
@@ -757,7 +764,7 @@ cr = page("cr", 3,
      (2026) did not pass. ESTIMATES ARE LIVE (Dec 2026): every element with a data-est attribute is refreshed by
      tax-fairness/estimates.js from tax-fairness/data/estimates.json; the numbers in this file are the
      fallback from the day it was built, so a new estimate needs no new paste. Do not type over them.
-     HEADLINE IS THE DEPARTMENT OF TAXATION'S (Dec 28, 2026, Devin): EITC and food/excise only, FY2028, its December 11, 2026 paper; our estimate comes second, and the household, income and family figures are ours. Race chart = ITEP Results Master tab, combined block (share of returns col J, share of loss col AK, avg per return col S). Deep-dive link: Census-Forecaster itep-comparison page. 78,000 = DOTAX TY2024 EITC report. The poverty estimate was dropped from this page and from
+     HEADLINE IS THE DEPARTMENT OF TAXATION'S (Dec 28, 2026, Devin): EITC and food/excise only, FY2028, its December 11, 2026 paper; our estimate comes second, and the family figures and the child and dependent care row are ours. The by-credit and by-income tables are ITEP's (Dec 28, 2026, Devin). Race chart = ITEP Results Master tab, combined block (share of returns col J, share of loss col AK, avg per return col S). Deep-dive link: Census-Forecaster itep-comparison page. 78,000 = DOTAX TY2024 EITC report. The poverty estimate was dropped from this page and from
      /2027-priorities on request; do not restore it without asking. The CTC ($650,
      ages 0-18) and RxKids note carries over from the previous version of this page. The child and dependent
      care credit sentence in the intro mirrors the Top Three fact sheet's page 1 bullet: no figure and no
