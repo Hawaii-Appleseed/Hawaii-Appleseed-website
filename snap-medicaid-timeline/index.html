@@ -65,14 +65,28 @@
             --mark-size: 115px; /* the mark and its shadow; the mark itself is .62 of it */
             --year-w: 104px;
             --plate-shadow: 0 1px 2px rgba(28,37,46,.20), 0 9px 18px rgba(28,37,46,.28);  /* design-lint: allow */
-            --paper: linear-gradient(90deg, rgba(47,62,70,.05), transparent 5%, transparent 95%, rgba(47,62,70,.05)), linear-gradient(#fff, #FCFBF7);  /* design-lint: allow */
-            --label-paper: #FFFEFB;  /* design-lint: allow */
-            --perforation: rgba(47,62,70,.38);  /* design-lint: allow */
-            --paper-shadow: drop-shadow(0 1px 1px rgba(28,37,46,.30)) drop-shadow(0 9px 14px rgba(28,37,46,.20));  /* design-lint: allow */
-            --tooth: 22px;      /* one zigzag of a receipt's torn edge */
+            /* Raised cards: lit from above, with a bright top edge and a soft, deep shadow */
+            --card-r: 22px;
+            --rule: rgba(47,62,70,.12);  /* design-lint: allow */
+            --card-face: linear-gradient(#FFFFFF, #FBFCFA);  /* design-lint: allow */
+            --card-shadow: 0 0 0 1px rgba(28,37,46,.05), 0 1px 1px rgba(28,37,46,.08), 0 3px 6px rgba(28,37,46,.07), 0 12px 24px rgba(28,37,46,.10), 0 34px 60px -12px rgba(28,37,46,.24);  /* design-lint: allow */
+            --band-edge: inset 0 1px 0 rgba(255,255,255,.34), inset 0 -1px 0 rgba(0,0,0,.14);  /* design-lint: allow */
+            --panel-edge: inset 0 1px 0 rgba(255,255,255,.36), inset 0 0 0 1px rgba(255,255,255,.07), inset 0 -2px 3px rgba(20,10,8,.28);  /* design-lint: allow */
+            --pressed: rgba(0,0,0,.13);  /* design-lint: allow */
+            --pressed-edge: inset 0 2px 5px rgba(0,0,0,.24), 0 1px 0 rgba(255,255,255,.16);  /* design-lint: allow */
+            --popped: 0 2px 3px rgba(0,0,0,.18), 0 12px 22px -4px rgba(0,0,0,.34);  /* design-lint: allow */
+            --band-medicaid: linear-gradient(#C04C3C, #A5372B);  /* design-lint: allow */
+            --panel-medicaid: radial-gradient(120% 90% at 12% -10%, rgba(255,190,175,.20), transparent 55%), linear-gradient(170deg, #B84637, #8F2C22);  /* design-lint: allow */
+            --panel-medicaid-shadow: 0 2px 3px rgba(90,25,18,.22), 0 14px 24px -4px rgba(90,25,18,.28), 0 38px 60px -14px rgba(90,25,18,.42);  /* design-lint: allow */
+            --band-snap: linear-gradient(#567E72, #3C5F55);  /* design-lint: allow */
+            --panel-snap: radial-gradient(120% 90% at 12% -10%, rgba(190,230,212,.20), transparent 55%), linear-gradient(170deg, #4B7266, #2C4A42);  /* design-lint: allow */
+            --panel-snap-shadow: 0 2px 3px rgba(20,45,38,.22), 0 14px 24px -4px rgba(20,45,38,.28), 0 38px 60px -14px rgba(20,45,38,.42);  /* design-lint: allow */
+            /* The July 2027 panel is three pieces that read as one: each starts where the last ends */
+            --spill-top: radial-gradient(120% 110% at 12% -10%, rgba(255,190,175,.20), transparent 55%), linear-gradient(#B84637, #A83A2E);  /* design-lint: allow */
+            --spill-end: linear-gradient(#A83A2E, #8F2C22);  /* design-lint: allow */
             --card-x: 30px;     /* side padding of a card */
             --col-w: 42.6%;     /* cards and panels, either side of the line */
-            --tie-y: 53px;      /* level with a card's date */
+            --tie-y: 38px;      /* level with the date in a card's colored band */
 
             /* Layered elevation (tinted toward Charcoal, not flat black) */
             --shadow-card: 0 1px 2px rgba(28,37,46,.06), 0 4px 8px rgba(28,37,46,.06), 0 12px 28px rgba(28,37,46,.08);
@@ -514,9 +528,6 @@
             inset: 0;
             width: 100%;
             height: 100%;
-        }
-        #snap-medicaid-timeline .timeline-container:not(.snap-active) {
-            --tie-y: 38px; /* level with the date in a card's colored band */
         }
         #snap-medicaid-timeline .mark-scope {
             --ahead: url(../assets/timeline/scope-ahead.webp);
@@ -999,7 +1010,7 @@
             max-width: none;
             display: flex;
             flex-direction: column;
-            gap: 12px;
+            gap: 18px;
         }
 
         #snap-medicaid-timeline .stacked-cards .timeline-card.second-card {
@@ -1433,14 +1444,7 @@
                 max-width: none;
                 margin-top: 24px;
                 --card-x: 36px;
-                padding: 32px 36px 30px;
-            }
-            #snap-medicaid-timeline .track-group.is-wide > .medicaid-card {
-                padding-top: 0;
-            }
-            #snap-medicaid-timeline .track-group.is-wide > .snap-card {
-                padding-top: 44px;
-                padding-bottom: 44px;
+                padding: 0 36px 30px;
             }
             #snap-medicaid-timeline .track-group.is-wide::before {
                 display: none;
@@ -1488,19 +1492,29 @@
             --p-num: white;
             --p-mid: var(--on-deep-mid);
             --p-solid: white;
-            background: var(--deep-medicaid);
+            border-radius: var(--card-r);
+            background: var(--panel-medicaid);
             color: white;
-            box-shadow: var(--shadow-card-hover);
+            box-shadow: var(--panel-edge), var(--panel-medicaid-shadow);
         }
         #snap-medicaid-timeline .timeline-card.second-card.snap-card,
         #snap-medicaid-timeline .timeline-card.second-card.snap-card.panel-stat {
-            background: var(--deep-snap);
+            background: var(--panel-snap);
+            box-shadow: var(--panel-edge), var(--panel-snap-shadow);
         }
         #snap-medicaid-timeline .second-card :is(.p-list-mark, .p-inset, .p-callout, .p-compare-box, .p-bar-track, .p-lists li) {
             background: var(--on-deep-fill);
             color: white;
         }
+        /* Small boxes are pressed into the panel; the "after" box stands out of it */
+        #snap-medicaid-timeline .second-card :is(.p-list-mark, .p-inset, .p-callout, .p-compare-box, .p-lists li) {
+            border-radius: 14px;
+            background: var(--pressed);
+            box-shadow: var(--pressed-edge);
+        }
         #snap-medicaid-timeline .second-card .p-compare-box.is-now {
+            transform: translateY(-3px);
+            box-shadow: var(--popped);
             background: white;
             color: var(--deep-medicaid);
         }
@@ -1522,63 +1536,54 @@
             color: white;
         }
 
-        /* =================== Cards as paper =================== */
-        /* Medicaid: a pharmacy label, the date in a red band */
-        #snap-medicaid-timeline .medicaid-card:not(.second-card) {
+        /* =================== Raised cards =================== */
+        /* One shape for both programs: the date in a colored band, the words on white */
+        #snap-medicaid-timeline .timeline-card:not(.second-card) {
             overflow: hidden;
             padding-top: 0;
+            padding-bottom: 30px;
             border: 0;
-            border-radius: 10px;
-            background: var(--label-paper);
+            border-radius: var(--card-r);
+            background: var(--card-face);
+            box-shadow: var(--card-shadow);
         }
-        #snap-medicaid-timeline .medicaid-card:not(.second-card) > .card-when {
+        #snap-medicaid-timeline .timeline-card:not(.second-card) > .card-when {
             margin: 0 calc(var(--card-x) * -1) 18px;
             padding: 20px var(--card-x) 17px;
-            background: var(--deep-medicaid);
+            background: var(--band-medicaid);
+            box-shadow: var(--band-edge);
         }
-        #snap-medicaid-timeline .medicaid-card:not(.second-card) > .card-when :is(.date, .was-date) {
+        #snap-medicaid-timeline .snap-card:not(.second-card) > .card-when {
+            background: var(--band-snap);
+        }
+        #snap-medicaid-timeline .timeline-card:not(.second-card) > .card-when :is(.date, .was-date) {
             color: white;
         }
         #snap-medicaid-timeline .medicaid-card:not(.second-card) > h3 {
             margin-bottom: 16px;
             padding-bottom: 14px;
-            border-bottom: 3px double var(--perforation);
-        }
-        #snap-medicaid-timeline .status-chip.is-delayed {
-            border-radius: 3px;
-        }
-        /* SNAP: a store receipt, torn top and bottom */
-        #snap-medicaid-timeline .snap-card:not(.second-card) {
-            padding-top: 40px;
-            padding-bottom: 42px;
-            border: 0;
-            border-radius: 0;
-            background: none;
-            box-shadow: none;
-            filter: var(--paper-shadow);
-        }
-        #snap-medicaid-timeline .snap-card:not(.second-card)::before {
-            --torn: conic-gradient(from 135deg at top, transparent, black 1deg 89deg, transparent 90deg) 50% 0 / var(--tooth) 51% repeat-x,
-                conic-gradient(from -45deg at bottom, transparent, black 1deg 89deg, transparent 90deg) 50% 100% / var(--tooth) 51% repeat-x;
-            content: '';
-            position: absolute;
-            inset: 0;
-            z-index: -1;
-            background: var(--paper);
-            -webkit-mask: var(--torn);
-            mask: var(--torn);
+            border-bottom: 1px solid var(--rule);
         }
         #snap-medicaid-timeline .snap-card:not(.second-card) > .card-meta {
             margin-bottom: 18px;
-            padding-bottom: 16px;
-            border-bottom: 2px dashed var(--perforation);
         }
         #snap-medicaid-timeline .snap-card:not(.second-card) > .more-detail {
-            border-top: 2px dashed var(--perforation);
+            border-top: 1px solid var(--rule);
         }
-
-        #snap-medicaid-timeline .snap-active {
-            --tie-y: 62px; /* a receipt's date sits lower than a label's */
+        /* The two cost boxes match: the chosen program in color, the other in white */
+        #snap-medicaid-timeline :is(.total-cost-medicaid, .total-cost-snap) {
+            border: 0;
+            border-radius: var(--card-r);
+            background: var(--card-face);
+            box-shadow: inset 0 0 0 2px var(--box), var(--card-shadow);
+        }
+        #snap-medicaid-timeline .timeline-container:not(.snap-active) .total-cost-medicaid {
+            background: var(--panel-medicaid);
+            box-shadow: var(--panel-edge), var(--panel-medicaid-shadow);
+        }
+        #snap-medicaid-timeline .timeline-container.snap-active .total-cost-snap {
+            background: var(--panel-snap);
+            box-shadow: var(--panel-edge), var(--panel-snap-shadow);
         }
 
         /* =================== People =================== */
@@ -1616,15 +1621,20 @@
         #snap-medicaid-timeline .has-spill .stacked-cards {
             gap: 0;
             min-height: 100%;
+            border-radius: var(--card-r) var(--card-r) 0 0;
+            box-shadow: var(--panel-medicaid-shadow);
         }
-        #snap-medicaid-timeline .has-spill .second-card {
+        #snap-medicaid-timeline .has-spill .timeline-card.second-card {
+            background: var(--deep-medicaid);
             box-shadow: none;
         }
-        #snap-medicaid-timeline .has-spill .second-card:first-child {
-            border-radius: 16px 16px 0 0;
+        #snap-medicaid-timeline .has-spill .timeline-card.second-card:first-child {
+            background: var(--spill-top);
+            box-shadow: inset 0 1px 0 var(--on-deep-mid);
+            border-radius: var(--card-r) var(--card-r) 0 0;
             padding-bottom: 22px;
         }
-        #snap-medicaid-timeline .has-spill .second-card:last-child {
+        #snap-medicaid-timeline .has-spill .timeline-card.second-card:last-child {
             flex: 1;
             border-radius: 0;
             padding-top: 22px;
@@ -1653,8 +1663,9 @@
             z-index: 3;
             margin-top: -1px;
             padding: 26px 28px 18px;
-            border-radius: 16px 0 16px 16px;
-            background: var(--deep-medicaid);
+            border-radius: var(--card-r) 0 var(--card-r) var(--card-r);
+            background: var(--spill-end);
+            box-shadow: 0 38px 60px -14px rgba(90,25,18,.42), 0 18px 22px -12px rgba(90,25,18,.30);  /* design-lint: allow */
             color: white;
             opacity: 0.2;
             transition: opacity 0.5s ease 0.08s;
@@ -1769,7 +1780,7 @@
                 --card-inset: 0px;
                 --strip-w: 66px;
                 --mark-size: 85px;
-                --tooth: 16px;
+                --card-r: 18px;
                 --card-x: 18px;
                 width: 100vw;
                 max-width: 100vw;
@@ -1890,18 +1901,15 @@
                 margin: 0;
             }
 
-            /* Paper cards and people */
-            #snap-medicaid-timeline .medicaid-card:not(.second-card) {
+            /* Raised cards and people */
+            #snap-medicaid-timeline .timeline-card:not(.second-card) {
                 padding-top: 0;
+                padding-bottom: 24px;
             }
-            #snap-medicaid-timeline .medicaid-card:not(.second-card) > .card-when {
+            #snap-medicaid-timeline .timeline-card:not(.second-card) > .card-when {
                 margin-bottom: 14px;
                 padding-top: 15px;
                 padding-bottom: 13px;
-            }
-            #snap-medicaid-timeline .snap-card:not(.second-card) {
-                padding-top: 28px;
-                padding-bottom: 30px;
             }
             #snap-medicaid-timeline .has-spill .second-card:last-child::after {
                 display: none;
@@ -1910,7 +1918,7 @@
                 width: calc(100% - var(--card-inset));
                 margin-left: var(--card-inset);
                 padding: 14px 18px 16px;
-                border-radius: 0 0 16px 16px;
+                border-radius: 0 0 var(--card-r) var(--card-r);
             }
             /* Panels */
             #snap-medicaid-timeline .timeline-card.second-card {
