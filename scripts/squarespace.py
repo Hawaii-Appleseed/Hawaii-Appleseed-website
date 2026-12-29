@@ -312,6 +312,7 @@ SNIPPETS = {
     "code-injection": "squarespace-code-injection.html",
     "custom-css": "squarespace-custom-css.css",
     "video-hero": "video-hero/squarespace-inject.html",
+    "hibudget": "squarespace-hibudget.html",
 }
 
 
@@ -382,6 +383,7 @@ NOT_PASTE_TARGETS = {
 # pages that are link targets). Generic injects fall out of the rule below.
 LIVE_PATH_EXTRA = {
     "squarespace-ready/ufsm.html": "/universal-free-school-meals",
+    "squarespace-hibudget.html": "/hibudget",
 }
 
 _LIVE_CACHE = {}
@@ -1232,6 +1234,7 @@ PAGE_TITLES = {
     "wages-labor": "Wages & Labor",
     "publications": "Publications",
     "in-the-news": "In the News",
+    "hibudget": "Hawaiʻi Budget",
     "support": "Support",
 }
 
