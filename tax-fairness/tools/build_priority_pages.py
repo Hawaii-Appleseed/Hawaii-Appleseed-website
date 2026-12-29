@@ -781,17 +781,17 @@ cr = page("cr", 3,
  "Preserve Working Families&rsquo; Tax Credits",
  "Extend the earned income and food/excise tax credits before they expire.",
  "Two credits that help Hawai&#699;i families afford groceries and other basics are set to shrink after 2027 unless the Legislature acts. The child and dependent care tax credit also helps working parents with the cost of childcare.",
- [(f"{E('state_m0')}<span class=\"tfc-pp-star\" aria-hidden=\"true\">*</span>",f"that working families would lose in 2028 if the credits expire, plus {E('cdcc_total')} from the child and dependent care tax credit", CR_SEG, CR_NOTE),("78,000","households claim the state EITC each year",'<div class="tfc-pp-stat-race"><b>' + E("nhpi_both") + '</b><p>of the loss would fall on Native Hawaiian and Pacific Islander filers, who are ' + E("nhpi_ret") + ' of tax returns. <a href="#tfc-pp-race">See who loses, by race and ethnicity &darr;</a></p></div>')],
+ [(f"{E('state_m0')}<span class=\"tfc-pp-star\" aria-hidden=\"true\">*</span>",f"that working families would lose in 2028 if the credits expire, plus {E('cdcc_total')} from the child and dependent care tax credit", CR_SEG, CR_NOTE),("78,000","households claim the state EITC each year (Department of Taxation, 2024)",'<div class="tfc-pp-stat-race"><b>' + E("nhpi_both") + '</b><p>of the loss would fall on Native Hawaiian and Pacific Islander filers, who are ' + E("nhpi_ret") + ' of tax returns (ITEP estimate). <a href="#tfc-pp-race">See who loses, by race and ethnicity &darr;</a></p></div>')],
  [
   sec("What is at stake", f"""        <p>In 2023, Act 163 doubled two of Hawai&#699;i&rsquo;s most important credits for working families: the state <strong>Earned Income Tax Credit</strong> (to 40 percent of the federal credit) and the refundable <strong>food/excise tax credit</strong>, which helps offset the general excise tax on groceries and other basics.</p>
         <p>Those expansions end after the 2027 tax year.</p>
-        <p>Act 163 also expanded the <strong>child and dependent care tax credit</strong>. About {E('cdcc_claimants')} households claim it, and a household that would lose it would lose {E('cdcc_avg')} on average.</p>"""),
+        <p>Act 163 also expanded the <strong>child and dependent care tax credit</strong>. We estimate that about {E('cdcc_claimants')} households claim it, and a household that would lose it would lose {E('cdcc_avg')} on average.</p>"""),
   sec("The timeline", f"""        <div class="tfc-pp-tl">
             <ol class="tfc-pp-steps">
                 <li><b>2023</b>Act 163 doubles the EITC and the food/excise credit.</li>
                 <li><b>2026</b>The Legislature does not extend them (HB 2306 did not pass).</li>
                 <li><b>December 31, 2027</b>The expansions are repealed.</li>
-                <li class="end"><b>2028</b>First tax year without them: an estimated {E('state_m0w')} less for working families, plus {E('cdcc_total')} from the child and dependent care credit.</li>
+                <li class="end"><b>2028</b>First tax year without them: an estimated {E('state_m0w')} less for working families (Department of Taxation), plus {E('cdcc_total')} from the child and dependent care credit (our estimate).</li>
             </ol>
         </div>"""),
   sec("What we are asking for", """        <p>Extend these credits at their current levels, so families do not take a pay cut from the tax code in 2028.</p>""") + "\n    </section>\n" + '    <div class="tfc-pp-figs">\n' + CR_FIG0 + CR_FIG1 + CR_FIG2 + '    </div>\n' + '    <div class="tfc-pp-itep">\n' + CR_FIG_RACE + CR_FIG_EST + '    </div>\n' + '    <section class="tfc-pp-section">\n        <p class="tfc-pp-source">Estimates: Department of Taxation, December 11, 2026, fiscal year 2028; Hawai&#699;i Appleseed tax model, tax year 2028; Institute on Taxation and Economic Policy (ITEP), December 2026; EITC claims from the Department of Taxation, tax year 2024.</p>',
