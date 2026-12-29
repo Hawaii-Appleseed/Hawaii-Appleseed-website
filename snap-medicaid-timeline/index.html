@@ -422,6 +422,34 @@
             background-image: url(../assets/timeline/tube-reached-snap.webp);
         }
 
+        /* Where the browser can draw it, the color is a liquid (startLiquid): a canvas
+           as wide as the inside of the tube and tall enough for the screen, held by
+           .rail-fill. The picture above stays for whatever is higher up the page, and
+           for everyone with motion turned off or without WebGL. */
+        #snap-medicaid-timeline .rail {
+            --liquid-deep: #7E261D;   /* design-lint: allow */
+            --liquid-body: #B23F33;   /* design-lint: allow */
+            --liquid-light: #EE8A78;  /* design-lint: allow */
+        }
+        #snap-medicaid-timeline .snap-active .rail {
+            --liquid-deep: #26463E;   /* design-lint: allow */
+            --liquid-body: #43705F;   /* design-lint: allow */
+            --liquid-light: #9CCBB6;  /* design-lint: allow */
+        }
+        #snap-medicaid-timeline .rail-fill canvas {
+            display: none;
+            position: absolute;
+            bottom: -10px; /* room under the edge for the curve of the surface */
+        }
+        #snap-medicaid-timeline .rail-fill.is-liquid {
+            background-size: 100% calc(100% - var(--liquid-h) + 10px);
+            -webkit-mask-image: none;
+            mask-image: none;
+        }
+        #snap-medicaid-timeline .rail-fill.is-liquid canvas {
+            display: block;
+        }
+
         /* A short tie from each card's date to the line */
         #snap-medicaid-timeline .track-group::before {
             content: '';
@@ -2389,6 +2417,149 @@
             });
         }
 
+        // The liquid in the tube: a curved, lit surface, slow currents and small bubbles
+        // rising. Only the look is drawn here; CSS still holds the edge in place
+        // (.rail-fill), so a slow frame can never move it. Runs only while the line is
+        // on screen, and not at all with motion turned off.
+        const LIQUID = `precision highp float;
+            uniform vec2 size; uniform float dpr, time, place, speed, rail; uniform vec3 deep, body, light;
+            float hash(vec2 p) { p = fract(p * vec2(123.34, 345.45)); p += dot(p, p + 34.345); return fract(p.x * p.y); }
+            float noise(vec2 p) {
+                vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);
+                return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), f.x), f.y);
+            }
+            float currents(vec2 p) { return .55 * noise(p) + .28 * noise(p * 2.1 + 7.) + .17 * noise(p * 4.3 + 19.); }
+            void main() {
+                vec2 px = gl_FragCoord.xy / dpr;
+                float radius = rail * .107, t = (px.x - size.x / dpr * .5) / radius, u = t / .8; // -1 to 1 across the liquid
+                float d = px.y - 10., p = place - d;                                             // above the edge; down the page
+                float round = sqrt(max(0., 1. - u * u));
+                vec3 col = mix(deep, body, smoothstep(0., .95, round));
+                col = mix(col, deep * .9, smoothstep(.1, 1., u) * .55);
+                float edge = d - 2.6 * u * u + speed * u * 5. + .7 * sin(time * 2.2 + u * 2.) * (.3 + abs(speed));
+                float inside = clamp(edge + .5, 0., 1.);
+                col = mix(col, light, smoothstep(.45, .8, currents(vec2(u * 1.3 + .4 * sin(p * .012), p * .018 + time * .35))) * .42 * round);
+                col += light * .55 * exp(-edge / 16.) * round;
+                col = mix(col, vec3(1.), .8 * exp(-pow((edge - 1.1) / 1., 2.)));
+                for (int k = 0; k < 3; k++) {
+                    float f = float(k), gap = 46. + f * 31., q = p + time * (11. + f * 7.), id = floor(q / gap);
+                    vec2 at = vec2((hash(vec2(id, f + 3.)) - .5) * 1.15 + .1 * sin(time * 1.6 + id), (fract(q / gap) - .5) * gap);
+                    float r = .9 + 1.5 * hash(vec2(id, f + 9.)), l = length(vec2((u - at.x) * radius * .8, at.y));
+                    col = mix(col, vec3(1.), step(.35, hash(vec2(id, f + 21.))) * (.62 * smoothstep(1., 0., abs(l - r) / .7) + .16 * smoothstep(r, 0., l)));
+                }
+                float shine = .6 * exp(-pow((t + .5) / .085, 2.)) + .15 * exp(-pow((t + .38) / .28, 2.)) + .12 * exp(-pow((t - .6) / .1, 2.));
+                col = mix(col, vec3(1.), shine);
+                float a = inside * clamp((.8 - abs(t)) * radius + .5, 0., 1.);
+                gl_FragColor = vec4(clamp(col, 0., 1.) * a, a);
+            }`;
+        let drawLiquid = function () {}; // redraws now, in the current program's colors
+        function startLiquid() {
+            const rail = document.getElementById('rail'), fill = rail.querySelector('.rail-fill');
+            const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+            if (!window.IntersectionObserver) return;
+            const canvas = document.createElement('canvas');
+            const gl = canvas.getContext('webgl', { alpha: true, antialias: false, depth: false });
+            if (!gl) return;
+            let at = null, colors = null, ready = false, onScreen = false, frame = 0;
+            let width = 0, height = 0, dpr = 1, railWidth = 0;
+            let place = null, target = 0, speed = 0, last = 0, moved = 0;
+
+            function build() {
+                const program = gl.createProgram();
+                [[gl.VERTEX_SHADER, 'attribute vec2 a; void main() { gl_Position = vec4(a, 0., 1.); }'], [gl.FRAGMENT_SHADER, LIQUID]].forEach(([type, code]) => {
+                    const shader = gl.createShader(type);
+                    gl.shaderSource(shader, code);
+                    gl.compileShader(shader);
+                    gl.attachShader(program, shader);
+                });
+                gl.bindAttribLocation(program, 0, 'a');
+                gl.linkProgram(program);
+                if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return false;
+                gl.useProgram(program);
+                gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+                gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+                gl.enableVertexAttribArray(0);
+                gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+                at = {};
+                ['size', 'dpr', 'time', 'place', 'speed', 'rail', 'deep', 'body', 'light'].forEach(name => { at[name] = gl.getUniformLocation(program, name); });
+                return true;
+            }
+
+            function measure() {
+                railWidth = rail.offsetWidth;
+                dpr = Math.min(window.devicePixelRatio || 1, 2);
+                width = 2 * Math.ceil(railWidth * .1);
+                height = readAt + 34 + 200; // past the top of the screen, toolbar in or out
+                canvas.width = width * dpr;
+                canvas.height = height * dpr;
+                canvas.style.width = width + 'px';
+                canvas.style.height = height + 'px';
+                canvas.style.left = (railWidth - width) / 2 + 'px';
+                fill.style.setProperty('--liquid-h', height + 'px');
+                gl.viewport(0, 0, canvas.width, canvas.height);
+            }
+
+            function draw(now) {
+                const passed = Math.min(100, now - last);
+                last = now;
+                const next = fill.getBoundingClientRect().bottom - rail.getBoundingClientRect().top;
+                if (place === null || Math.abs(next - place) > 500) place = target = next;
+                if (Math.abs(next - target) > .5) moved = now;
+                const push = passed ? Math.max(-1, Math.min(1, (next - target) / passed * 1.2)) : 0;
+                target = next;
+                speed += (push - speed) * (1 - Math.exp(-passed / 85));
+                place += (next - place) * (1 - Math.exp(-passed / 60)); // the inside trails a little, as liquid does
+                gl.uniform2f(at.size, canvas.width, canvas.height);
+                gl.uniform1f(at.dpr, dpr);
+                gl.uniform1f(at.time, now / 1000 % 3600);
+                gl.uniform1f(at.place, place);
+                gl.uniform1f(at.speed, speed);
+                gl.uniform1f(at.rail, railWidth);
+                Object.keys(colors).forEach(name => gl.uniform3fv(at[name], colors[name]));
+                gl.drawArrays(gl.TRIANGLES, 0, 3);
+            }
+
+            function tick(now) {
+                frame = requestAnimationFrame(tick);
+                if (now - moved > 400 && now - last < 30) return; // half the frames when nobody is scrolling
+                draw(now);
+            }
+
+            function readColors() {
+                const style = getComputedStyle(rail);
+                colors = {};
+                ['deep', 'body', 'light'].forEach(name => {
+                    const hex = style.getPropertyValue('--liquid-' + name).trim();
+                    colors[name] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255);
+                });
+            }
+
+            function run() {
+                const on = ready && !still.matches;
+                fill.classList.toggle('is-liquid', on);
+                cancelAnimationFrame(frame);
+                frame = on && onScreen ? requestAnimationFrame(tick) : 0;
+            }
+
+            canvas.addEventListener('webglcontextlost', event => { event.preventDefault(); ready = false; run(); });
+            canvas.addEventListener('webglcontextrestored', () => { ready = build(); measure(); run(); });
+            if (!(ready = build())) return;
+            fill.appendChild(canvas);
+            readColors();
+            measure();
+            drawLiquid = function () {
+                readColors();
+                if (ready && !still.matches) draw(performance.now());
+            };
+            window.addEventListener('resize', () => {
+                if (rail.offsetWidth === railWidth && height === readAt + 234) return;
+                measure();
+                drawLiquid();
+            });
+            if (still.addEventListener) still.addEventListener('change', run);
+            new IntersectionObserver(entries => { onScreen = entries[entries.length - 1].isIntersecting; run(); }).observe(rail);
+        }
+
         // Where a mark sits on screen, level with its date
         function markHome(mark) {
             return mark.parentElement.getBoundingClientRect().top + mark.offsetTop;
@@ -2515,6 +2686,7 @@
             requestAnimationFrame(function () { requestAnimationFrame(equalizeDetailHeights); });
             setTimeout(function () { equalizeDetailHeights(); updateScrollProgress(); }, 200);
             updateScrollProgress();
+            drawLiquid();
         }
 
         // Header date map: a hovered or focused dot shows its month
@@ -2692,6 +2864,7 @@
         window.onload = () => {
             setActiveTimeline('medicaid');
             renderItems();
+            startLiquid();
         };
 
     </script>
