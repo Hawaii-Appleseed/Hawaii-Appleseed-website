@@ -171,6 +171,35 @@ function __haOnReady(f){document.readyState!=='loading'?setTimeout(f,0):document
             outline: none;
         }
 
+        /* Switching between Medicaid and SNAP: the line changes color in place and
+           the mark being read changes its face, while the old cards clear and then
+           the new ones come in. (Named parts are lifted out of the page's fade.) */
+        .timeline-switching #snap-medicaid-timeline #timeline-items { view-transition-name: timeline-cards; }
+        .timeline-switching #snap-medicaid-timeline .timeline-header { view-transition-name: timeline-header; }
+        .timeline-switching #snap-medicaid-timeline .is-read-mark { view-transition-name: timeline-mark; }
+        .timeline-switching::view-transition-group(*) {
+            animation-duration: 0.5s;
+        }
+        .timeline-switching::view-transition-old(*),
+        .timeline-switching::view-transition-new(*) {
+            animation-duration: 0.5s;
+            animation-timing-function: ease-in-out;
+        }
+        /* the cards' new place on the page takes effect once the old ones are gone */
+        .timeline-switching::view-transition-group(timeline-cards) {
+            animation-duration: 0.18s;
+            animation-timing-function: steps(1, end);
+        }
+        .timeline-switching::view-transition-old(timeline-cards) {
+            animation-duration: 0.17s;
+            animation-timing-function: ease-in;
+        }
+        .timeline-switching::view-transition-new(timeline-cards) {
+            animation-duration: 0.32s;
+            animation-delay: 0.18s;
+            animation-timing-function: ease-out;
+        }
+
         @media (prefers-reduced-motion: reduce) {
             #snap-medicaid-timeline *,
             #snap-medicaid-timeline *::before,
@@ -254,6 +283,7 @@ function __haOnReady(f){document.readyState!=='loading'?setTimeout(f,0):document
         #snap-medicaid-timeline .mini-dots-group {
             display: flex;
             align-items: center;
+            min-width: 192px; /* the longer row, so the switch beside it never moves */
         }
         #snap-medicaid-timeline:not(.snap-active) #mini-dots-snap,
         #snap-medicaid-timeline.snap-active #mini-dots-med,
@@ -2398,7 +2428,7 @@ function __haOnReady(f){document.readyState!=='loading'?setTimeout(f,0):document
             if (activeTimeline !== 'snap') { beltPos = null; return; }
             const target = window.pageYOffset * BELT_RATIO;
             if (stillBelt.matches) beltPos = target;
-            else if (beltPos === null) beltPos = target - BELT_LAG; // runs in when SNAP opens
+            else if (beltPos === null) beltPos = target; // already in step when SNAP opens
             const dt = beltTime ? Math.min(60, now - beltTime) : 16;
             beltTime = now;
             const lag = Math.max(-BELT_LAG, Math.min(BELT_LAG, target - beltPos)) * Math.exp(-dt / 280);
@@ -2431,6 +2461,16 @@ function __haOnReady(f){document.readyState!=='loading'?setTimeout(f,0):document
             });
         }
 
+        // Squarespace sets html { scroll-behavior: smooth }, which turns even an
+        // 'auto' scrollTo into a long animated sweep after a track switch.
+        function jumpBy(distance) {
+            const root = document.documentElement;
+            const previous = root.style.scrollBehavior;
+            root.style.scrollBehavior = 'auto';
+            window.scrollTo(0, Math.max(0, window.pageYOffset + distance));
+            root.style.scrollBehavior = previous;
+        }
+
         // Bring an event up to just under the sticky header
         function scrollToItem(index, instant) {
             const el = itemElements[index];
@@ -2438,19 +2478,51 @@ function __haOnReady(f){document.readyState!=='loading'?setTimeout(f,0):document
             const top = Math.max(0, el.getBoundingClientRect().top + window.pageYOffset - headerOffset() - 12);
             const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
             if (instant || reduced) {
-                // Squarespace sets html { scroll-behavior: smooth }, which turns even
-                // an 'auto' scrollTo into a long animated sweep after a track switch.
-                const root = document.documentElement;
-                const previous = root.style.scrollBehavior;
-                root.style.scrollBehavior = 'auto';
-                window.scrollTo(0, top);
-                root.style.scrollBehavior = previous;
+                jumpBy(top - window.pageYOffset);
             } else {
                 window.scrollTo({ top: top, behavior: 'smooth' });
             }
         }
 
+        // Where the reader is on the line: the height on screen of the current event's mark
+        function markOf(index) {
+            return itemElements[index] && [...itemElements[index].querySelectorAll('.belt-mark')].find(isShown);
+        }
+        function markInView(index) {
+            const mark = markOf(index);
+            return mark ? markHome(mark) : null;
+        }
+        // The one mark that carries over from one program to the other
+        function setReadMark(index) {
+            document.querySelectorAll('.is-read-mark').forEach(mark => mark.classList.remove('is-read-mark'));
+            const mark = index >= 0 && markOf(index);
+            if (!mark) return;
+            const y = markHome(mark);
+            if (y > headerOffset() && y < window.innerHeight) mark.classList.add('is-read-mark');
+        }
+
+        // Switching programs is one soft fade. The line stays where it is, and the
+        // mark being read stays put while its face changes.
         function setActiveTimeline(timeline, keepPlace) {
+            const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if (timeline === activeTimeline || still || !document.startViewTransition || !itemElements.length) {
+                showTimeline(timeline, keepPlace);
+                return;
+            }
+            const root = document.documentElement;
+            setReadMark(activeIndex);
+            root.classList.add('timeline-switching');
+            const fade = document.startViewTransition(() => {
+                showTimeline(timeline, keepPlace);
+                setReadMark(activeIndex);
+            });
+            fade.finished.finally(() => {
+                root.classList.remove('timeline-switching');
+                setReadMark(-1);
+            });
+        }
+
+        function showTimeline(timeline, keepPlace) {
             const container = document.getElementById('timeline-container');
             const wrapper = document.getElementById('snap-medicaid-timeline');
             // Switching mid-page hides one track's events and shows the other's,
@@ -2458,6 +2530,8 @@ function __haOnReady(f){document.readyState!=='loading'?setTimeout(f,0):document
             // point in time instead.
             const readingAt = (keepPlace !== false && timeline !== activeTimeline && itemElements.length &&
                 container.getBoundingClientRect().top < headerOffset()) ? activeIndex : -1;
+
+            const markAt = readingAt >= 0 ? markInView(readingAt) : null;
 
             activeTimeline = timeline;
             container.classList.toggle('snap-active', timeline === 'snap');
@@ -2472,13 +2546,19 @@ function __haOnReady(f){document.readyState!=='loading'?setTimeout(f,0):document
 
             equalizeDetailHeights();
             if (readingAt >= 0) {
-                let target = itemElements.findIndex((el, i) => i >= readingAt && isShown(el));
-                if (target < 0) {
-                    for (let i = itemElements.length - 1; i >= 0; i--) {
-                        if (isShown(itemElements[i])) { target = i; break; }
-                    }
+                // The other program's event nearest in time
+                const dates = getAllDates().map(date => Date.parse(date));
+                let target = -1;
+                itemElements.forEach((el, i) => {
+                    if (!isShown(el)) return;
+                    if (target < 0 || Math.abs(dates[i] - dates[readingAt]) < Math.abs(dates[target] - dates[readingAt])) target = i;
+                });
+                if (target >= 0) {
+                    const now = markInView(target);
+                    const highest = headerOffset() + 70, lowest = window.innerHeight * 0.5;
+                    if (markAt === null || now === null) scrollToItem(target, true);
+                    else jumpBy(now - Math.min(lowest, Math.max(highest, markAt)));
                 }
-                if (target >= 0) scrollToItem(target, true);
             }
 
             // Re-reserve panel room for the now-visible track. The toggled track's panels
