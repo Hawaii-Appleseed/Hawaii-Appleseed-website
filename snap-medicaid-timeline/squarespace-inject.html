@@ -26,6 +26,41 @@ function __haOnReady(f){document.readyState!=='loading'?setTimeout(f,0):document
         .page-section:has(#snap-medicaid-timeline) > .content-wrapper { padding-top: 8px !important; }
         .page-section:has(+ .page-section #snap-medicaid-timeline) > .content-wrapper { padding-bottom: 0 !important; }
 
+        /* The other exception: on paper, one page listing the dates replaces the whole
+           site page (buildPrintPage). Printed as is, cards not yet scrolled to are blank. */
+        #snap-medicaid-timeline-print { display: none; }
+        @media print {
+            body:has(> #snap-medicaid-timeline-print) > *:not(#snap-medicaid-timeline-print) { display: none !important; }
+            #snap-medicaid-timeline-print {
+                display: block;
+                color: var(--ink);
+                font: 400 10.5pt/1.4 var(--font-body);
+            }
+            #snap-medicaid-timeline-print :is(h1, h2) {
+                margin: 0;
+                font-family: var(--font-head);
+                font-weight: 800;
+                line-height: 1.2;
+                letter-spacing: -0.02em;
+                color: inherit;
+            }
+            #snap-medicaid-timeline-print h1 { font-size: 24pt; }
+            #snap-medicaid-timeline-print h2 { margin: 16pt 0 3pt; font-size: 14pt; }
+            #snap-medicaid-timeline-print .is-medicaid { color: var(--medicaid-ink); }
+            #snap-medicaid-timeline-print .is-snap { color: var(--snap-ink); }
+            #snap-medicaid-timeline-print table { width: 100%; border-collapse: collapse; }
+            #snap-medicaid-timeline-print :is(th, td) {
+                padding: 5pt 8pt 5pt 0;
+                border: 0;
+                border-bottom: 0.75pt solid var(--ash);
+                text-align: left;
+                vertical-align: top;
+            }
+            #snap-medicaid-timeline-print th { width: 86pt; font-weight: 600; white-space: nowrap; }
+            #snap-medicaid-timeline-print td:last-child { padding-right: 0; text-align: right; white-space: nowrap; }
+            #snap-medicaid-timeline-print p { margin: 14pt 0 0; font-size: 8.5pt; color: var(--ink-muted); }
+        }
+
         /* Every rule is scoped to the wrapper. This block is pasted into a
            Squarespace page, where an unscoped rule restyles the site's own
            header and footer, and the site's h3/p/button rules restyle us. */
@@ -82,6 +117,11 @@ function __haOnReady(f){document.readyState!=='loading'?setTimeout(f,0):document
             --pressed: rgba(0,0,0,.13);  /* design-lint: allow */
             --pressed-edge: inset 0 2px 5px rgba(0,0,0,.24), 0 1px 0 rgba(255,255,255,.16);  /* design-lint: allow */
             --popped: 0 2px 3px rgba(0,0,0,.18), 0 12px 22px -4px rgba(0,0,0,.34);  /* design-lint: allow */
+            /* The same pair on a white card: the old rule sinks in, the new one stands on it */
+            --sunk: rgba(47,62,70,.055);  /* design-lint: allow */
+            --sunk-edge: inset 0 2px 5px rgba(30,42,48,.13), 0 1px 0 rgba(255,255,255,1);  /* design-lint: allow */
+            --stood: 0 0 0 1px rgba(47,62,70,.06), 0 2px 3px rgba(30,42,48,.08), 0 10px 22px -8px rgba(30,42,48,.28);  /* design-lint: allow */
+            --menu-shadow: 0 0 0 1px rgba(47,62,70,.07), 0 24px 60px -12px rgba(30,42,48,.45);  /* design-lint: allow */
             --band-medicaid: linear-gradient(#C04C3C, #A5372B);  /* design-lint: allow */
             --panel-medicaid: radial-gradient(120% 90% at 12% -10%, rgba(255,190,175,.20), transparent 55%), linear-gradient(170deg, #B84637, #8F2C22);  /* design-lint: allow */
             --panel-medicaid-shadow: 0 2px 3px rgba(90,25,18,.22), 0 14px 24px -4px rgba(90,25,18,.28), 0 38px 60px -14px rgba(90,25,18,.42);  /* design-lint: allow */
@@ -369,17 +409,120 @@ function __haOnReady(f){document.readyState!=='loading'?setTimeout(f,0):document
             opacity: 1;
         }
 
+        /* The current date, which opens the list of all of them */
         #snap-medicaid-timeline .now-chip {
-            display: block;
+            display: flex;
             flex-shrink: 0;
-            padding: 6px 12px;
+            align-items: center;
+            gap: 8px;
+            min-height: 38px;
+            padding: 0 14px;
+            border: 0;
             border-radius: 999px;
-            background: rgba(47,62,70,0.08);
+            background: var(--card-bg);
+            box-shadow: var(--stood);
+            cursor: pointer;
             color: var(--ink);
             font-family: var(--font-head);
             font-size: 0.85rem;
             font-weight: 700;
             white-space: nowrap;
+        }
+        #snap-medicaid-timeline .now-chip:focus-visible {
+            border-radius: 999px;
+        }
+        #snap-medicaid-timeline .now-chip svg {
+            transition: transform 0.2s ease;
+        }
+        #snap-medicaid-timeline .now-chip[aria-expanded="true"] svg {
+            transform: rotate(180deg);
+        }
+        #snap-medicaid-timeline .now-picker {
+            position: relative;
+        }
+        #snap-medicaid-timeline .date-menu {
+            position: absolute;
+            top: calc(100% + 10px);
+            right: 0;
+            width: 440px;
+            padding: 10px;
+            overflow-y: auto;
+            overscroll-behavior: contain;
+            border-radius: 18px;
+            background: var(--card-bg);
+            box-shadow: var(--menu-shadow);
+            list-style: none;
+        }
+        #snap-medicaid-timeline .date-menu[hidden] {
+            display: none;
+        }
+        #snap-medicaid-timeline .date-menu.is-up {
+            top: auto;
+            bottom: calc(100% + 10px);
+        }
+        #snap-medicaid-timeline .date-menu button {
+            display: grid;
+            grid-template-columns: 100px 1fr auto;
+            gap: 1px 12px;
+            align-items: center;
+            width: 100%;
+            min-height: 44px;
+            padding: 9px 12px;
+            border: 0;
+            border-radius: 11px;
+            background: none;
+            cursor: pointer;
+            text-align: left;
+            font-size: 0.9rem;
+            line-height: 1.35;
+        }
+        #snap-medicaid-timeline .date-menu button:hover {
+            background: var(--sunk);
+        }
+        #snap-medicaid-timeline .date-menu button.is-current {
+            background: var(--medicaid-tint);
+        }
+        #snap-medicaid-timeline.snap-active .date-menu button.is-current {
+            background: var(--snap-tint);
+        }
+        #snap-medicaid-timeline .date-menu button:focus-visible {
+            outline-offset: -3px;
+            border-radius: 11px;
+        }
+        #snap-medicaid-timeline .date-menu strong {
+            font-family: var(--font-head);
+            font-weight: 800;
+            color: var(--medicaid-ink);
+        }
+        #snap-medicaid-timeline.snap-active .date-menu strong {
+            color: var(--snap-ink);
+        }
+        #snap-medicaid-timeline .date-menu .is-past strong {
+            color: var(--ink-muted);
+        }
+        #snap-medicaid-timeline .date-menu small {
+            font-size: 0.8rem;
+            color: var(--ink-muted);
+            white-space: nowrap;
+        }
+        #snap-medicaid-timeline .date-menu-today {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 4px 12px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--medicaid-ink);
+        }
+        #snap-medicaid-timeline.snap-active .date-menu-today {
+            color: var(--snap-ink);
+        }
+        #snap-medicaid-timeline .date-menu-today::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: currentColor;
+            opacity: 0.4;
         }
 
         /* === 2D TIMELINE === */
@@ -1186,23 +1329,32 @@ function __haOnReady(f){document.readyState!=='loading'?setTimeout(f,0):document
             border-top: 1px solid rgba(47,62,70,0.1);
         }
 
-        /* Before, after and what it means: plain lines, told apart by the
-           color of the rule and the label */
+        /* Before is pressed into the card and After stands on top of it, like the
+           pair in the Eligibility Checks panel. What it means follows as plain text. */
         #snap-medicaid-timeline .before-after {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-            margin-top: 10px;
-        }
-        #snap-medicaid-timeline .before-after > div {
-            padding-left: 14px;
-            border-left: 3px solid var(--ink);
+            margin-top: 12px;
         }
         #snap-medicaid-timeline .before-after > .before-section {
-            border-left-color: var(--ash);
+            padding: 13px 16px 25px;
+            border-radius: 14px;
+            background: var(--sunk);
+            box-shadow: var(--sunk-edge);
         }
         #snap-medicaid-timeline .before-after > .after-section {
-            border-left-color: var(--hl-rule);
+            position: relative;
+            margin-top: -13px;
+            padding: 13px 16px 15px;
+            border-radius: 14px;
+            background: var(--card-bg);
+            box-shadow: var(--stood);
+        }
+        #snap-medicaid-timeline .before-after > .takeaway {
+            padding: 16px 16px 0;
+        }
+        #snap-medicaid-timeline :is(.before-section, .after-section) .section-label {
+            display: block;
+            margin: 0 0 2px;
+            font-size: 0.9rem;
         }
         #snap-medicaid-timeline .timeline-card .before-after p {
             font-size: 0.95rem;
@@ -1270,7 +1422,6 @@ function __haOnReady(f){document.readyState!=='loading'?setTimeout(f,0):document
             padding: 11px 14px;
             border-radius: 8px;
             background: var(--hl-bg);
-            border-left: 4px solid var(--accent-snap);
         }
         #snap-medicaid-timeline .callout-title {
             display: block;
@@ -1559,8 +1710,9 @@ function __haOnReady(f){document.readyState!=='loading'?setTimeout(f,0):document
             box-shadow: var(--card-shadow);
         }
         #snap-medicaid-timeline .timeline-card:not(.second-card) > .card-when {
+            position: relative;
             margin: 0 calc(var(--card-x) * -1) 18px;
-            padding: 20px var(--card-x) 17px;
+            padding: 20px 64px 17px var(--card-x); /* room for .card-link */
             background: var(--band-medicaid);
             box-shadow: var(--band-edge);
         }
@@ -1569,6 +1721,43 @@ function __haOnReady(f){document.readyState!=='loading'?setTimeout(f,0):document
         }
         #snap-medicaid-timeline .timeline-card:not(.second-card) > .card-when :is(.date, .was-date) {
             color: white;
+        }
+        /* Copies a link to this card */
+        #snap-medicaid-timeline .card-link {
+            position: absolute;
+            top: calc(var(--tie-y) - 22px);
+            right: 10px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            height: 44px;
+            padding: 0;
+            border: 0;
+            background: none;
+            cursor: pointer;
+            color: white;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        #snap-medicaid-timeline .card-link:focus-visible {
+            outline-color: white;
+            outline-offset: -2px;
+            border-radius: 999px;
+        }
+        #snap-medicaid-timeline .card-link svg {
+            box-sizing: content-box;
+            margin: 0 4px;
+            padding: 9px;
+            border-radius: 50%;
+            background: var(--pressed);
+            box-shadow: var(--pressed-edge);
+            transition: background 0.2s ease;
+        }
+        #snap-medicaid-timeline .card-link:hover svg {
+            background: var(--on-deep-fill);
+        }
+        #snap-medicaid-timeline .card-when.is-copied .was-date {
+            visibility: hidden; /* "Copied" takes its place for a moment */
         }
         #snap-medicaid-timeline .medicaid-card:not(.second-card) > h3 {
             margin-bottom: 16px;
@@ -1850,8 +2039,23 @@ function __haOnReady(f){document.readyState!=='loading'?setTimeout(f,0):document
                 min-height: 44px;
                 font-size: 0.9rem;
             }
-            #snap-medicaid-timeline .now-chip {
+            #snap-medicaid-timeline .now-picker {
+                position: static; /* the menu spans the screen */
                 margin-left: auto;
+            }
+            #snap-medicaid-timeline .now-chip {
+                min-height: 44px;
+            }
+            #snap-medicaid-timeline .date-menu {
+                right: 12px;
+                left: 12px;
+                width: auto;
+            }
+            #snap-medicaid-timeline .date-menu button {
+                grid-template-columns: 96px 1fr;
+            }
+            #snap-medicaid-timeline .date-menu small {
+                grid-column: 2;
             }
 
             #snap-medicaid-timeline .timeline-container {
@@ -2036,6 +2240,13 @@ function __haOnReady(f){document.readyState!=='loading'?setTimeout(f,0):document
         }
         /* Very narrow phones: a slimmer line, so the panels keep their room */
         @media (max-width: 360px) {
+            #snap-medicaid-timeline .toggle-btn {
+                padding: 0 14px;
+            }
+            #snap-medicaid-timeline .now-chip {
+                gap: 6px;
+                padding: 0 11px;
+            }
             #snap-medicaid-timeline .panel-stat .p-value {
                 font-size: 1.65rem;
             }
@@ -2067,7 +2278,10 @@ function __haOnReady(f){document.readyState!=='loading'?setTimeout(f,0):document
                 </div>
                 <div class="mini-dots-group" id="mini-dots-med" role="group" aria-label="Medicaid dates"></div>
                 <div class="mini-dots-group" id="mini-dots-snap" role="group" aria-label="SNAP dates"></div>
-                <span class="now-chip" id="now-chip" aria-hidden="true"></span>
+                <div class="now-picker">
+                    <button type="button" class="now-chip" id="now-chip" aria-expanded="false" aria-controls="date-menu"><span id="now-date"></span><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button>
+                    <ul class="date-menu" id="date-menu" aria-label="Dates" hidden></ul>
+                </div>
             </div>
         </div>
     </div>
@@ -2251,7 +2465,8 @@ function __haOnReady(f){document.readyState!=='loading'?setTimeout(f,0):document
 
         function buildCardHTML(item) {
             const was = item.was ? `<span class="was-date">Was <s>${formatDate(item.was)}</s></span>` : '';
-            let html = `<div class="card-when"><span class="date">${formatDate(item.date)}</span>${was}</div>`
+            let html = `<div class="card-when"><span class="date">${formatDate(item.date)}</span>${was}`
+                + `<button type="button" class="card-link" data-key="${item.key}" aria-label="Copy link to ${formatDate(item.date)}: ${item.title}"><span role="status"></span>${icon('link', 18)}</button></div>`
                 + `<div class="card-meta">${statusChip(item)}${sourceBadge(item.source)}</div><h3>${item.title}</h3>`;
             if (item.sections) {
                 html += buildSectionsHTML(item.sections, item.title);
@@ -2284,6 +2499,7 @@ function __haOnReady(f){document.readyState!=='loading'?setTimeout(f,0):document
         };
         const SIGNS = {
             clock: '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',
+            link: '<path d="M10 13a5 5 0 0 0 7.540.540l3-3a5 5 0 0 0-7.070-7.070l-1.720 1.710"/><path d="M14 11a5 5 0 0 0-7.540-.540l-3 3a5 5 0 0 0 7.070 7.070l1.710-1.710"/>',
             arrow: '<line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>',
             no: '<line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/>',
             yes: '<polyline points="20 6 9 17 4 12"/>',
@@ -2448,9 +2664,13 @@ function __haOnReady(f){document.readyState!=='loading'?setTimeout(f,0):document
                 snapDot.classList.toggle('reached', i <= activeIndex);
             });
 
-            const nowChip = document.getElementById('now-chip');
-            if (nowChip && allDates[activeIndex]) {
-                nowChip.textContent = formatDate(allDates[activeIndex]);
+            if (allDates[activeIndex]) {
+                const now = formatDate(allDates[activeIndex]);
+                const nowDate = document.getElementById('now-date');
+                if (nowDate.textContent !== now) {
+                    nowDate.textContent = now;
+                    document.getElementById('now-chip').setAttribute('aria-label', `${now}. Go to another date`);
+                }
             }
 
             if (!itemElements.length) return;
@@ -2782,7 +3002,9 @@ function __haOnReady(f){document.readyState!=='loading'?setTimeout(f,0):document
 
         // Bring an event up to just under the sticky header
         function scrollToItem(index, instant) {
-            const el = itemElements[index];
+            scrollToElement(itemElements[index], instant);
+        }
+        function scrollToElement(el, instant) {
             if (!isShown(el)) return;
             const top = Math.max(0, el.getBoundingClientRect().top + window.pageYOffset - headerOffset() - 12);
             const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -2987,6 +3209,7 @@ function __haOnReady(f){document.readyState!=='loading'?setTimeout(f,0):document
                 // === Medicaid Card(s) \u2014 one or more events can share a date ===
                 medItems.forEach((medItem, mi) => {
                     const medGroup = document.createElement('div');
+                    medGroup.dataset.key = medItem.key;
                     medGroup.className = 'track-group' + (snapItems.length ? ' shared-date-med' : '') + (medItem.secondCard ? '' : ' is-wide');
                     if (mi > 0) medGroup.style.marginTop = '28px';
 
@@ -3011,6 +3234,7 @@ function __haOnReady(f){document.readyState!=='loading'?setTimeout(f,0):document
                 // === SNAP Card(s) \u2014 one or more events can share a date ===
                 snapItems.forEach((snapItem, si) => {
                     const snapGroup = document.createElement('div');
+                    snapGroup.dataset.key = snapItem.key;
                     snapGroup.className = 'track-group' + (medItems.length ? ' shared-date-snap' : '') + (snapItem.secondCard ? '' : ' is-wide');
                     // Separate stacked SNAP cards that share a date
                     if (si > 0) snapGroup.style.marginTop = '28px';
@@ -3043,9 +3267,160 @@ function __haOnReady(f){document.readyState!=='loading'?setTimeout(f,0):document
             setTimeout(function () { equalizeDetailHeights(); updateScrollProgress(); }, 120);
         }
 
+        // ---- Links to one card ---------------------------------------------
+        // Every card has an address: #medicaid-2027-01-01, with -2 for the second
+        // card on a date. #snap alone opens that program, so a reload keeps it.
+        [['medicaid', medicaidData], ['snap', snapData]].forEach(([track, items]) => {
+            const seen = {};
+            items.forEach(item => {
+                seen[item.date] = (seen[item.date] || 0) + 1;
+                item.key = `${track}-${item.date}` + (seen[item.date] > 1 ? `-${seen[item.date]}` : '');
+            });
+        });
+
+        function goToCard(key, instant) {
+            const group = document.querySelector(`#timeline-items [data-key="${key}"]`);
+            if (!group) return;
+            // the first card on a date brings its year marker along
+            const first = !/-\d{4}-\d{2}-\d{2}-/.test(key);
+            scrollToElement(first ? group.closest('.timeline-item') : group, instant);
+        }
+
+        function setAddress(hash) {
+            try {
+                history.replaceState(history.state, '', location.pathname + location.search + hash);
+            } catch (e) { /* some previews don't allow it */ }
+        }
+
+        // Follow the address. `place` false: only the program (a reload keeps its own place)
+        function openAddress(place) {
+            const [, track, date] = location.hash.match(/^#(medicaid|snap)(-\d{4}-\d{2}-\d{2}(?:-\d+)?)?$/) || [];
+            if (!track) return;
+            if (track !== activeTimeline) showTimeline(track, false);
+            if (!date || !place) return;
+            // Again as fonts and panels settle, unless the reader has moved on
+            let moved = false;
+            ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(type =>
+                window.addEventListener(type, () => { moved = true; }, { once: true, passive: true }));
+            const go = () => { if (!moved) goToCard(track + date, true); };
+            go();
+            [250, 700].forEach(wait => setTimeout(go, wait));
+            document.fonts.ready.then(() => requestAnimationFrame(go));
+            __haOnLoad(go);
+        }
+
+        async function copyLink(button) {
+            const link = location.href.split('#')[0] + '#' + button.dataset.key;
+            let copied = true;
+            try {
+                await navigator.clipboard.writeText(link);
+            } catch (e) {
+                const field = document.createElement('textarea');
+                field.value = link;
+                field.style.cssText = 'position:fixed;opacity:0';
+                document.body.appendChild(field);
+                field.select();
+                copied = document.execCommand('copy');
+                field.remove();
+                button.focus({ preventScroll: true });
+            }
+            const status = button.querySelector('[role="status"]');
+            setAddress('#' + button.dataset.key); // so it can also be copied from the address bar
+            status.textContent = copied ? 'Copied' : 'In address bar';
+            button.parentElement.classList.add('is-copied');
+            clearTimeout(button.timer);
+            button.timer = setTimeout(() => {
+                status.textContent = '';
+                button.parentElement.classList.remove('is-copied');
+            }, 2200);
+        }
+
+        // ---- The list of dates ----------------------------------------------
+        const nowChip = document.getElementById('now-chip');
+        const dateMenu = document.getElementById('date-menu');
+
+        function statusWords(item) {
+            return item.date <= TODAY ? 'In effect' : item.delay ? `Delayed ${item.delay}` : 'Upcoming';
+        }
+
+        function openDates() {
+            const items = activeTimeline === 'snap' ? snapData : medicaidData;
+            const current = getAllDates()[activeIndex];
+            let today = false;
+            dateMenu.innerHTML = items.map(item => {
+                const line = !today && item.date > TODAY ? '<li class="date-menu-today">Today</li>' : '';
+                if (line) today = true;
+                const looks = (item.date <= TODAY ? 'is-past' : '') + (item.date === current ? ' is-current' : '');
+                return line + `<li><button type="button" class="${looks}" data-key="${item.key}"${item.date === current ? ' aria-current="true"' : ''}>`
+                    + `<strong>${formatDate(item.date)}</strong><span>${item.title}</span><small>${statusWords(item)}</small></button></li>`;
+            }).join('');
+            // Below the header, or above it when the header is still low on the screen
+            const box = nowChip.getBoundingClientRect();
+            const below = window.innerHeight - box.bottom - 26, above = box.top - 26;
+            const up = below < 380 && above > below;
+            dateMenu.classList.toggle('is-up', up);
+            dateMenu.style.maxHeight = Math.max(180, up ? above : below) + 'px';
+            dateMenu.hidden = false;
+            nowChip.setAttribute('aria-expanded', 'true');
+            const at = dateMenu.querySelector('.is-current') || dateMenu.querySelector('button');
+            at.focus({ preventScroll: true });
+            dateMenu.scrollTop = at.offsetTop - dateMenu.clientHeight / 2;
+        }
+
+        function closeDates(refocus) {
+            if (dateMenu.hidden) return;
+            dateMenu.hidden = true;
+            nowChip.setAttribute('aria-expanded', 'false');
+            if (refocus) nowChip.focus({ preventScroll: true });
+        }
+
+        nowChip.onclick = () => dateMenu.hidden ? openDates() : closeDates(true);
+        dateMenu.onclick = event => {
+            const row = event.target.closest('button');
+            if (!row) return;
+            closeDates(true);
+            goToCard(row.dataset.key);
+        };
+        dateMenu.onkeydown = event => {
+            const rows = [...dateMenu.querySelectorAll('button')], at = rows.indexOf(document.activeElement);
+            const to = { ArrowDown: at + 1, ArrowUp: at - 1, Home: 0, End: rows.length - 1 }[event.key];
+            if (to === undefined) return;
+            event.preventDefault();
+            rows[Math.min(rows.length - 1, Math.max(0, to))].focus();
+        };
+        document.addEventListener('keydown', event => { if (event.key === 'Escape') closeDates(true); });
+        document.addEventListener('pointerdown', event => { if (!event.target.closest('.now-picker')) closeDates(); });
+        dateMenu.addEventListener('focusout', event => {
+            if (event.relatedTarget && !event.relatedTarget.closest('.now-picker')) closeDates();
+        });
+
+        // ---- On paper: every date on one page, in place of the whole site -----
+        function buildPrintPage() {
+            const wrapper = document.getElementById('snap-medicaid-timeline');
+            const old = document.getElementById('snap-medicaid-timeline-print');
+            if (old) old.remove();
+            const page = document.createElement('div');
+            page.id = 'snap-medicaid-timeline-print';
+            page.setAttribute('aria-hidden', 'true');
+            const looks = getComputedStyle(wrapper);
+            ['--ink', '--ink-muted', '--medicaid-ink', '--snap-ink', '--ash', '--font-head', '--font-body']
+                .forEach(name => page.style.setProperty(name, looks.getPropertyValue(name)));
+            const table = items => '<table>' + items.map(item =>
+                `<tr><th>${formatDate(item.date)}</th><td>${item.title}</td><td>${statusWords(item)}</td></tr>`).join('') + '</table>';
+            page.innerHTML = '<h1>SNAP-Medicaid Timeline</h1>'
+                + `<h2 class="is-medicaid">Medicaid</h2>${table(medicaidData)}<h2 class="is-snap">SNAP</h2>${table(snapData)}`
+                + `<p>${wrapper.querySelector('.sources-updated').textContent} \u00b7 hiappleseed.org/snap-medicaid-timeline</p>`;
+            document.body.appendChild(page);
+        }
+
         // Initialize
-        document.getElementById('btn-medicaid').onclick = () => setActiveTimeline('medicaid');
-        document.getElementById('btn-snap').onclick = () => setActiveTimeline('snap');
+        document.getElementById('btn-medicaid').onclick = () => { setAddress(''); setActiveTimeline('medicaid'); };
+        document.getElementById('btn-snap').onclick = () => { setAddress('#snap'); setActiveTimeline('snap'); };
+        document.getElementById('timeline-items').addEventListener('click', event => {
+            const button = event.target.closest('.card-link');
+            if (button) copyLink(button);
+        });
+        window.addEventListener('hashchange', () => openAddress(true));
 
         window.addEventListener('scroll', updateScrollProgress, { passive: true });
         // Nothing needs a rebuild on resize. Rebuilding also fired whenever a
@@ -3055,6 +3430,9 @@ function __haOnReady(f){document.readyState!=='loading'?setTimeout(f,0):document
         var __haInit0 = () => {
             setActiveTimeline('medicaid');
             renderItems();
+            const visit = performance.getEntriesByType('navigation')[0];
+            openAddress(!visit || visit.type === 'navigate');
+            buildPrintPage();
             startLiquid();
         };
         if (document.readyState === 'complete') { setTimeout(__haInit0, 0); }
