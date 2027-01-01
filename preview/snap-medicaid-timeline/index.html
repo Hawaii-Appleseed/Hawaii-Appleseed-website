@@ -1,0 +1,3662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Preview: SNAP &amp; Medicaid Federal Cuts Timeline — Hawai&#699;i Appleseed</title>
+    <meta name="description" content="Follow the unfolding federal cuts to Medicaid and SNAP in Hawai&#699;i — event by event, with estimated costs and the populations affected at each stage.">
+  <link rel="stylesheet" href="../../assets/okina.css">
+</head>
+<body style="margin: 0"> <!-- attribute, not a <style>: the Squarespace build lifts head styles -->
+<p style="margin:0;padding:14px 20px;text-align:center;font:600 0.95rem/1.5 Poppins,Arial,sans-serif">Preview for review. This version is not on hiappleseed.org yet.</p>
+<div style="max-width:1200px;margin:0 auto">
+<div id="snap-medicaid-timeline">
+<style>
+        @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap');
+
+        /* The one deliberate exception to the scoping below: on Squarespace,
+           close the gap between the page title's section and the section
+           holding this embed (their default section padding left ~90px).
+           :has() matches only the section that contains this timeline. */
+        .page-section:has(#snap-medicaid-timeline) > .content-wrapper { padding-top: 8px !important; }
+        .page-section:has(+ .page-section #snap-medicaid-timeline) > .content-wrapper { padding-bottom: 0 !important; }
+
+        /* The other exception: on paper, one page listing the dates replaces the whole
+           site page (buildPrintPage). Printed as is, cards not yet scrolled to are blank. */
+        #snap-medicaid-timeline-print { display: none; }
+        @media print {
+            body:has(> #snap-medicaid-timeline-print) > *:not(#snap-medicaid-timeline-print) { display: none !important; }
+            #snap-medicaid-timeline-print {
+                display: block;
+                color: var(--ink);
+                font: 400 10.5pt/1.4 var(--font-body);
+            }
+            #snap-medicaid-timeline-print :is(h1, h2) {
+                margin: 0;
+                font-family: var(--font-head);
+                font-weight: 800;
+                line-height: 1.2;
+                letter-spacing: -0.02em;
+                color: inherit;
+            }
+            #snap-medicaid-timeline-print h1 { font-size: 24pt; }
+            #snap-medicaid-timeline-print h2 { margin: 16pt 0 3pt; font-size: 14pt; }
+            #snap-medicaid-timeline-print .is-medicaid { color: var(--medicaid-ink); }
+            #snap-medicaid-timeline-print .is-snap { color: var(--snap-ink); }
+            #snap-medicaid-timeline-print table { width: 100%; border-collapse: collapse; }
+            #snap-medicaid-timeline-print :is(th, td) {
+                padding: 5pt 8pt 5pt 0;
+                border: 0;
+                border-bottom: 0.75pt solid var(--ash);
+                text-align: left;
+                vertical-align: top;
+            }
+            #snap-medicaid-timeline-print th { width: 86pt; font-weight: 600; white-space: nowrap; }
+            #snap-medicaid-timeline-print td:last-child { padding-right: 0; text-align: right; white-space: nowrap; }
+            #snap-medicaid-timeline-print p { margin: 14pt 0 0; font-size: 8.5pt; color: var(--ink-muted); }
+        }
+
+        /* Every rule is scoped to the wrapper. This block is pasted into a
+           Squarespace page, where an unscoped rule restyles the site's own
+           header and footer, and the site's h3/p/button rules restyle us. */
+        #snap-medicaid-timeline {
+            /* Brand palette (Hawaiʻi Appleseed brand guide) */
+            --ink: #2F3E46;          /* Charcoal Blue */  /* design-lint: allow (copy of the live page) */
+            --slate: #354F52;        /* Dark Slate Grey */  /* design-lint: allow (copy of the live page) */
+            --ash: #CAD2C5;          /* Ash Grey */  /* design-lint: allow (copy of the live page) */
+            --ink-body: rgba(47, 62, 70, 0.85);  /* design-lint: allow (copy of the live page) */
+            --ink-muted: rgba(47, 62, 70, 0.8);  /* design-lint: allow (copy of the live page) */
+            --primary: var(--ink);
+            --bg: #F3F5F2;           /* Ash-tinted canvas so white cards stand off it */  /* design-lint: allow (copy of the live page) */
+            --card-bg: #ffffff;  /* design-lint: allow (copy of the live page) */
+            --path-color: var(--ash);
+
+            /* Brand fonts */
+            --font-head: 'Manrope', 'Arial', sans-serif;
+            --font-body: 'Poppins', 'Arial', sans-serif;
+
+            /* Theme Colors */
+            /* Track colors. Red and Deep Teal stay distinguishable with
+               red-green color blindness; the -ink/-tint pairs are for dates,
+               highlighted text and the pale panels. */
+            --accent-medicaid: #C0473A;  /* deep coral */  /* design-lint: allow (copy of the live page) */
+            --accent-snap: #52796F;  /* Deep Teal */  /* design-lint: allow (copy of the live page) */
+            --accent: var(--accent-medicaid);
+            --medicaid-ink: #9A3327;  /* design-lint: allow (copy of the live page) */
+            --medicaid-tint: #fbe3df;  /* design-lint: allow (copy of the live page) */
+            --snap-ink: #3e5f56;  /* design-lint: allow (copy of the live page) */
+            --snap-tint: #e3ece8;  /* design-lint: allow (copy of the live page) */
+            --medicaid-mid: #D98D80; /* chart bars that are not the point. design-lint: allow */
+            --snap-mid: #84A98C;     /* the same for SNAP: brand Teal. design-lint: allow */
+            --delay: #F4D58D;        /* "Delayed" chip: the one warm neutral, on neither track. design-lint: allow */
+
+            /* Side panels: a deep version of each track's color, white text */
+            --deep-medicaid: #A83A2E;  /* design-lint: allow */
+            --deep-snap: var(--snap-ink);
+            --on-deep-fill: rgba(255,255,255,.13);  /* design-lint: allow */
+            --on-deep-mid: rgba(255,255,255,.42);   /* design-lint: allow */
+
+            /* The line down the middle: one tube, shared by both programs, and a
+               round mark at each date */
+            --strip-w: 90px;    /* the tube and its shadow; the tube itself is .214 of it */
+            --mark-size: 115px; /* the mark and its shadow; the mark itself is .62 of it */
+            --year-w: 104px;
+            --plate-shadow: 0 1px 2px rgba(28,37,46,.20), 0 9px 18px rgba(28,37,46,.28);  /* design-lint: allow */
+            /* Raised cards: lit from above, with a bright top edge and a soft, deep shadow */
+            --card-r: 22px;
+            --rule: rgba(47,62,70,.12);  /* design-lint: allow */
+            --card-face: linear-gradient(#FFFFFF, #FBFCFA);  /* design-lint: allow */
+            --card-shadow: 0 0 0 1px rgba(28,37,46,.05), 0 1px 1px rgba(28,37,46,.08), 0 3px 6px rgba(28,37,46,.07), 0 12px 24px rgba(28,37,46,.10), 0 34px 60px -12px rgba(28,37,46,.24);  /* design-lint: allow */
+            --band-edge: inset 0 1px 0 rgba(255,255,255,.34), inset 0 -1px 0 rgba(0,0,0,.14);  /* design-lint: allow */
+            --panel-edge: inset 0 1px 0 rgba(255,255,255,.36), inset 0 0 0 1px rgba(255,255,255,.07), inset 0 -2px 3px rgba(20,10,8,.28);  /* design-lint: allow */
+            --pressed: rgba(0,0,0,.13);  /* design-lint: allow */
+            --pressed-edge: inset 0 2px 5px rgba(0,0,0,.24), 0 1px 0 rgba(255,255,255,.16);  /* design-lint: allow */
+            --popped: 0 2px 3px rgba(0,0,0,.18), 0 12px 22px -4px rgba(0,0,0,.34);  /* design-lint: allow */
+            /* The same pair on a white card: the old rule sinks in, the new one stands on it */
+            --sunk: rgba(47,62,70,.055);  /* design-lint: allow */
+            --sunk-edge: inset 0 2px 5px rgba(30,42,48,.13), 0 1px 0 rgba(255,255,255,1);  /* design-lint: allow */
+            --stood: 0 0 0 1px rgba(47,62,70,.06), 0 2px 3px rgba(30,42,48,.08), 0 10px 22px -8px rgba(30,42,48,.28);  /* design-lint: allow */
+            --menu-shadow: 0 0 0 1px rgba(47,62,70,.07), 0 24px 60px -12px rgba(30,42,48,.45);  /* design-lint: allow */
+            --band-ahead: linear-gradient(#E5E9E2, #DBE1DA);  /* design-lint: allow */
+            --band-medicaid: linear-gradient(#C04C3C, #A5372B);  /* design-lint: allow */
+            --panel-medicaid: radial-gradient(120% 90% at 12% -10%, rgba(255,190,175,.20), transparent 55%), linear-gradient(170deg, #B84637, #8F2C22);  /* design-lint: allow */
+            --panel-medicaid-shadow: 0 2px 3px rgba(90,25,18,.22), 0 14px 24px -4px rgba(90,25,18,.28), 0 38px 60px -14px rgba(90,25,18,.42);  /* design-lint: allow */
+            --band-snap: linear-gradient(#567E72, #3C5F55);  /* design-lint: allow */
+            --panel-snap: radial-gradient(120% 90% at 12% -10%, rgba(190,230,212,.20), transparent 55%), linear-gradient(170deg, #4B7266, #2C4A42);  /* design-lint: allow */
+            --panel-snap-shadow: 0 2px 3px rgba(20,45,38,.22), 0 14px 24px -4px rgba(20,45,38,.28), 0 38px 60px -14px rgba(20,45,38,.42);  /* design-lint: allow */
+            /* The July 2027 panel is three pieces that read as one: each starts where the last ends */
+            --spill-top: radial-gradient(120% 110% at 12% -10%, rgba(255,190,175,.20), transparent 55%), linear-gradient(#B84637, #A83A2E);  /* design-lint: allow */
+            --spill-end: linear-gradient(#A83A2E, #8F2C22);  /* design-lint: allow */
+            --card-x: 30px;     /* side padding of a card */
+            --col-w: 42.6%;     /* cards and panels, either side of the line */
+            --tie-ahead: #C3CEC6; /* design-lint: allow */
+            --tie-y: 38px;      /* level with the date in a card's colored band */
+
+            /* Layered elevation (tinted toward Charcoal, not flat black) */
+            --shadow-card: 0 1px 2px rgba(28,37,46,.06), 0 4px 8px rgba(28,37,46,.06), 0 12px 28px rgba(28,37,46,.08);  /* design-lint: allow (copy of the live page) */
+            --shadow-card-hover: 0 2px 4px rgba(28,37,46,.08), 0 8px 16px rgba(28,37,46,.10), 0 22px 48px rgba(28,37,46,.14);  /* design-lint: allow (copy of the live page) */
+
+            /* Layout. --gutter: side padding of .container. --card-inset: how
+               far phone cards sit in from the gutter. */
+            --gutter: 20px;
+            --card-inset: 0px;
+
+            position: relative;
+            overflow-x: hidden;
+            overflow-x: clip; /* clip, not hidden: hidden would unstick the header */
+            padding: 28px 0 40px;
+            border-radius: 24px;
+            background: var(--bg);
+            color: var(--primary);
+            color-scheme: only light; /* forced dark mode turned the chart bars black */
+            font-family: var(--font-body);
+            font-size: 16px;  /* design-lint: allow (copy of the live page) */
+            font-weight: 400;
+            font-style: normal;
+            line-height: 1.5;
+            letter-spacing: normal;
+            text-transform: none;
+            text-align: left;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        #snap-medicaid-timeline,
+        #snap-medicaid-timeline *,
+        #snap-medicaid-timeline *::before,
+        #snap-medicaid-timeline *::after {
+            box-sizing: border-box;
+        }
+
+        #snap-medicaid-timeline * {
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Squarespace gives headings its own weight, 2rem margins, line-height
+           and tracking, and paragraphs 1rem margins. Pin ours. */
+        #snap-medicaid-timeline h2,
+        #snap-medicaid-timeline h3,
+        #snap-medicaid-timeline h4 {
+            font-family: var(--font-head);
+            font-weight: 700;
+            font-style: normal;
+            line-height: 1.25;
+            letter-spacing: normal;
+            text-transform: none;
+            color: inherit;
+        }
+
+        #snap-medicaid-timeline p {
+            line-height: 1.6;
+        }
+
+        #snap-medicaid-timeline button {
+            font-family: inherit;
+            line-height: 1.2;
+            letter-spacing: normal;
+            text-transform: none;
+            color: inherit;
+        }
+
+        /* No single word left alone on the last line of a heading */
+        #snap-medicaid-timeline :is(h3, h4, .total-cost-sub, .p-label) {
+            text-wrap: balance;
+        }
+        #snap-medicaid-timeline :is(p, li) {
+            text-wrap: pretty;
+        }
+
+        /* Manrope has no true italic on Google Fonts - keep emphasis on Poppins italic */
+        #snap-medicaid-timeline em,
+        #snap-medicaid-timeline i {
+            font-family: var(--font-body);
+            font-style: italic;
+            font-weight: 500;
+        }
+
+        #snap-medicaid-timeline :is(button, .total-cost-medicaid, .total-cost-snap):focus-visible {
+            outline: 3px solid var(--primary);
+            outline-offset: 3px;
+            border-radius: 6px;
+        }
+        #snap-medicaid-timeline :focus:not(:focus-visible) {
+            outline: none;
+        }
+
+        /* Switching between Medicaid and SNAP: the line changes color in place and
+           the mark being read changes its face, while the old cards clear and then
+           the new ones come in. (Named parts are lifted out of the page's fade.) */
+        .timeline-switching #snap-medicaid-timeline #timeline-items { view-transition-name: timeline-cards; }
+        .timeline-switching #snap-medicaid-timeline .timeline-header { view-transition-name: timeline-header; }
+        .timeline-switching #snap-medicaid-timeline .is-read-mark { view-transition-name: timeline-mark; }
+        .timeline-switching::view-transition-group(*) {
+            animation-duration: 0.5s;
+        }
+        .timeline-switching::view-transition-old(*),
+        .timeline-switching::view-transition-new(*) {
+            animation-duration: 0.5s;
+            animation-timing-function: ease-in-out;
+        }
+        /* the cards' new place on the page takes effect once the old ones are gone */
+        .timeline-switching::view-transition-group(timeline-cards) {
+            animation-duration: 0.18s;
+            animation-timing-function: steps(1, end);
+        }
+        .timeline-switching::view-transition-old(timeline-cards) {
+            animation-duration: 0.17s;
+            animation-timing-function: ease-in;
+        }
+        .timeline-switching::view-transition-new(timeline-cards) {
+            animation-duration: 0.32s;
+            animation-delay: 0.18s;
+            animation-timing-function: ease-out;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            #snap-medicaid-timeline *,
+            #snap-medicaid-timeline *::before,
+            #snap-medicaid-timeline *::after {
+                transition-duration: .01ms !important;
+                animation-duration: .01ms !important;
+                scroll-behavior: auto !important;
+            }
+            #snap-medicaid-timeline .timeline-card,
+            #snap-medicaid-timeline .timeline-card.second-card {
+                transform: none !important;
+            }
+        }
+
+        /* Header: sticky, so the track switch and the date strip stay in reach.
+           One layout at every width: Medicaid | SNAP switch, the active
+           track's dates (filled up to where you are), and the current date. */
+        #snap-medicaid-timeline .timeline-header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            width: 100%;
+            padding: 10px 0;
+            background: rgba(243, 245, 242, 0.94);  /* design-lint: allow (copy of the live page) */
+            box-shadow: 0 1px 0 rgba(47,62,70,0.08);  /* design-lint: allow (copy of the live page) */
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        #snap-medicaid-timeline .container {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 0 var(--gutter);
+        }
+
+        #snap-medicaid-timeline .mini-timeline-rows {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 18px;
+        }
+
+        #snap-medicaid-timeline .track-switch {
+            display: flex;
+            flex-shrink: 0;
+        }
+
+        #snap-medicaid-timeline .toggle-btn {
+            min-height: 38px;
+            padding: 0 18px;
+            background: #fff;  /* design-lint: allow (copy of the live page) */
+            border: 2px solid;
+            cursor: pointer;
+            font-family: var(--font-head);
+            font-size: 0.85rem;
+            font-weight: 700;
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+        #snap-medicaid-timeline #btn-medicaid {
+            color: var(--medicaid-ink);
+            border-color: var(--accent-medicaid);
+            border-right-width: 1px;
+            border-radius: 999px 0 0 999px;
+        }
+        #snap-medicaid-timeline #btn-snap {
+            color: var(--snap-ink);
+            border-color: var(--accent-snap);
+            border-left-width: 1px;
+            border-radius: 0 999px 999px 0;
+        }
+        #snap-medicaid-timeline #btn-medicaid.active {
+            background: var(--accent-medicaid);
+            color: #fff;  /* design-lint: allow (copy of the live page) */
+        }
+        #snap-medicaid-timeline #btn-snap.active {
+            background: var(--accent-snap);
+            color: #fff;  /* design-lint: allow (copy of the live page) */
+        }
+
+        /* Date strip: the active track's dates on a line that fills as you read,
+           each year under its first date, and a tick for today */
+        #snap-medicaid-timeline {
+            --track: var(--accent-medicaid);
+            --track-pale: color-mix(in srgb, var(--accent-medicaid) 26%, white);
+        }
+        #snap-medicaid-timeline.snap-active {
+            --track: var(--accent-snap);
+            --track-pale: color-mix(in srgb, var(--accent-snap) 30%, white);
+        }
+        #snap-medicaid-timeline .date-strip {
+            display: flex;
+            align-items: flex-start;
+            flex: 0 1 400px; /* one width for both programs, so the switch never moves */
+            min-width: 0;
+        }
+        #snap-medicaid-timeline .mini-dots-group {
+            position: relative;
+            display: flex;
+            flex: 1;
+            justify-content: space-between;
+            height: 42px;
+        }
+        #snap-medicaid-timeline .strip-line {
+            position: absolute;
+            left: 13px;
+            right: 13px;
+            top: 12px;
+            height: 3px;
+            border-radius: 2px;
+            background: var(--track-pale);
+        }
+        #snap-medicaid-timeline .strip-line::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 2px;
+            background: var(--track);
+            transform: scaleX(var(--read, 0));
+            transform-origin: left;
+        }
+        #snap-medicaid-timeline .strip-line::after { /* today */
+            content: '';
+            position: absolute;
+            left: var(--today, -99px);
+            top: -6px;
+            width: 2px;
+            height: 15px;
+            margin-left: -1px;
+            border-radius: 1px;
+            background: var(--ink);
+        }
+        #snap-medicaid-timeline .strip-step {
+            display: flex;
+            flex-shrink: 0;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 27px;
+            padding: 0;
+            border: 0;
+            background: none;
+            cursor: pointer;
+            color: var(--track);
+            transition: transform 0.2s ease, opacity 0.2s ease;
+        }
+        #snap-medicaid-timeline .strip-step:disabled {
+            opacity: 0.3;
+            cursor: default;
+        }
+        @media (hover: hover) {
+            #snap-medicaid-timeline .strip-step:not(:disabled):hover {
+                transform: scale(1.2);
+            }
+        }
+        #snap-medicaid-timeline:not(.snap-active) #mini-dots-snap,
+        #snap-medicaid-timeline.snap-active #mini-dots-med,
+        #snap-medicaid-timeline .mini-dot:disabled {
+            display: none;
+        }
+
+        #snap-medicaid-timeline .mini-dot {
+            -webkit-appearance: none;
+            appearance: none;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 26px;
+            height: 27px;
+            padding: 0;
+            border: 0;
+            background: none;
+            cursor: pointer;
+        }
+        #snap-medicaid-timeline .mini-dot > span {
+            display: block;
+            flex-shrink: 0;
+            width: 11px;
+            height: 11px;
+            border: 2px solid color-mix(in srgb, var(--track) 50%, white);
+            background: var(--card-bg);
+            transition: background 0.25s ease, border-color 0.25s ease, transform 0.3s ease;
+        }
+        #snap-medicaid-timeline .mini-dot-med {
+            border-radius: 50%;
+        }
+        #snap-medicaid-timeline .mini-dot-snap {
+            border-radius: 2px;
+        }
+        #snap-medicaid-timeline .mini-dot:hover > span {
+            border-color: var(--track);
+        }
+        #snap-medicaid-timeline .mini-dot.reached > span {
+            border-color: var(--track);
+            background: var(--track);
+        }
+        #snap-medicaid-timeline .mini-dot.active > span {
+            transform: scale(1.45);
+            box-shadow: 0 0 0 2px var(--card-bg);
+        }
+        #snap-medicaid-timeline .mini-dot[data-year]::before {
+            content: attr(data-year);
+            position: absolute;
+            top: 26px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-family: var(--font-body);
+            font-size: 0.7rem;
+            font-weight: 600;
+            line-height: 1.35;
+            color: var(--ink);
+        }
+        /* Hover/focus label with that dot's month */
+        #snap-medicaid-timeline .mini-dot::after {
+            content: attr(data-date);
+            position: absolute;
+            top: 44px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 1px 6px;
+            border-radius: 4px;
+            background: var(--ink);
+            color: #fff;  /* design-lint: allow (copy of the live page) */
+            font-size: 11px;  /* design-lint: allow (copy of the live page) */
+            font-weight: 600;
+            line-height: 1.5;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.15s;
+            z-index: 10;
+        }
+        #snap-medicaid-timeline .mini-dot.peek::after {
+            opacity: 1;
+        }
+
+        /* The current date, which opens the list of all of them */
+        #snap-medicaid-timeline .now-chip {
+            display: flex;
+            flex-shrink: 0;
+            align-items: center;
+            gap: 8px;
+            min-height: 38px;
+            padding: 0 14px;
+            border: 0;
+            border-radius: 999px;
+            background: var(--card-bg);
+            box-shadow: var(--stood);
+            cursor: pointer;
+            color: var(--ink);
+            font-family: var(--font-head);
+            font-size: 0.85rem;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+        #snap-medicaid-timeline .now-chip:focus-visible {
+            border-radius: 999px;
+        }
+        #snap-medicaid-timeline .now-chip svg {
+            transition: transform 0.2s ease;
+        }
+        #snap-medicaid-timeline .now-chip[aria-expanded="true"] svg {
+            transform: rotate(180deg);
+        }
+        #snap-medicaid-timeline .now-picker {
+            position: relative;
+        }
+        #snap-medicaid-timeline .date-menu {
+            position: absolute;
+            top: calc(100% + 10px);
+            right: 0;
+            width: 440px;
+            padding: 10px;
+            overflow-y: auto;
+            overscroll-behavior: contain;
+            border-radius: 18px;
+            background: var(--card-bg);
+            box-shadow: var(--menu-shadow);
+            list-style: none;
+        }
+        #snap-medicaid-timeline .date-menu[hidden] {
+            display: none;
+        }
+        #snap-medicaid-timeline .date-menu.is-up {
+            top: auto;
+            bottom: calc(100% + 10px);
+        }
+        #snap-medicaid-timeline .date-menu button {
+            display: grid;
+            grid-template-columns: 100px 1fr auto;
+            gap: 1px 12px;
+            align-items: center;
+            width: 100%;
+            min-height: 44px;
+            padding: 9px 12px;
+            border: 0;
+            border-radius: 11px;
+            background: none;
+            cursor: pointer;
+            text-align: left;
+            font-size: 0.9rem;
+            line-height: 1.35;
+        }
+        #snap-medicaid-timeline .date-menu button:hover {
+            background: var(--sunk);
+        }
+        #snap-medicaid-timeline .date-menu button.is-current {
+            background: var(--medicaid-tint);
+        }
+        #snap-medicaid-timeline.snap-active .date-menu button.is-current {
+            background: var(--snap-tint);
+        }
+        #snap-medicaid-timeline .date-menu button:focus-visible {
+            outline-offset: -3px;
+            border-radius: 11px;
+        }
+        #snap-medicaid-timeline .date-menu strong {
+            font-family: var(--font-head);
+            font-weight: 800;
+            color: var(--medicaid-ink);
+        }
+        #snap-medicaid-timeline.snap-active .date-menu strong {
+            color: var(--snap-ink);
+        }
+        #snap-medicaid-timeline .date-menu .is-past strong {
+            color: var(--ink-muted);
+        }
+        #snap-medicaid-timeline .date-menu small {
+            font-size: 0.8rem;
+            color: var(--ink-muted);
+            white-space: nowrap;
+        }
+        #snap-medicaid-timeline .date-menu-today {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 4px 12px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--medicaid-ink);
+        }
+        #snap-medicaid-timeline.snap-active .date-menu-today {
+            color: var(--snap-ink);
+        }
+        #snap-medicaid-timeline .date-menu-today::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: currentColor;
+            opacity: 0.4;
+        }
+
+        /* === 2D TIMELINE === */
+
+        #snap-medicaid-timeline .timeline-container {
+            position: relative;
+            padding-top: 36px;
+            padding-bottom: 100px;
+        }
+
+        /* The two cost boxes, lined up with the card and panel columns */
+        #snap-medicaid-timeline .total-costs {
+            display: grid;
+            position: relative;
+            z-index: 3;
+            grid-template-columns: var(--col-w) var(--col-w);
+            justify-content: space-between;
+            max-width: 1140px;
+            margin: 0 auto 40px;
+            padding: 0 var(--gutter);
+        }
+
+        /* Rails run the height of the event list, whatever its length */
+        #snap-medicaid-timeline .timeline-track {
+            position: relative;
+        }
+
+        #snap-medicaid-timeline #timeline-items {
+            display: flex;
+            flex-direction: column;
+            gap: 64px;
+        }
+
+        #snap-medicaid-timeline .rail {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            z-index: 0;
+            width: var(--strip-w);
+            transform: translateX(-50%);
+            background: url(../../assets/timeline/tube-ahead.webp) 0 0 / 100% 100% no-repeat;
+            clip-path: inset(0);
+            pointer-events: none;
+        }
+        /* The color inside the tube. It is sticky, so the browser itself holds its
+           leading edge at the reader's place, in step with every scroll; no script
+           moves it. It starts at the first card (--fill-from) and softens to
+           nothing at the edge. */
+        #snap-medicaid-timeline .rail-fill {
+            --fill-h: 2400px; /* taller than any screen; .rail clips what sticks out */
+            position: sticky;
+            top: calc(var(--read-at, 300px) + 34px - var(--fill-h));
+            height: var(--fill-h);
+            margin-top: calc(var(--fill-from, 0px) - var(--fill-h));
+            background: url(../../assets/timeline/tube-reached.webp) 0 0 / 100% 100% no-repeat;
+            -webkit-mask-image: linear-gradient(to top, transparent, rgba(0,0,0,.35) 40px, #000 120px);  /* design-lint: allow */
+            mask-image: linear-gradient(to top, transparent, rgba(0,0,0,.35) 40px, #000 120px);  /* design-lint: allow */
+        }
+        #snap-medicaid-timeline .snap-active .rail-fill {
+            background-image: url(../../assets/timeline/tube-reached-snap.webp);
+        }
+
+        /* Where the browser can draw it, the color is a liquid (startLiquid): a canvas
+           as wide as the inside of the tube and tall enough for the screen, held by
+           .rail-fill. The picture above stays for whatever is higher up the page, and
+           for everyone with motion turned off or without WebGL. */
+        #snap-medicaid-timeline .rail {
+            --liquid-deep: #7E261D;   /* design-lint: allow */
+            --liquid-body: #B23F33;   /* design-lint: allow */
+            --liquid-light: #EE8A78;  /* design-lint: allow */
+        }
+        #snap-medicaid-timeline .snap-active .rail {
+            --liquid-deep: #26463E;   /* design-lint: allow */
+            --liquid-body: #43705F;   /* design-lint: allow */
+            --liquid-light: #9CCBB6;  /* design-lint: allow */
+        }
+        #snap-medicaid-timeline .rail-fill canvas {
+            display: none;
+            position: absolute;
+            bottom: -10px; /* room under the edge for the curve of the surface */
+        }
+        #snap-medicaid-timeline .rail-fill.is-liquid {
+            background-size: 100% calc(100% - var(--liquid-h) + 10px);
+            -webkit-mask-image: none;
+            mask-image: none;
+        }
+        #snap-medicaid-timeline .rail-fill.is-liquid canvas {
+            display: block;
+        }
+
+        /* A short tie from each card's date to the line */
+        #snap-medicaid-timeline .track-group::before {
+            content: '';
+            position: absolute;
+            left: var(--col-w);
+            right: calc(50% + var(--mark-size) * .3);
+            top: calc(var(--tie-y) - 2px);
+            height: 4px;
+            background: var(--accent-medicaid);
+        }
+        #snap-medicaid-timeline .snap-active .track-group::before {
+            background: var(--accent-snap);
+        }
+
+        /* One mark on the line per change, grey-green until it is reached. Medicaid:
+           the stethoscope's round end. SNAP: the same piece as a plate, with a food
+           shape on it. The colored face fades in over the grey one, which stays put
+           with its shadow, so nothing shows through on the way. */
+        #snap-medicaid-timeline .line-mark {
+            position: absolute;
+            left: 50%;
+            top: var(--tie-y);
+            z-index: 1;
+            width: var(--mark-size);
+            height: var(--mark-size);
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+        }
+        #snap-medicaid-timeline .line-mark::before,
+        #snap-medicaid-timeline .line-mark::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: var(--ahead) center / contain no-repeat;
+        }
+        #snap-medicaid-timeline .line-mark::after {
+            background-image: var(--reached);
+            opacity: 0;
+            transition: opacity 0.6s ease;
+        }
+        #snap-medicaid-timeline .line-mark.reached::after {
+            opacity: 1;
+        }
+        /* While the liquid runs in (pourInto), these layers stand in for the colored face */
+        #snap-medicaid-timeline .line-mark.is-pouring::after {
+            opacity: 0;
+            transition: none;
+        }
+        #snap-medicaid-timeline .pour {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            transition: opacity 0.4s ease;
+        }
+        #snap-medicaid-timeline .pour > i {
+            position: absolute;
+            inset: 0;
+            background: var(--reached) center / contain no-repeat;
+        }
+        #snap-medicaid-timeline .pour > canvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+        }
+        #snap-medicaid-timeline .mark-scope {
+            --ahead: url(../../assets/timeline/scope-ahead.webp);
+            --reached: url(../../assets/timeline/scope-reached.webp);
+        }
+        #snap-medicaid-timeline .mark-loaf { --ahead: url(../../assets/timeline/loaf-ahead.webp); --reached: url(../../assets/timeline/loaf-reached.webp); }
+        #snap-medicaid-timeline .mark-apple { --ahead: url(../../assets/timeline/apple-ahead.webp); --reached: url(../../assets/timeline/apple-reached.webp); }
+        #snap-medicaid-timeline .mark-carton { --ahead: url(../../assets/timeline/carton-ahead.webp); --reached: url(../../assets/timeline/carton-reached.webp); }
+        #snap-medicaid-timeline .mark-bowl { --ahead: url(../../assets/timeline/bowl-ahead.webp); --reached: url(../../assets/timeline/bowl-reached.webp); }
+        #snap-medicaid-timeline .mark-bottle { --ahead: url(../../assets/timeline/bottle-ahead.webp); --reached: url(../../assets/timeline/bottle-reached.webp); }
+
+        #snap-medicaid-timeline .timeline-item {
+            position: relative;
+            min-height: 200px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        #snap-medicaid-timeline .track-group {
+            position: relative;
+            width: 100%;
+        }
+
+        /* Only the active track's events are shown; the other track is one
+           tap away in the header. */
+        #snap-medicaid-timeline .timeline-container:not(.snap-active) .timeline-item.snap-only,
+        #snap-medicaid-timeline .timeline-container:not(.snap-active) .shared-date-snap,
+        #snap-medicaid-timeline .timeline-container.snap-active .timeline-item.medicaid-only,
+        #snap-medicaid-timeline .timeline-container.snap-active .shared-date-med {
+            display: none;
+        }
+
+        /* Year markers sit on the active rail at each track's first event of a year */
+        #snap-medicaid-timeline .year-marker {
+            display: none;
+            order: -2;
+            position: relative;
+            z-index: 12;
+            align-self: center;
+            width: var(--year-w);
+            margin-bottom: 22px;
+            padding: 8px 0;
+            border-radius: 7px;
+            background: var(--card-bg);
+            box-shadow: var(--plate-shadow);
+            text-align: center;
+            font-size: clamp(1.4rem, 2.2vw, 1.8rem);
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            line-height: 1.3;
+            color: var(--ink);
+        }
+        #snap-medicaid-timeline .timeline-container:not(.snap-active) .year-marker.for-med,
+        #snap-medicaid-timeline .timeline-container.snap-active .year-marker.for-snap {
+            display: block;
+        }
+
+        #snap-medicaid-timeline .timeline-card {
+            width: var(--col-w);
+            max-width: none;
+            z-index: 3;
+            margin-left: 0;
+            margin-right: auto;
+            padding: 28px 30px;
+            background: var(--card-bg);
+            border-radius: 16px;
+            position: relative;
+            box-shadow: var(--shadow-card);
+            border: 1px solid rgba(28,37,46,.06);  /* design-lint: allow (copy of the live page) */
+            /* Scroll-in: a short fade-up */
+            opacity: 0.2;
+            transform: translateY(14px);
+            transition: transform 0.5s cubic-bezier(.2,.7,.2,1), box-shadow 0.25s ease, opacity 0.5s ease;
+        }
+
+        #snap-medicaid-timeline .timeline-card.visible {
+            opacity: 1;
+            transform: none;
+        }
+
+        /* Detail panels: beside the card on desktop, below it on mobile.
+           Charts, lists and notes sit on a pale tint of the track's color. Solid
+           color is kept for the panels that are one key number (.panel-stat). */
+        #snap-medicaid-timeline .timeline-card.second-card {
+            --p-solid: var(--accent-medicaid);
+            --p-mid: var(--medicaid-mid);
+            --p-num: var(--medicaid-ink);
+            position: absolute;
+            top: 0;
+            right: 0;
+            left: auto;
+            margin-left: auto;
+            margin-right: 0;
+            display: block;
+            min-height: 0;
+            padding: 26px 28px 28px;
+            background: var(--medicaid-tint);
+            border: none;
+            color: var(--ink);
+            font-size: 1rem;
+            font-weight: 400;
+            text-align: left;
+            box-shadow: none;
+            opacity: 0.2;
+            transform: translateY(14px);
+            transition-delay: 0.08s; /* lands just after its card */
+        }
+        #snap-medicaid-timeline .timeline-card.second-card.snap-card {
+            --p-solid: var(--accent-snap);
+            --p-mid: var(--snap-mid);
+            --p-num: var(--snap-ink);
+            background: var(--snap-tint);
+        }
+        #snap-medicaid-timeline .timeline-card.second-card.panel-stat {
+            --p-num: white;
+            background: var(--p-solid);
+            color: white;
+        }
+        #snap-medicaid-timeline .timeline-card.second-card.visible {
+            opacity: 1;
+            transform: none;
+        }
+
+        /* Panel parts */
+        #snap-medicaid-timeline .timeline-card .p-title {
+            font-size: 1.3rem;
+            line-height: 1.25;
+            color: inherit;
+            margin-bottom: 16px;
+        }
+        #snap-medicaid-timeline .p-title .p-icon {
+            display: inline-block;
+            margin-right: 8px;
+            vertical-align: -3px;
+            color: var(--p-num);
+        }
+        #snap-medicaid-timeline .p-subtitle {
+            margin: -12px 0 16px;
+            font-size: 0.9rem;
+        }
+        #snap-medicaid-timeline .p-value {
+            font-family: var(--font-head);
+            font-size: 2.4rem;
+            font-weight: 800;
+            line-height: 1.1;
+            letter-spacing: -0.03em;
+            white-space: nowrap;
+            color: var(--p-num);
+        }
+        #snap-medicaid-timeline .panel-stat .p-value {
+            font-size: clamp(2rem, 4.6vw, 3rem); /* "19,000–38,000" on one line */
+            letter-spacing: -0.035em;
+        }
+        #snap-medicaid-timeline .p-label,
+        #snap-medicaid-timeline .timeline-card .p-text {
+            margin-top: 6px;
+            font-size: 1.05rem;
+            line-height: 1.5;
+            color: inherit;
+        }
+        #snap-medicaid-timeline .timeline-card .p-text {
+            font-size: 0.95rem;
+        }
+        #snap-medicaid-timeline .p-note {
+            margin-top: 16px;
+            font-size: 0.8rem;
+        }
+        #snap-medicaid-timeline .p-icon {
+            display: block;
+            flex-shrink: 0;
+        }
+
+        /* list: numbered or icon rows */
+        #snap-medicaid-timeline .p-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        #snap-medicaid-timeline .p-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+        }
+        #snap-medicaid-timeline .p-list-mark {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background: white;
+            color: var(--p-num);
+            font-family: var(--font-head);
+            font-weight: 800;
+            font-size: 0.95rem;
+        }
+        #snap-medicaid-timeline .p-list-body {
+            flex: 1;
+            min-width: 0;
+        }
+        #snap-medicaid-timeline .p-item-title {
+            font-weight: 600;
+            font-size: 0.95rem;
+            line-height: 1.4;
+        }
+        #snap-medicaid-timeline .p-item-text {
+            margin-top: 3px;
+            font-size: 0.875rem;
+            line-height: 1.45;
+        }
+        #snap-medicaid-timeline .p-item-stat {
+            font-size: 0.9rem;
+        }
+        #snap-medicaid-timeline .p-item-value {
+            font-family: var(--font-head);
+            font-size: 1.9rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+            color: var(--p-num);
+        }
+        #snap-medicaid-timeline .p-inset {
+            margin-top: 14px;
+            padding: 16px 12px 12px;
+            border-radius: 10px;
+            background: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        #snap-medicaid-timeline .p-inset-title {
+            margin: 6px 0 4px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        /* icons: a row of labelled icons */
+        #snap-medicaid-timeline .p-icons {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 18px 8px;
+            margin-top: 18px;
+        }
+        #snap-medicaid-timeline .p-icons-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 9px;
+            color: var(--p-num);
+        }
+        #snap-medicaid-timeline .p-icons-well {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 62px;
+            height: 62px;
+            border-radius: 50%;
+            background: var(--pressed);
+            box-shadow: var(--pressed-edge);
+        }
+        #snap-medicaid-timeline .p-icons-item span {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--ink);
+        }
+        #snap-medicaid-timeline .p-callout {
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+            margin-top: 18px;
+            padding: 12px 14px;
+            border-radius: 10px;
+            background: white;
+            font-size: 0.9rem;
+            line-height: 1.45;
+        }
+        #snap-medicaid-timeline .p-callout .p-icon {
+            color: var(--p-num);
+            margin-top: 1px;
+        }
+
+        /* compare: before -> after boxes */
+        #snap-medicaid-timeline .p-compare {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        #snap-medicaid-timeline .p-compare-box {
+            flex: 1 1 0;
+            padding: 12px 14px;
+            border-radius: 10px;
+            border: 2px solid transparent;
+            background: white;
+        }
+        #snap-medicaid-timeline .p-compare-box.is-now {
+            border-color: var(--p-solid);
+        }
+        #snap-medicaid-timeline .p-compare-label {
+            font-family: var(--font-head);
+            font-size: 0.85rem;
+            font-weight: 800;
+        }
+        #snap-medicaid-timeline .p-compare-value {
+            white-space: nowrap;
+            font-size: 0.85rem;
+        }
+        #snap-medicaid-timeline .p-compare-value strong {
+            font-family: var(--font-head);
+            font-size: 2rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+        }
+        #snap-medicaid-timeline .p-compare-box.is-now :is(.p-compare-label, strong) {
+            color: var(--p-num);
+        }
+        #snap-medicaid-timeline .p-compare-arrow,
+        #snap-medicaid-timeline .p-col-arrow {
+            color: var(--p-num);
+            flex-shrink: 0;
+        }
+
+        /* columns: vertical bars on a shared baseline */
+        #snap-medicaid-timeline .p-columns {
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            gap: 6px;
+        }
+        #snap-medicaid-timeline .p-columns.has-arrow {
+            gap: 22px;
+        }
+        #snap-medicaid-timeline .p-col {
+            flex: 1 1 0;
+            max-width: 64px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        #snap-medicaid-timeline .p-col-value {
+            font-family: var(--font-head);
+            font-weight: 800;
+            font-size: 0.85rem;
+            margin-bottom: 4px;
+            white-space: nowrap;
+        }
+        #snap-medicaid-timeline .has-arrow .p-col-value {
+            font-size: 1.3rem;
+        }
+        #snap-medicaid-timeline .p-col.is-hl .p-col-value {
+            color: var(--p-num);
+        }
+        #snap-medicaid-timeline .p-col-bar {
+            width: 100%;
+            max-width: 46px;
+            border-radius: 4px 4px 0 0;
+            background: var(--p-mid);
+        }
+        #snap-medicaid-timeline .p-col.is-hl .p-col-bar {
+            background: var(--p-solid);
+        }
+        #snap-medicaid-timeline .p-col.is-projected .p-col-bar {
+            background: transparent;
+            border: 1.5px dashed var(--p-solid);
+        }
+        #snap-medicaid-timeline .p-col-label {
+            margin-top: 6px;
+            font-size: 0.75rem;
+            white-space: nowrap;
+        }
+        #snap-medicaid-timeline .p-col .p-icon {
+            margin-top: 3px;
+        }
+
+        /* bars: labelled horizontal bars */
+        #snap-medicaid-timeline .p-bars {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        #snap-medicaid-timeline .p-bar-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 6px;
+            font-size: 0.9rem;
+        }
+        #snap-medicaid-timeline .p-bar-top strong {
+            font-family: var(--font-head);
+            font-size: 1.15rem;
+            font-weight: 800;
+        }
+        #snap-medicaid-timeline .p-bar-track {
+            height: 14px;
+            border-radius: 7px;
+            background: white;
+            overflow: hidden;
+        }
+        #snap-medicaid-timeline .p-bar-fill {
+            height: 100%;
+            border-radius: 7px;
+            background: var(--p-mid);
+        }
+        #snap-medicaid-timeline .p-bar-row.is-highlight .p-bar-fill {
+            background: var(--p-solid);
+        }
+        #snap-medicaid-timeline .p-bar-row.is-highlight .p-bar-top strong {
+            font-size: 1.7rem;
+            letter-spacing: -0.02em;
+            line-height: 1.1;
+            color: var(--p-num);
+        }
+        #snap-medicaid-timeline .p-chip {
+            display: inline-block;
+            margin-top: 8px;
+            padding: 3px 10px;
+            border-radius: 6px;
+            background: var(--p-solid);
+            color: white;
+            font-family: var(--font-head);
+            font-size: 0.8rem;
+            font-weight: 800;
+        }
+        #snap-medicaid-timeline .p-total {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 4px 12px;
+            margin-top: 18px;
+            padding-top: 14px;
+            border-top: 1px solid var(--p-mid);
+            font-size: 0.9rem;
+        }
+        #snap-medicaid-timeline .p-total strong {
+            font-family: var(--font-head);
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: var(--p-num);
+        }
+
+        /* lists: two labelled groups side by side */
+        #snap-medicaid-timeline .p-lists {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+        #snap-medicaid-timeline .p-lists-head {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 8px;
+            font-family: var(--font-head);
+            font-size: 0.95rem;
+            font-weight: 800;
+        }
+        #snap-medicaid-timeline .p-lists-head .p-icon {
+            width: 20px;
+            height: 20px;
+            padding: 3px;
+            border-radius: 50%;
+            stroke-width: 3;
+            color: white;
+            background: var(--p-solid);
+        }
+        #snap-medicaid-timeline .p-lists-group.is-no .p-lists-head .p-icon {
+            background: var(--ink);
+        }
+        #snap-medicaid-timeline .p-lists ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        #snap-medicaid-timeline .p-lists li {
+            padding: 8px 10px;
+            border-radius: 8px;
+            background: white;
+            font-size: 0.85rem;
+            line-height: 1.4;
+        }
+
+        /* Stacked cards container (holds second + third cards) */
+        #snap-medicaid-timeline .stacked-cards {
+            position: absolute;
+            top: 0;
+            right: 0;
+            left: auto;
+            width: var(--col-w);
+            max-width: none;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        #snap-medicaid-timeline .stacked-cards .timeline-card.second-card {
+            position: relative;
+            top: auto;
+            left: auto;
+            right: auto;
+            width: 100%;
+            max-width: 100%;
+            margin: 0;
+        }
+
+        /* The date leads the card, in the track's color; a date that moved
+           keeps its old one beside it, struck out. Status and source below. */
+        #snap-medicaid-timeline .card-when {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            gap: 2px 12px;
+            margin-bottom: 10px;
+        }
+        #snap-medicaid-timeline .card-meta {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px 10px;
+            margin-bottom: 14px;
+        }
+
+        #snap-medicaid-timeline .date {
+            font-family: var(--font-head);
+            font-size: 2.15rem;
+            font-weight: 800;
+            letter-spacing: -0.035em;
+            line-height: 1.1;
+            white-space: nowrap;
+            color: var(--hl-ink);
+        }
+
+        #snap-medicaid-timeline .status-chip {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-family: var(--font-head);
+            font-size: 0.85rem;
+            font-weight: 700;
+            line-height: 1.4;
+            white-space: nowrap;
+        }
+        #snap-medicaid-timeline .status-chip.is-past {
+            padding-left: 2px;
+            padding-right: 2px;
+            color: var(--ink-muted);
+        }
+        #snap-medicaid-timeline .status-chip .p-icon {
+            display: inline-block;
+            margin-right: 4px;
+            vertical-align: -1px;
+            stroke-width: 3;
+        }
+        #snap-medicaid-timeline .status-chip.is-future {
+            border: 1px dashed rgba(47,62,70,0.55);  /* design-lint: allow (copy of the live page) */
+            color: var(--ink);
+        }
+        #snap-medicaid-timeline .status-chip.is-delayed {
+            padding: 5px 14px;
+            background: var(--delay);
+            color: var(--ink);
+            font-size: 0.95rem;
+            font-weight: 800;
+        }
+        #snap-medicaid-timeline .was-date {
+            font-family: var(--font-head);
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--ink-muted);
+            white-space: nowrap;
+        }
+        #snap-medicaid-timeline .was-date s {
+            text-decoration-thickness: 2px;
+        }
+
+        /* Source tag — which law or action drives the change. Neutral brand
+           tones, so they never compete with the track colors. */
+        #snap-medicaid-timeline .source-tag {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-family: var(--font-head);
+            font-size: 0.75rem;
+            font-weight: 700;
+            line-height: 1.4;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+            border: 1px solid transparent;
+            white-space: nowrap;
+        }
+        #snap-medicaid-timeline .source-hr1 { background: rgba(47,62,70,0.07); color: var(--ink); border-color: rgba(47,62,70,0.25); }  /* design-lint: allow (copy of the live page) */
+        #snap-medicaid-timeline .source-usda { background: var(--ash); color: var(--ink); border-color: var(--ash); }
+        #snap-medicaid-timeline .source-state { background: var(--slate); color: #fff; border-color: var(--slate); }  /* design-lint: allow (copy of the live page) */
+
+        #snap-medicaid-timeline .timeline-card h3 {
+            color: var(--ink);
+            margin-bottom: 10px;
+            font-size: 1.4rem;
+            font-weight: 800;
+            letter-spacing: -0.015em;
+        }
+
+        #snap-medicaid-timeline .timeline-card p,
+        #snap-medicaid-timeline .timeline-card .more-detail {
+            color: var(--ink-body);
+            line-height: 1.6;
+        }
+
+        /* Highlighted figures in running text: tinted, not solid blocks */
+        #snap-medicaid-timeline .timeline-card {
+            --hl-ink: var(--medicaid-ink);
+            --hl-bg: var(--medicaid-tint);
+            --hl-rule: var(--accent-medicaid);
+        }
+        #snap-medicaid-timeline .timeline-card.snap-card {
+            --hl-ink: var(--snap-ink);
+            --hl-bg: var(--snap-tint);
+            --hl-rule: var(--accent-snap);
+        }
+        #snap-medicaid-timeline mark.hl {
+            background: none;
+            color: var(--hl-ink);
+            font-weight: 700;
+        }
+
+        /* One change inside a card: heading, then the old rule as a compact
+           grey line and the new one below it, both always visible. */
+        #snap-medicaid-timeline .change {
+            margin-top: 18px;
+        }
+
+        #snap-medicaid-timeline .change-title,
+        #snap-medicaid-timeline .detail-head {
+            font-family: var(--font-body);
+            font-size: 1rem;
+            font-weight: 600;
+            line-height: 1.4;
+            color: var(--ink);
+        }
+
+        #snap-medicaid-timeline .timeline-card .change-note {
+            margin-top: 8px;
+        }
+
+        #snap-medicaid-timeline .change + .change {
+            padding-top: 18px;
+            border-top: 1px solid rgba(47,62,70,0.1);  /* design-lint: allow (copy of the live page) */
+        }
+
+        /* Before is pressed into the card and After stands on top of it, like the
+           pair in the Eligibility Checks panel. What it means follows as plain text. */
+        #snap-medicaid-timeline .before-after {
+            margin-top: 12px;
+        }
+        #snap-medicaid-timeline .before-after > .before-section {
+            padding: 13px 16px 25px;
+            border-radius: 14px;
+            background: var(--sunk);
+            box-shadow: var(--sunk-edge);
+        }
+        #snap-medicaid-timeline .before-after > .after-section {
+            position: relative;
+            margin-top: -13px;
+            padding: 13px 16px 15px;
+            border-radius: 14px;
+            background: var(--card-bg);
+            box-shadow: var(--stood);
+        }
+        #snap-medicaid-timeline .before-after > .takeaway {
+            padding: 16px 16px 0;
+        }
+        #snap-medicaid-timeline :is(.before-section, .after-section) .section-label {
+            display: block;
+            margin: 0 0 2px;
+            font-size: 0.9rem;
+        }
+        #snap-medicaid-timeline .timeline-card .before-after p {
+            font-size: 0.95rem;
+            line-height: 1.55;
+            color: var(--ink);
+        }
+        #snap-medicaid-timeline .timeline-card .before-section p {
+            color: var(--ink-muted);
+        }
+        #snap-medicaid-timeline .section-label {
+            margin-right: 6px;
+            font-family: var(--font-head);
+            font-weight: 800;
+            color: var(--ink);
+        }
+        #snap-medicaid-timeline .after-section .section-label {
+            color: var(--hl-ink);
+        }
+
+        /* Supporting detail that used to sit behind a "More" button */
+        #snap-medicaid-timeline .more-detail {
+            margin-top: 14px;
+            padding-top: 14px;
+            border-top: 1px solid rgba(28,37,46,0.08);  /* design-lint: allow (copy of the live page) */
+            font-size: 0.95em;
+        }
+        #snap-medicaid-timeline .more-detail .detail-head {
+            font-size: 0.95rem;
+        }
+        #snap-medicaid-timeline .more-detail p {
+            margin: 4px 0 12px;
+        }
+        #snap-medicaid-timeline .num-list {
+            list-style: none;
+            counter-reset: n;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        #snap-medicaid-timeline .num-list li {
+            counter-increment: n;
+            position: relative;
+            padding-left: 40px;
+        }
+        #snap-medicaid-timeline .num-list li::before {
+            content: counter(n);
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--hl-bg);
+            color: var(--hl-ink);
+            font-family: var(--font-head);
+            font-weight: 800;
+            font-size: 0.85rem;
+        }
+        #snap-medicaid-timeline .callout {
+            display: block;
+            margin-top: 14px;
+            padding: 11px 14px;
+            border-radius: 8px;
+            background: var(--hl-bg);
+        }
+        #snap-medicaid-timeline .callout-title {
+            display: block;
+            font-weight: 600;
+            font-size: 0.95rem;
+            line-height: 1.4;
+            color: var(--ink);
+        }
+        #snap-medicaid-timeline .callout-source {
+            display: block;
+            margin-top: 5px;
+            font-size: 0.75rem;
+            color: var(--ink-muted);
+        }
+        #snap-medicaid-timeline .timeline-card a {
+            color: inherit;
+            text-decoration: underline;
+            text-underline-offset: 2px;
+        }
+
+        /* Intro above the timeline and sources below it */
+        #snap-medicaid-timeline .timeline-intro {
+            padding-top: 8px;
+            padding-bottom: 20px;
+            text-align: center;
+        }
+        #snap-medicaid-timeline .intro-text {
+            max-width: 680px;
+            margin: 0 auto 14px;
+            font-family: var(--font-head);
+            font-size: 1.2rem;
+            font-weight: 600;
+            line-height: 1.5;
+            letter-spacing: -0.005em;
+            color: var(--ink);
+        }
+        #snap-medicaid-timeline .intro-legend {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 6px 8px;
+            font-size: 0.85rem;
+            line-height: 1.6;
+            color: var(--ink-muted);
+        }
+        #snap-medicaid-timeline .legend-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-left: 6px;
+            white-space: nowrap;
+        }
+        #snap-medicaid-timeline .p-inset .p-columns {
+            gap: 28px;
+        }
+
+        /* "Today", on the active rail */
+        #snap-medicaid-timeline .today-marker {
+            display: none;
+            position: relative;
+            z-index: 12;
+            order: -1; /* after the year marker, before the event */
+            --now: var(--accent-medicaid); /* the year markers are dark, so today takes the track's color */
+            align-self: stretch;
+            margin-bottom: 22px;
+            text-align: center;
+        }
+        #snap-medicaid-timeline .today-marker::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 50%;
+            border-top: 1px solid var(--now);
+            opacity: 0.45;
+            z-index: -1;
+        }
+        #snap-medicaid-timeline .timeline-container:not(.snap-active) .today-marker.for-med,
+        #snap-medicaid-timeline .timeline-container.snap-active .today-marker.for-snap {
+            display: block;
+        }
+        #snap-medicaid-timeline .today-marker.for-snap {
+            --now: var(--accent-snap);
+        }
+        #snap-medicaid-timeline .today-marker.before-year {
+            order: -3; /* the next event is in a later year than today */
+        }
+        #snap-medicaid-timeline .today-marker span {
+            display: inline-block;
+            padding: 4px 14px;
+            background: var(--bg);
+            color: var(--now);
+            font-family: var(--font-head);
+            font-size: 1rem;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        #snap-medicaid-timeline .timeline-sources {
+            padding-top: 8px;
+            padding-bottom: 12px;
+            border-top: 1px solid rgba(47,62,70,0.12);  /* design-lint: allow (copy of the live page) */
+            font-size: 0.85rem;
+            color: var(--ink-muted);
+        }
+        #snap-medicaid-timeline .timeline-sources h2 {
+            margin: 18px 0 8px;
+            font-size: 0.8rem;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--ink);
+        }
+        #snap-medicaid-timeline .timeline-sources ul {
+            padding-left: 18px;
+            line-height: 1.6;
+        }
+        #snap-medicaid-timeline .timeline-sources a {
+            color: var(--ink);
+            text-underline-offset: 2px;
+        }
+        #snap-medicaid-timeline .sources-updated {
+            margin-top: 10px;
+            font-size: 0.8rem;
+        }
+
+        /* Total Cost: the active track's box is filled, the other outlined
+           (it used to fade to ~2:1 contrast). Clicking either switches tracks. */
+        #snap-medicaid-timeline .total-cost-medicaid,
+        #snap-medicaid-timeline .total-cost-snap {
+            --box: var(--accent-medicaid);
+            --box-ink: var(--medicaid-ink);
+            padding: 22px 28px 24px;
+            border: 2px solid var(--box);
+            border-radius: 16px;
+            background: white;
+            color: var(--box-ink);
+            cursor: pointer;
+            transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+        }
+        #snap-medicaid-timeline .total-cost-snap {
+            --box: var(--accent-snap);
+            --box-ink: var(--snap-ink);
+        }
+        #snap-medicaid-timeline .timeline-container:not(.snap-active) .total-cost-medicaid,
+        #snap-medicaid-timeline .timeline-container.snap-active .total-cost-snap {
+            background: var(--box);
+            color: white;
+        }
+        #snap-medicaid-timeline .total-cost-medicaid:hover,
+        #snap-medicaid-timeline .total-cost-snap:hover {
+            transform: translateY(-2px);
+        }
+        #snap-medicaid-timeline .total-cost-label {
+            margin-bottom: 4px;
+            font-family: var(--font-head);
+            font-size: 1.05rem;
+            font-weight: 800;
+        }
+        #snap-medicaid-timeline .total-cost-amount {
+            font-family: var(--font-head);
+            font-size: clamp(1.9rem, 4.2vw, 2.6rem);
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            line-height: 1.1;
+            white-space: nowrap;
+        }
+        #snap-medicaid-timeline .total-cost-sub {
+            margin-top: 8px;
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        /* A card and its details side by side. The shorter of the two waits under the
+           header while the longer one scrolls by, so neither column runs empty.
+           --stick: where it waits (setStick); a side taller than the screen waits
+           once its end is in view. */
+        @media (min-width: 741px) {
+            #snap-medicaid-timeline .track-group[data-detail] {
+                grid-template-columns: var(--col-w) var(--col-w);
+                justify-content: space-between;
+                align-items: start;
+            }
+            #snap-medicaid-timeline .timeline-container:not(.snap-active) .track-group[data-detail]:not(.shared-date-snap),
+            #snap-medicaid-timeline .timeline-container.snap-active .track-group[data-detail]:not(.shared-date-med) {
+                display: grid;
+            }
+            #snap-medicaid-timeline .track-group[data-detail] > .timeline-card:not(.second-card) {
+                position: sticky;
+                top: var(--stick, 80px);
+                grid-column: 1;
+                width: 100%;
+            }
+            #snap-medicaid-timeline .track-group[data-detail]:not(.has-spill) > :is(.stacked-cards, .second-card) {
+                position: sticky;
+                top: var(--stick, 80px);
+                right: auto;
+                grid-column: 2;
+                width: 100%;
+            }
+        }
+        /* Events with no detail panel: on desktop the card takes the full width
+           (the rail runs behind it, the dot pins its top edge) and its
+           changes flow in two columns to keep lines a readable length. */
+        @media (min-width: 741px) {
+            #snap-medicaid-timeline .track-group.is-wide > .timeline-card {
+                z-index: 2;
+                width: 100%;
+                max-width: none;
+                margin-top: 24px;
+                --card-x: 36px;
+                padding: 0 36px 30px;
+            }
+            #snap-medicaid-timeline .track-group.is-wide::before {
+                display: none;
+            }
+            #snap-medicaid-timeline .track-group.is-wide {
+                padding-top: calc(var(--mark-size) * .82);
+            }
+            #snap-medicaid-timeline .track-group.is-wide > .line-mark {
+                top: calc(var(--mark-size) * .42);
+            }
+            #snap-medicaid-timeline .track-group.is-wide > .timeline-card > p,
+            #snap-medicaid-timeline .track-group.is-wide .card-meta + h3 {
+                max-width: 68ch;
+            }
+            #snap-medicaid-timeline .track-group.is-wide .changes {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 0 36px;
+            }
+            #snap-medicaid-timeline .track-group.is-wide .change + .change {
+                padding-top: 0;
+                border-top: none;
+            }
+            #snap-medicaid-timeline .track-group.is-wide .change:nth-child(n+3) {
+                padding-top: 18px;
+                border-top: 1px solid rgba(47,62,70,0.1);  /* design-lint: allow (copy of the live page) */
+            }
+            #snap-medicaid-timeline .track-group.is-wide .more-detail {
+                columns: 2;
+                column-gap: 36px;
+            }
+            #snap-medicaid-timeline .track-group.is-wide .more-detail .detail-head {
+                break-after: avoid;
+            }
+            #snap-medicaid-timeline .track-group.is-wide .more-detail p {
+                break-inside: avoid;
+            }
+        }
+
+        /* =================== Mobile =================== */
+        /* Deep side panels, white words */
+        #snap-medicaid-timeline .timeline-card.second-card,
+        #snap-medicaid-timeline .timeline-card.second-card.snap-card,
+        #snap-medicaid-timeline .timeline-card.second-card.panel-stat {
+            --p-num: white;
+            --p-mid: var(--on-deep-mid);
+            --p-solid: white;
+            border-radius: var(--card-r);
+            background: var(--panel-medicaid);
+            color: white;
+            box-shadow: var(--panel-edge), var(--panel-medicaid-shadow);
+        }
+        #snap-medicaid-timeline .timeline-card.second-card.snap-card,
+        #snap-medicaid-timeline .timeline-card.second-card.snap-card.panel-stat {
+            background: var(--panel-snap);
+            box-shadow: var(--panel-edge), var(--panel-snap-shadow);
+        }
+        #snap-medicaid-timeline .second-card :is(.p-list-mark, .p-inset, .p-callout, .p-compare-box, .p-bar-track, .p-lists li) {
+            background: var(--on-deep-fill);
+            color: white;
+        }
+        /* Small boxes are pressed into the panel; the "after" box stands out of it */
+        #snap-medicaid-timeline .second-card :is(.p-list-mark, .p-inset, .p-callout, .p-compare-box, .p-lists li) {
+            border-radius: 14px;
+            background: var(--pressed);
+            box-shadow: var(--pressed-edge);
+        }
+        #snap-medicaid-timeline .second-card .p-compare-box.is-now {
+            transform: translateY(-3px);
+            box-shadow: var(--popped);
+            background: white;
+            color: var(--deep-medicaid);
+        }
+        #snap-medicaid-timeline .second-card.snap-card .p-compare-box.is-now {
+            color: var(--deep-snap);
+        }
+        #snap-medicaid-timeline .second-card .p-compare-box.is-now :is(.p-compare-label, strong) {
+            color: inherit;
+        }
+        #snap-medicaid-timeline .second-card .p-icons-item span {
+            color: white;
+        }
+        #snap-medicaid-timeline .second-card :is(.p-chip, .p-lists-head .p-icon) {
+            background: white;
+            color: var(--deep-snap);
+        }
+        #snap-medicaid-timeline .second-card .p-lists-group.is-no .p-lists-head .p-icon {
+            background: var(--on-deep-mid);
+            color: white;
+        }
+
+        /* =================== Raised cards =================== */
+        /* One shape for both programs: the date in a colored band, the words on white */
+        #snap-medicaid-timeline .timeline-card:not(.second-card) {
+            overflow: hidden;
+            padding-top: 0;
+            padding-bottom: 30px;
+            border: 0;
+            border-radius: var(--card-r);
+            background: var(--card-face);
+            box-shadow: var(--card-shadow);
+        }
+        #snap-medicaid-timeline .timeline-card:not(.second-card) > .card-when {
+            position: relative;
+            margin: 0 calc(var(--card-x) * -1) 18px;
+            padding: 20px 64px 17px var(--card-x); /* room for .card-link */
+            background: var(--band-ahead);
+            box-shadow: var(--band-edge);
+            isolation: isolate;
+        }
+        /* Pale until the line reaches the date; then the color runs in from the line */
+        #snap-medicaid-timeline .timeline-card:not(.second-card) > .card-when::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            background: var(--band-medicaid);
+            box-shadow: var(--band-edge);
+            clip-path: inset(0 0 0 100%);
+            transition: clip-path 0.6s cubic-bezier(.3,.7,.2,1);
+        }
+        #snap-medicaid-timeline .snap-card:not(.second-card) > .card-when::before {
+            background: var(--band-snap);
+        }
+        #snap-medicaid-timeline .is-wide > .timeline-card > .card-when::before {
+            clip-path: inset(0 50%);
+        }
+        #snap-medicaid-timeline .is-reached > .timeline-card:not(.second-card) > .card-when::before {
+            clip-path: inset(0);
+        }
+        #snap-medicaid-timeline .timeline-card:not(.second-card) > .card-when :is(.date, .was-date) {
+            color: var(--ink);
+            transition: color 0.3s ease 0.12s;
+        }
+        #snap-medicaid-timeline .is-reached > .timeline-card:not(.second-card) > .card-when :is(.date, .was-date) {
+            color: white;
+        }
+        #snap-medicaid-timeline .track-group:not(.is-reached)::before {
+            background: var(--tie-ahead);
+        }
+        /* Copies a link to this card */
+        #snap-medicaid-timeline .card-link {
+            position: absolute;
+            top: calc(var(--tie-y) - 22px);
+            right: 10px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            height: 44px;
+            padding: 0;
+            border: 0;
+            background: none;
+            cursor: pointer;
+            color: var(--ink);
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+        #snap-medicaid-timeline .is-reached .card-link {
+            color: white;
+        }
+        #snap-medicaid-timeline .card-link:focus-visible {
+            outline-color: currentColor;
+            outline-offset: -2px;
+            border-radius: 999px;
+        }
+        #snap-medicaid-timeline .card-link svg {
+            box-sizing: content-box;
+            margin: 0 4px;
+            padding: 9px;
+            border-radius: 50%;
+            transition: background 0.2s ease;
+        }
+        #snap-medicaid-timeline .is-reached .card-link svg {
+            background: var(--pressed);
+            box-shadow: var(--pressed-edge);
+        }
+        #snap-medicaid-timeline .card-link:hover svg {
+            background: var(--on-deep-fill);
+        }
+        #snap-medicaid-timeline .card-when.is-copied .was-date {
+            visibility: hidden; /* "Copied" takes its place for a moment */
+        }
+        #snap-medicaid-timeline .medicaid-card:not(.second-card) > h3 {
+            margin-bottom: 16px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid var(--rule);
+        }
+        #snap-medicaid-timeline .snap-card:not(.second-card) > .card-meta {
+            margin-bottom: 18px;
+        }
+        #snap-medicaid-timeline .snap-card:not(.second-card) > .more-detail {
+            border-top: 1px solid var(--rule);
+        }
+        /* The two cost boxes match: the chosen program in color, the other in white */
+        #snap-medicaid-timeline :is(.total-cost-medicaid, .total-cost-snap) {
+            border: 0;
+            border-radius: var(--card-r);
+            background: var(--card-face);
+            box-shadow: inset 0 0 0 2px var(--box), var(--card-shadow);
+        }
+        #snap-medicaid-timeline .timeline-container:not(.snap-active) .total-cost-medicaid {
+            background: var(--panel-medicaid);
+            box-shadow: var(--panel-edge), var(--panel-medicaid-shadow);
+        }
+        #snap-medicaid-timeline .timeline-container.snap-active .total-cost-snap {
+            background: var(--panel-snap);
+            box-shadow: var(--panel-edge), var(--panel-snap-shadow);
+        }
+
+        /* =================== People =================== */
+        /* Panels that count people show them, one small figure per 100: solid for
+           the count or its low estimate, faded for the rest of a range */
+        #snap-medicaid-timeline .p-scale {
+            font-size: 0.95rem;
+            font-weight: 500;
+            line-height: 1.2;
+        }
+        #snap-medicaid-timeline .second-card > .p-scale {
+            margin-top: 18px;
+        }
+        #snap-medicaid-timeline .p-people svg {
+            display: block;
+            width: calc(100% * var(--cols) / var(--full)); /* a figure is one size in every panel */
+            max-width: calc(var(--cols) * 17px);
+            height: auto;
+            margin: 14px 0 6px;
+            fill: currentColor;
+        }
+        #snap-medicaid-timeline .p-people .rest {
+            opacity: .3;
+        }
+        #snap-medicaid-timeline .p-people .is-narrow {
+            display: none;
+        }
+        #snap-medicaid-timeline .p-list li.p-list-people {
+            display: block;
+        }
+        /* July 2027: the panel outgrows its column and runs under the card */
+        #snap-medicaid-timeline .has-spill {
+            z-index: 2;
+        }
+        #snap-medicaid-timeline .has-spill .stacked-cards {
+            gap: 0;
+            min-height: 100%;
+            border-radius: var(--card-r) var(--card-r) 0 0;
+            box-shadow: var(--panel-medicaid-shadow);
+        }
+        #snap-medicaid-timeline .has-spill .timeline-card.second-card {
+            background: var(--deep-medicaid);
+            box-shadow: none;
+        }
+        #snap-medicaid-timeline .has-spill .timeline-card.second-card:first-child {
+            background: var(--spill-top);
+            box-shadow: inset 0 1px 0 var(--on-deep-mid);
+            border-radius: var(--card-r) var(--card-r) 0 0;
+            padding-bottom: 22px;
+        }
+        #snap-medicaid-timeline .has-spill .timeline-card.second-card:last-child {
+            flex: 1;
+            border-radius: 0;
+            padding-top: 22px;
+            padding-bottom: 10px;
+        }
+        #snap-medicaid-timeline .has-spill .second-card:last-child::before {
+            content: '';
+            position: absolute;
+            left: 28px;
+            right: 28px;
+            top: 0;
+            height: 1px;
+            background: var(--on-deep-mid);
+        }
+        #snap-medicaid-timeline .has-spill .second-card:last-child::after { /* the inside corner */
+            content: '';
+            position: absolute;
+            left: -16px;
+            bottom: 0;
+            width: 16px;
+            height: 16px;
+            background: radial-gradient(circle at 0 0, transparent 15.5px, var(--deep-medicaid) 16px);
+        }
+        #snap-medicaid-timeline .people-spill {
+            position: relative;
+            z-index: 3;
+            margin-top: -1px;
+            padding: 26px 28px 18px;
+            border-radius: var(--card-r) 0 var(--card-r) var(--card-r);
+            background: var(--spill-end);
+            box-shadow: 0 38px 60px -14px rgba(90,25,18,.42), 0 18px 22px -12px rgba(90,25,18,.30);  /* design-lint: allow */
+            color: white;
+            opacity: 0.2;
+            transition: opacity 0.5s ease 0.08s;
+        }
+        #snap-medicaid-timeline .people-spill.visible {
+            opacity: 1;
+        }
+        #snap-medicaid-timeline .people-spill .p-people svg {
+            max-width: none;
+            margin: 0;
+        }
+        #snap-medicaid-timeline .spill-marks {
+            position: relative;
+            height: 40px;
+            margin-top: 10px;
+        }
+        #snap-medicaid-timeline .spill-marks .p-scale {
+            position: absolute;
+            left: 0;
+            top: 13px;
+        }
+        #snap-medicaid-timeline .spill-marks strong {
+            position: absolute;
+            right: calc(100% - var(--at));
+            top: 0;
+            height: 34px;
+            padding: 9px 11px 0 0;
+            border-right: 3px solid white;
+            font-family: var(--font-head);
+            font-size: 1.6rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            line-height: 1;
+        }
+
+        /* =================== Objects =================== */
+        /* One shape pressed into each cost box: a stethoscope, a bag of groceries */
+        #snap-medicaid-timeline :is(.total-cost-medicaid, .total-cost-snap) {
+            position: relative;
+        }
+        #snap-medicaid-timeline .total-cost-object {
+            position: absolute;
+            right: 24px;
+            top: 50%;
+            width: 112px;
+            height: auto;
+            transform: translateY(-50%);
+            color: #EACFCA;  /* design-lint: allow */
+        }
+        #snap-medicaid-timeline .total-cost-snap .total-cost-object {
+            color: #C9D6D0;  /* design-lint: allow */
+        }
+        #snap-medicaid-timeline .timeline-container:not(.snap-active) .total-cost-medicaid .total-cost-object {
+            color: #7C241A;  /* design-lint: allow */
+        }
+        #snap-medicaid-timeline .timeline-container.snap-active .total-cost-snap .total-cost-object {
+            color: #27443B;  /* design-lint: allow */
+        }
+        #snap-medicaid-timeline .total-cost-sub {
+            max-width: 66%;
+        }
+        /* Beside the figure where there is room; under it, smaller, where there is not */
+        @media (min-width: 741px) and (max-width: 1240px) {
+            #snap-medicaid-timeline .total-cost-object {
+                right: 20px;
+                top: auto;
+                bottom: 12px;
+                width: 56px;
+                transform: none;
+            }
+        }
+        @media (max-width: 740px) {
+            #snap-medicaid-timeline .total-cost-object {
+                right: 20px;
+                width: 84px;
+            }
+        }
+        @media (max-width: 374px) {
+            #snap-medicaid-timeline .total-cost-object {
+                right: 14px;
+                top: auto;
+                bottom: 8px;
+                width: 48px;
+                transform: none;
+            }
+        }
+
+        /* Tablets and half-width windows: two sides, with a slimmer line and
+           the full width of the screen */
+        @media (min-width: 741px) and (max-width: 920px) {
+            #snap-medicaid-timeline {
+                --col-w: 44%;
+                --strip-w: 73px;
+                --mark-size: 94px;
+                --card-x: 20px;
+                width: 100vw;
+                max-width: 100vw;
+                margin-left: calc(50% - 50vw);
+                margin-right: calc(50% - 50vw);
+                border-radius: 0;
+            }
+            #snap-medicaid-timeline .timeline-card {
+                padding-left: 20px;
+                padding-right: 20px;
+            }
+            #snap-medicaid-timeline .timeline-card.second-card {
+                padding: 22px 20px 24px;
+            }
+            #snap-medicaid-timeline .second-card .p-people .is-wide-set {
+                display: none;
+            }
+            #snap-medicaid-timeline .second-card .p-people .is-narrow {
+                display: block;
+            }
+            #snap-medicaid-timeline .people-spill {
+                padding-left: 20px;
+                padding-right: 20px;
+            }
+            #snap-medicaid-timeline .date {
+                font-size: 1.85rem;
+            }
+            #snap-medicaid-timeline .panel-stat .p-value {
+                font-size: 2.1rem;
+            }
+            #snap-medicaid-timeline .p-compare {
+                gap: 8px;
+            }
+            #snap-medicaid-timeline .p-compare-box {
+                padding: 10px 12px;
+            }
+            #snap-medicaid-timeline .p-compare-value span:first-child {
+                display: block;
+            }
+            #snap-medicaid-timeline .p-lists {
+                grid-template-columns: 1fr;
+            }
+            #snap-medicaid-timeline .year-marker {
+                width: 70px;
+                font-size: 1.25rem;
+            }
+        }
+        @media (max-width: 740px) {
+            /* Break out of Squarespace's mobile page padding to the full
+               screen width: that padding plus two rails left cards 210px wide. */
+            #snap-medicaid-timeline {
+                --gutter: 12px;
+                --card-inset: 0px;
+                --strip-w: 66px;
+                --mark-size: 85px;
+                --card-r: 18px;
+                --card-x: 18px;
+                width: 100vw;
+                max-width: 100vw;
+                margin-left: calc(50% - 50vw);
+                margin-right: calc(50% - 50vw);
+            }
+
+            /* Header: switch + current date, and the date strip under them */
+            #snap-medicaid-timeline .timeline-header {
+                padding: 8px 0;
+            }
+            #snap-medicaid-timeline .mini-timeline-rows {
+                flex-wrap: wrap;
+                justify-content: space-between;
+                gap: 6px 0;
+            }
+            #snap-medicaid-timeline .date-strip {
+                order: 3;
+                flex: 0 0 calc(100% + 16px); /* arrows out to the cards' edges */
+                margin: 0 -8px -6px;
+            }
+            #snap-medicaid-timeline .strip-step {
+                width: 44px;
+                height: 44px;
+                margin-top: -8px;
+            }
+            #snap-medicaid-timeline .toggle-btn {
+                min-height: 44px;
+                font-size: 0.9rem;
+            }
+            #snap-medicaid-timeline .now-picker {
+                position: static; /* the menu spans the screen */
+                margin-left: auto;
+            }
+            #snap-medicaid-timeline .now-chip {
+                min-height: 44px;
+            }
+            #snap-medicaid-timeline .date-menu {
+                right: 12px;
+                left: 12px;
+                width: auto;
+            }
+            #snap-medicaid-timeline .date-menu button {
+                grid-template-columns: 96px 1fr;
+            }
+            #snap-medicaid-timeline .date-menu small {
+                grid-column: 2;
+            }
+
+            #snap-medicaid-timeline .timeline-container {
+                padding-top: 0;
+                padding-bottom: 48px;
+            }
+
+            /* Cost boxes: one above the other */
+            #snap-medicaid-timeline .total-costs {
+                grid-template-columns: 1fr;
+                gap: 10px;
+                margin-bottom: 28px;
+                padding-top: 16px;
+            }
+            #snap-medicaid-timeline .total-cost-medicaid,
+            #snap-medicaid-timeline .total-cost-snap {
+                padding: 14px 18px 16px;
+            }
+            #snap-medicaid-timeline .total-cost-sub {
+                margin-top: 4px;
+                font-size: 0.9rem;
+            }
+
+            #snap-medicaid-timeline #timeline-items {
+                gap: 76px;
+            }
+            #snap-medicaid-timeline .timeline-item {
+                min-height: 0;
+            }
+
+            /* The line stays in the middle; cards take the full width over it, and
+               it shows between them. Each mark sits in the gap above its card. */
+            #snap-medicaid-timeline .track-group::before {
+                display: none;
+            }
+            #snap-medicaid-timeline .track-group {
+                padding-top: var(--mark-size);
+            }
+            #snap-medicaid-timeline .line-mark {
+                top: calc(var(--mark-size) * .46);
+            }
+            #snap-medicaid-timeline .year-marker {
+                width: 80px;
+                margin-bottom: 16px;
+                padding: 5px 0;
+                font-size: 1.35rem;
+            }
+            #snap-medicaid-timeline .timeline-card {
+                width: calc(100% - var(--card-inset));
+                max-width: none;
+                margin-left: var(--card-inset);
+                padding: 16px var(--card-x);
+                font-size: 0.95rem;
+            }
+            #snap-medicaid-timeline .date {
+                font-size: 1.85rem;
+            }
+            #snap-medicaid-timeline .was-date {
+                font-size: 0.95rem;
+            }
+            #snap-medicaid-timeline .card-meta {
+                gap: 6px;
+            }
+            #snap-medicaid-timeline .status-chip.is-delayed {
+                padding: 4px 12px;
+                font-size: 0.85rem;
+            }
+            #snap-medicaid-timeline .timeline-card h3 {
+                font-size: 1.3rem;
+            }
+
+            /* Panels line up with the cards (the stacked pair used to run
+               across the rail) */
+            #snap-medicaid-timeline .timeline-card.second-card,
+            #snap-medicaid-timeline .stacked-cards {
+                position: relative;
+                top: auto;
+                right: auto;
+                left: auto;
+                width: calc(100% - var(--card-inset));
+                max-width: none;
+                margin-left: var(--card-inset);
+                margin-right: 0;
+                margin-top: 16px;
+            }
+            #snap-medicaid-timeline .timeline-card.second-card {
+                padding: 20px 16px;
+                font-size: 0.9rem;
+                min-height: 0;
+            }
+            #snap-medicaid-timeline .stacked-cards .timeline-card.second-card {
+                width: 100%;
+                margin: 0;
+            }
+
+            /* Raised cards and people */
+            #snap-medicaid-timeline .timeline-card:not(.second-card) {
+                padding-top: 0;
+                padding-bottom: 24px;
+            }
+            #snap-medicaid-timeline .timeline-card:not(.second-card) > .card-when {
+                margin-bottom: 14px;
+                padding-top: 15px;
+                padding-bottom: 13px;
+            }
+            #snap-medicaid-timeline .has-spill .second-card:last-child::after {
+                display: none;
+            }
+            #snap-medicaid-timeline .people-spill {
+                width: calc(100% - var(--card-inset));
+                margin-left: var(--card-inset);
+                padding: 14px 18px 16px;
+                border-radius: 0 0 var(--card-r) var(--card-r);
+            }
+            /* Panels */
+            #snap-medicaid-timeline .timeline-card.second-card {
+                padding: 20px 18px 22px;
+            }
+            #snap-medicaid-timeline .p-value {
+                font-size: 2rem;
+            }
+            #snap-medicaid-timeline .panel-stat .p-value {
+                font-size: clamp(1.75rem, 9.4vw, 3rem); /* "19,000–38,000" on one line */
+            }
+            #snap-medicaid-timeline .p-lists {
+                grid-template-columns: 1fr;
+            }
+            #snap-medicaid-timeline .p-lists li {
+                font-size: 0.875rem;
+            }
+            #snap-medicaid-timeline .p-compare {
+                gap: 8px;
+            }
+            #snap-medicaid-timeline .p-compare-box {
+                padding: 10px 12px;
+            }
+            #snap-medicaid-timeline .p-compare-value span:first-child {
+                display: block; /* "Every" over "12 mo", so the pair stays side by side */
+            }
+            #snap-medicaid-timeline .p-columns {
+                gap: 4px;
+            }
+            #snap-medicaid-timeline .p-columns:not(.has-arrow) .p-col-value {
+                font-size: 0.75rem;
+            }
+            #snap-medicaid-timeline .today-marker {
+                margin-bottom: 16px;
+            }
+            #snap-medicaid-timeline {
+                border-radius: 0;
+                padding-top: 20px;
+            }
+            #snap-medicaid-timeline .timeline-intro {
+                text-align: left;
+            }
+            #snap-medicaid-timeline .intro-text {
+                font-size: 1.05rem;
+                margin-left: 0;
+            }
+            #snap-medicaid-timeline .intro-legend {
+                justify-content: flex-start;
+            }
+            #snap-medicaid-timeline .legend-item {
+                margin-left: 0;
+            }
+        }
+
+        /* Phones: the range's two marks don't fit under a narrow crowd */
+        @media (max-width: 559px) {
+            #snap-medicaid-timeline .p-people .is-wide-set {
+                display: none;
+            }
+            #snap-medicaid-timeline .p-people .is-narrow {
+                display: block;
+            }
+            #snap-medicaid-timeline .spill-marks {
+                height: 26px;
+            }
+            #snap-medicaid-timeline .spill-marks strong {
+                display: none;
+            }
+        }
+        /* Very narrow phones: a slimmer line, so the panels keep their room */
+        @media (max-width: 360px) {
+            #snap-medicaid-timeline .mini-dot[data-year]::before {
+                content: attr(data-short);
+            }
+            #snap-medicaid-timeline .toggle-btn {
+                padding: 0 14px;
+            }
+            #snap-medicaid-timeline .now-chip {
+                gap: 6px;
+                padding: 0 11px;
+            }
+            #snap-medicaid-timeline .panel-stat .p-value {
+                font-size: 1.65rem;
+            }
+            #snap-medicaid-timeline .p-columns:not(.has-arrow) {
+                gap: 2px;
+            }
+            #snap-medicaid-timeline .p-columns:not(.has-arrow) .p-col-value {
+                font-size: 0.65rem;
+            }
+        }
+    </style>
+
+    <div class="timeline-intro container">
+        <p class="intro-text">Federal cuts to Medicaid and SNAP are arriving in stages, not all at once. Most come from H.R. 1, signed July 4, 2025. This timeline follows each change as it reaches Hawai&#699;i and the people it affects, including the dates that have been delayed.</p>
+        <p class="intro-legend">
+            <span>What drives each change:</span>
+            <span class="legend-item"><span class="source-tag source-hr1">H.R. 1</span> federal law</span>
+            <span class="legend-item"><span class="source-tag source-usda">USDA</span> agency rule</span>
+            <span class="legend-item"><span class="source-tag source-state">State waiver</span> Hawai&#699;i&#8217;s own request</span>
+        </p>
+    </div>
+
+    <div class="timeline-header">
+        <div class="container">
+            <div class="mini-timeline-rows">
+                <div class="track-switch" role="group" aria-label="Program">
+                    <button type="button" class="toggle-btn active" id="btn-medicaid" aria-pressed="true">Medicaid</button>
+                    <button type="button" class="toggle-btn" id="btn-snap" aria-pressed="false">SNAP</button>
+                </div>
+                <div class="date-strip">
+                    <button type="button" class="strip-step" id="step-back" aria-label="Previous date"><svg width="14" height="14" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2L4 6l4 4"/></svg></button>
+                    <div class="mini-dots-group" id="mini-dots-med" role="group" aria-label="Medicaid dates"></div>
+                    <div class="mini-dots-group" id="mini-dots-snap" role="group" aria-label="SNAP dates"></div>
+                    <button type="button" class="strip-step" id="step-on" aria-label="Next date"><svg width="14" height="14" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 2l4 4-4 4"/></svg></button>
+                </div>
+                <div class="now-picker">
+                    <button type="button" class="now-chip" id="now-chip" aria-expanded="false" aria-controls="date-menu"><span id="now-date"></span><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button>
+                    <ul class="date-menu" id="date-menu" aria-label="Dates" hidden></ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="timeline-container" id="timeline-container">
+        <div class="rail" id="rail" aria-hidden="true"><div class="rail-fill"></div></div>
+        <div class="total-costs">
+            <div class="total-cost-medicaid" onclick="setActiveTimeline('medicaid')">
+                <div class="total-cost-label">Medicaid</div>
+                <div class="total-cost-amount">$293M–$488M</div>
+                <div class="total-cost-sub">average yearly federal loss</div>
+                <svg class="total-cost-object" viewBox="0 0 120 128" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><filter id="cost-pressed" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB"><feOffset in="SourceAlpha" dy="2.2" result="o"/><feGaussianBlur in="o" stdDeviation="1.7" result="b"/><feComposite in="SourceAlpha" in2="b" operator="out" result="inner"/><feFlood flood-color="black" flood-opacity=".62"/><feComposite in2="inner" operator="in" result="shade"/><feOffset in="SourceAlpha" dy="1.3" result="low"/><feComposite in="low" in2="SourceAlpha" operator="out" result="rim"/><feFlood flood-color="white" flood-opacity=".42"/><feComposite in2="rim" operator="in" result="lip"/><feMerge><feMergeNode in="lip"/><feMergeNode in="SourceGraphic"/><feMergeNode in="shade"/></feMerge></filter><g filter="url(#cost-pressed)"><path d="M30 12C17 14 14 28 17 42C20 59 31 69 45 69C59 69 70 59 73 42C76 28 73 14 60 12M45 69V89C45 108 58 117 73 117C90 117 99 105 99 90V74"/><path stroke-width="12" d="M29 12h3M58 12h3"/><circle cx="99" cy="61" r="15.5" fill="currentColor" stroke="none"/></g></svg>
+            </div>
+            <div class="total-cost-snap" onclick="setActiveTimeline('snap')">
+                <div class="total-cost-label">SNAP</div>
+                <div class="total-cost-amount">$15M a year</div>
+                <div class="total-cost-sub">cost to Hawai&#699;i now, up to $119M from Oct&nbsp;2029</div>
+                <svg class="total-cost-object" viewBox="0 0 120 128" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><g filter="url(#cost-pressed)"><g fill="currentColor" stroke="none"><path d="M21 58H99L94.500 115a5.500 5.500 0 0 1-5.500 5H31a5.500 5.500 0 0 1-5.500-5Z"/><path d="M27 53V31L34 20H52L59 31V53ZM34 16V9H52V16Z"/><path d="M65 53L74 15a9.500 9.500 0 0 1 18.500 4.500L85 53Z"/></g></g></svg>
+            </div>
+        </div>
+        <div class="timeline-track">
+            <div class="container" id="timeline-items">
+                <!-- Injected by JS -->
+            </div>
+        </div>
+    </div>
+
+    <footer class="timeline-sources container">
+        <h2>Sources</h2>
+        <ul>
+            <li><a href="https://www.congress.gov/bill/119th-congress/house-bill/1" target="_blank" rel="noopener">H.R. 1, One Big Beautiful Bill Act</a> (Public Law 119-21)</li>
+            <li><a href="https://fna-bwbufwdzbabpezgc.z01.azurefd.us/sites/default/files/resource-files/snap-qcfy25-per.pdf" target="_blank" rel="noopener">USDA Food and Nutrition Service, SNAP payment error rates, FY 2025</a></li>
+            <li><a href="https://www.congress.gov/bill/119th-congress/house-bill/11270" target="_blank" rel="noopener">H.R. 11270, Farm, Food, and National Security Act of 2026</a> (signed December 23, 2026) and <a href="https://www.congress.gov/crs-product/IN12723" target="_blank" rel="noopener">Congressional Research Service, delay of states sharing SNAP benefit costs</a></li>
+            <li><a href="https://humanservices.hawaii.gov/bessd/snap/" target="_blank" rel="noopener">Hawai&#699;i Department of Human Services, SNAP participation and benefits issued</a>: $695 million in state fiscal year 2025 (July 2024&#8211;June 2025)</li>
+            <li>Hawai&#699;i Department of Human Services: SNAP maximum monthly allotments through FFY26 and FFY28 projection; <a href="https://www.fna.usda.gov/snap/allotment/cola" target="_blank" rel="noopener">USDA, FY 2027 allotments</a></li>
+            <li><a href="https://www.fna.usda.gov/snap/waivers/foodrestriction/hawaii" target="_blank" rel="noopener">USDA, Hawai&#699;i SNAP food restriction waiver</a>: approval and new start date</li>
+            <li>Food Research &amp; Action Center (FRAC): what SNAP could buy under the soda waiver</li>
+            <li><a href="https://www.kff.org/medicaid/allocating-cbos-estimates-of-federal-medicaid-spending-reductions-across-the-states-enacted-reconciliation-package/" target="_blank" rel="noopener">KFF, Allocating CBO&#8217;s Estimates of Federal Medicaid Spending Reductions Across the States: Enacted Reconciliation Package</a> (July 23, 2025): $3.9 billion in federal Medicaid funding to Hawai&#699;i over 2025&#8211;2034, plus or minus 25 percent</li>
+            <li><a href="https://data.capitol.hawaii.gov/sessions/session2026/testimony/Info_Testimony_HHS-CPN_12-19-25_DHS.pdf" target="_blank" rel="noopener">Hawai&#699;i Department of Human Services, briefing to the Senate Health and Human Services and Commerce and Consumer Protection committees</a> (December 19, 2025): Medicaid coverage-loss estimates and provider tax</li>
+            <li><a href="https://www.staradvertiser.com/2026/11/17/hawaii-news/new-med-quest-work-requirements-delayed/" target="_blank" rel="noopener">Honolulu Star-Advertiser, Med-QUEST work requirements delay</a> (November 17, 2026) and <a href="https://www.macpac.gov/wp-content/uploads/2026/12/Work-Requirements-in-Medicaid.pdf" target="_blank" rel="noopener">MACPAC, Medicaid work requirements update</a> (December 10, 2026): federal hold-harmless period through June 30, 2027</li>
+            <li><a href="https://www.kff.org/medicaid/health-provisions-in-the-2025-federal-budget-reconciliation-law/" target="_blank" rel="noopener">KFF, Health Provisions in the 2025 Federal Budget Reconciliation Law</a>: Medicaid effective dates</li>
+            <li><a href="https://medquest.hawaii.gov/api/media/file/2026%20PPDO%20MAGI%20and%20MAGI-Excepted%20Income%20Standards%20CHART.pdf" target="_blank" rel="noopener">Med-QUEST Division, 2026 MAGI income standards</a> (effective January 13, 2026) and <a href="https://aspe.hhs.gov/topics/poverty-economic-mobility/poverty-guidelines" target="_blank" rel="noopener">HHS 2026 poverty guidelines for Hawai&#699;i</a></li>
+        </ul>
+        <p class="sources-updated">Last updated December 31, 2026</p>
+    </footer>
+
+    <script>
+        // Detail panels are described as data (see buildPanel): stat, list,
+        // icons, compare, columns, bars, lists, note.
+        const medicaidData = [
+            { source:'hr1', date: '2025-07-04', title: 'Initial Implementation', desc: 'H.R. 1 signed into law. These changes include: limiting how states can raise money for Medicaid, reducing extra payments to hospitals and providers, and placing restrictions on who will be able to qualify for Medicaid (for low-income adults).',
+              secondCard: { type: 'list', title: 'Who will be affected?', items: [
+                  { num: 1, title: 'Medicaid expansion adults', text: 'Adults 19–64 with incomes up to about 138% of the federal poverty level',
+                    chart: { type: 'columns', title: 'Monthly income limit in Hawaiʻi, 2026', icon: 'dollar', height: 95, columns: [
+                        { value: '$2,112', label: '1 person', icon: 'person', h: 70 },
+                        { value: '$2,863', label: '2 people', icon: 'people', h: 95 } ] } },
+                  { num: 2, title: 'Refugees, asylum seekers, trafficking victims, and some domestic violence survivors' } ] },
+              moreContent: '<ol class="num-list"><li>Freezes provider taxes at their current levels, banning any new taxes or increases, and will gradually lower the maximum tax rate for Medicaid expansion states from 6% to 3.5% by 2032.</li><li>Caps new state-directed payments at Medicare rates (100–110%), with existing higher payments phased down starting in 2028.</li><li>Blocks federal rules that would make it easier to sign up for and keep Medicaid, such as renewing more people automatically with less paperwork, until <strong>October 1, 2034</strong>.</li></ol>' },
+            { source:'hr1', date: '2026-10-01', title: 'First Major Changes', sections: [{heading: 'Fewer immigrants qualify for full Medicaid/CHIP', before: 'Many types of lawfully present immigrants could get full Medicaid or CHIP benefits with federal funding.', after: 'Only a few groups still qualify—mainly green card holders, certain Cuban/Haitian entrants, and citizens of Pacific Island nations with U.S. agreements (COFA).'}, {heading: 'Who loses coverage', aside: true, note: 'Refugees, humanitarian parolees, asylees, certain trafficking victims, and some survivors of domestic violence no longer qualify for federally funded full Medicaid. Hawaiʻi’s Department of Human Services expects most of them to be left with emergency services only; about 200 may qualify for the state-funded aged, blind or disabled program.'}, {heading: 'Emergency Medicaid match drops', before: 'The federal government paid 90% of emergency care costs for noncitizens who would otherwise qualify as expansion adults.', after: 'It pays only the state’s regular share, so states pay more out of their own pocket.'}],
+              secondCard: { type: 'stat', value: '1,200–2,400', people: '2400', label: 'Hawaiʻi members lose coverage', note: 'Source: Hawaiʻi Department of Human Services, December 2025' } },
+            { source:'hr1', date: '2027-01-01', title: 'Work Requirements and Six-Month Renewals Begin', sections: [{heading: 'Work requirements begin', before: 'You could stay on Medicaid expansion without proving you had a job or were doing certain activities.', after: 'Adults ages 19–64 on Medicaid expansion must prove they’re doing at least <mark class="hl">80 hours per month</mark> of work, job training, school (at least half-time), or community service to keep their coverage.'}, {heading: 'Hawaiʻi’s six-month delay', note: 'The rules start January 1, but Hawaiʻi is using a federal hold-harmless period so that no one loses Med-QUEST for not meeting the work requirement through <strong>June 30, 2027</strong>.'}, {heading: 'Who’s exempt', aside: true, note: 'Parents and caregivers of a child 13 or younger or of a person with a disability, pregnant and postpartum people, people who are medically frail, people in substance use treatment, and a few other groups don’t have to meet this requirement.'}, {heading: 'Eligibility checks happen twice as often', before: 'States checked if you still qualified for Medicaid once every 12 months.', after: 'States must check every <mark class="hl">6&nbsp;months</mark> for adults on Medicaid expansion.<br><br><strong>What this means:</strong> More paperwork, more chances to accidentally lose coverage if you miss a form or deadline. The work requirement delay does not cover these renewals.'}],
+              secondCard: { type: 'stat', value: '6,000', people: '6000', label: 'Hawaiʻi members at risk of losing coverage from renewals every six months', note: 'Source: Hawaiʻi Department of Human Services, preliminary estimate, December 2025' },
+              thirdCard: { type: 'icons', title: 'Work Requirements', value: '80 hrs/month', items: [
+                  { icon: 'work', label: 'Work' }, { icon: 'training', label: 'Training' }, { icon: 'school', label: 'School*' }, { icon: 'service', label: 'Service' } ],
+                  note: '*Enrolled at least half-time' },
+              fourthCard: { type: 'compare', title: 'Eligibility Checks', before: { pre: 'Every', value: '12', post: 'mo' }, after: { pre: 'Every', value: '6', post: 'mo' } } },
+            { source:'hr1', date: '2027-01-01', title: 'Retroactive Coverage Shrinks', sections: [{heading: 'Retroactive coverage shrinks', before: 'Medicaid could pay medical bills from up to <mark class="hl">3&nbsp;months</mark> before you applied, if you would have qualified then.', after: 'It reaches back only <mark class="hl">1&nbsp;month</mark> for expansion adults and <mark class="hl">2&nbsp;months</mark> for everyone else.<br><br><strong>What this means:</strong> People who apply after a hospital stay or sudden illness can be left with bills Medicaid used to cover.'}],
+              secondCard: { type: 'compare', title: 'Retroactive coverage', before: { pre: 'Up to', value: '3', post: 'mo' }, after: { pre: 'Up to', value: '1', post: 'mo' }, note: 'For expansion adults; 2 months for everyone else' } },
+            { source:'hr1', date: '2027-07-01', was: '2027-01-01', delay: '6 months', title: 'Work Requirement Coverage Losses Can Begin', sections: [{heading: 'The hold-harmless period ends', before: 'Through June 30, 2027, Hawaiʻi checks whether people meet the work requirement but does not end coverage over it.', after: 'Adults on Medicaid expansion who don’t show they meet the requirement or qualify for an exemption can be denied or lose coverage.'}, {heading: 'If you lose Medicaid for not meeting work requirements', warn: true, aside: true, note: 'You also can’t get subsidized insurance on the ACA Marketplace (Healthcare.gov). This creates a coverage gap where some people may have no affordable option.'}],
+              secondCard: { type: 'stat', value: '19,000–38,000', spill: true, label: 'Hawaiʻi members at risk of losing coverage from work requirements', note: 'Source: Hawaiʻi Department of Human Services, preliminary estimate from December 2025, before the delay' } },
+            { source:'hr1', date: '2027-10-01', title: 'Provider Tax Caps Start Dropping', sections: [{heading: 'Provider tax caps start dropping (expansion states only)', before: 'States that expanded Medicaid could tax hospitals/providers up to 6% to help fund Medicaid.', after: 'That 6% cap drops <mark class="hl">half a percentage point a year</mark>: 5.5% from October 2027, 5% from 2028, 4.5% from 2029, 4% from 2030, and <mark class="hl">3.5%</mark> from October 2031.<br><br><strong>What this means:</strong> Expansion states lose a key way to raise money for Medicaid—they’ll have less flexibility to fund their programs.'}, {heading: 'What it means for Hawaiʻi', aside: true, note: 'Hawaiʻi’s hospital provider tax is already at 3.5%, so the state Department of Human Services expects little or no impact here.'}],
+              secondCard: { type: 'columns', title: 'Cap on provider taxes', height: 90, arrow: true, columns: [
+                  { value: '6%', label: 'Before', h: 90 },
+                  { value: '3.5%', label: 'From Oct 2031', h: 52, hl: true } ] } },
+            { source:'hr1', date: '2028-01-01', title: 'Expanded Requirements', sections: [{heading: 'State-directed payments to providers start shrinking', before: 'States could pay hospitals and other providers extra money on top of regular Medicaid rates—sometimes well above Medicare rates.', after: 'States must cut those extra payments by <mark class="hl">10 percentage points per year</mark> until they reach 100% of Medicare rates (or 110% for non-expansion states).<br><br><strong>What this means:</strong> Hospitals and providers that relied on these extra payments will get less money each year, which could affect services.'}, {heading: 'Home equity limit for long-term care is capped', before: 'States set their own home equity limit for Medicaid long-term care within a federal range that rose with inflation ($730,000 to $1,097,000 in 2025).', after: 'The limit can be no higher than <mark class="hl">$1 million</mark>, with no increases for inflation. States may set different rules for homes on farmland.<br><br><strong>What this means:</strong> Some people with expensive homes may no longer qualify for Medicaid long-term care unless they sell or reduce their home equity.'}] },
+            { source:'hr1', date: '2028-10-01', title: 'Mid-Year Adjustments', sections: [{heading: 'States must charge copays for some Medicaid expansion adults', before: 'States could choose whether to charge copays to Medicaid expansion enrollees.', after: 'States <strong>must</strong> charge copays to expansion adults earning more than 100% of the federal poverty level (in Hawaiʻi in 2026, $18,360 a year for one person).<br><br>• Copays can be <mark class="hl">up to $35 per service</mark><br>• Total out-of-pocket costs capped at <mark class="hl">5% of family income</mark> per year<br><br><strong>What this means:</strong> People on Medicaid expansion who were used to free or nearly-free care will now have to pay something each time they see a specialist, get lab work, or use certain services—which may cause some to skip care.'}, {heading: 'No copays for', aside: true, note: 'Primary care, mental health care, substance use treatment, or care at community health centers, behavioral health clinics and rural health clinics. Emergency care, pregnancy care and family planning stay free too.'}],
+              secondCard: { type: 'icons', title: 'Mandatory copays up to $35', text: 'For people above the poverty line. Applies to some services, such as specialists and lab work.', items: [
+                  { icon: 'stethoscope', label: 'Specialists' }, { icon: 'flask', label: 'Lab work' } ] } },
+            { source:'hr1', date: '2029-10-01', title: 'Rural Health Fund’s Final Year', desc: 'The $50 billion Rural Health Transformation Program created by H.R. 1 pays out its last <mark class="hl">$10 billion</mark> in fiscal year 2030, which begins October 1, 2029, to states with approved rural health plans.' },
+        ];
+
+        // mark: the food shape on its plate (.mark-* in the CSS)
+        const snapData = [
+            { source:'hr1', date: '2025-07-04', mark: 'loaf', title: 'Initial Implementation', desc: 'H.R. 1 introduces major changes to SNAP, including the elimination of SNAP-Ed programs, expanded work requirements for adults who are able to work, new restrictions for immigrants, and increased state administrative costs.' },
+            { source:'hr1', date: '2025-10-01', mark: 'apple', title: 'SNAP-Ed Eliminated', desc: 'Hawaiʻi will lose over <mark class="hl">$2.5 million</mark> for SNAP education programs across the state.',
+              secondCard: { type: 'list', title: 'SNAP-Ed Programs', items: [
+                  { icon: 'school', title: 'Direct education', text: 'Nutrition and cooking classes, physical activity promotion, gardening programs' },
+                  { icon: 'sprout', title: 'Policy and environment work', text: 'School wellness, farm-to-keiki, active transportation, community gardens' },
+                  { icon: 'basket', title: 'Food access initiatives', text: 'EBT at farmers\u0027 markets, DA BUX, produce prescriptions, food banks' } ] } },
+            { source:'hr1', date: '2025-11-01', mark: 'carton', title: 'Major SNAP Restrictions Begin', desc: 'Restricted utility deductions and new immigrant restrictions take effect.', moreContent: '<h4 class="detail-head">Restricted Utility Deductions</h4><p>Energy assistance programs will be limited to kūpuna and people with disabilities.</p><h4 class="detail-head">New Immigrant Restrictions</h4><p>Refugees and asylum seekers will lose SNAP eligibility as they apply or recertify. COFA citizens and Cuban/Haitian immigrants will still have access.</p>' },
+            { source:'hr1', date: '2026-10-01', mark: 'apple', title: 'Expanded Work Requirements (ABAWD)', desc: 'The ABAWD age range expands from 18–54 to 18–⁠64, and work requirements now also apply to households with dependent children aged 14 and older.',
+              secondCard: { type: 'list', title: 'Previously exempt groups now impacted', items: [
+                  { icon: 'person', title: 'Adults ages 55–64', value: '16,570', unit: 'individuals', people: '16570' },
+                  { icon: 'home', title: 'Households with children 14–18', value: '10,303', unit: 'households' },
+                  { icon: 'shield', title: 'Other vulnerable groups', text: 'Veterans, homeless individuals, former foster youth' } ] },
+              thirdCard: { type: 'icons', title: 'Work Requirements', value: '80 hrs/month', items: [
+                  { icon: 'work', label: 'Work' }, { icon: 'training', label: 'Training' }, { icon: 'school', label: 'School' }, { icon: 'service', label: 'Service' } ],
+                  callout: { icon: 'clock', text: 'If you do not meet that minimum, you will generally be limited to <strong>3 months of SNAP in a 36‑month period</strong>. Those months started counting on October 1, 2026, so the first people could lose SNAP in <strong>January 2027</strong>.' } } },
+            { source:'hr1', date: '2026-10-01', mark: 'bowl', title: 'Administrative Cost Increase', desc: 'States must pay <mark class="hl">75%</mark> of SNAP administrative costs (up from 50%). For Hawaiʻi, this means paying around <mark class="hl">$15 million more</mark>.', moreContent: '<strong>Allotments Frozen:</strong> Allotments determined by the Thrifty Food Plan will not see an increase; future changes only account for inflation.',
+              secondCard: { type: 'bars', title: 'Cost Increase Breakdown', items: [
+                  { label: 'Before: State paid 50%', pct: 50 },
+                  { label: 'After: State pays 75%', pct: 75, highlight: true } ],
+                  total: { value: '+25% State Share', label: '$15M additional cost' } } },
+            { source:'usda', date: '2026-10-01', mark: 'loaf', title: 'SNAP Monthly Allotment Decrease', desc: 'A USDA re-evaluation of the Thrifty Food Plan—the federal formula that sets benefit levels nationwide—lowers monthly SNAP benefits for Hawaiʻi households, phasing down each October 1 (2026, 2027, and 2028).', moreContent: 'On average, benefits fall about $8 per person per month. In October 2026, the maximum fell $10 for a single-person household and $34 for a family of four.',
+              secondCard: { type: 'columns', title: 'Maximum Monthly Allotment', subtitle: 'Family of four in Hawaiʻi', height: 135, columns: [
+                  { value: '$1,794', label: 'FFY23', h: 135 }, { value: '$1,759', label: 'FFY24', h: 132 }, { value: '$1,723', label: 'FFY25', h: 129 },
+                  { value: '$1,689', label: 'FFY26', h: 127 }, { value: '$1,655', label: 'FFY27', h: 124 }, { value: '$1,622', label: 'FFY28*', h: 122, projected: true } ],
+                  note: 'Source: Hawaiʻi DHS and USDA · *projected' } },
+            { source:'state', date: '2027-04-01', mark: 'bottle', was: '2026-08-01', delay: '8 months', title: 'SNAP Sugary Soda Restrictions', desc: 'USDA approved Hawaiʻi’s request to restrict SNAP purchases of soft drinks in December 2025, then agreed in June 2026 to the state’s request for a later start. The restrictions would apply to all SNAP participants at SNAP-authorized retailers statewide—with no feasibility study, pilot project, or phased implementation before full rollout.', moreContent: 'Definition: a "soft drink" is any nonalcoholic beverage made with carbonated water and sweetened with more than 10 grams of sugar per serving. It does not include any beverage that contains milk, milk products, soy, rice, or other milk substitutes, or that is more than 50% vegetable or fruit juice by volume.',
+              secondCard: { type: 'lists', title: 'What SNAP could buy under the waiver', groups: [
+                  { kind: 'no', label: 'Not eligible', items: ['Sparkling lemonade', 'Regular soda', 'Carbonated juice drinks with less than 50% juice (e.g., sparkling juice cocktail)', 'Carbonated energy drinks'] },
+                  { kind: 'yes', label: 'Still eligible', items: ['Noncarbonated lemonade or powdered lemonade mix', 'Sweetened teas, coffees, diet and lower-sugar sodas (e.g., prebiotic sodas), and sports drinks', 'Carbonated juice drinks with at least 50% juice (e.g., sparkling apple cider) and noncarbonated juice drinks (e.g., cranberry juice cocktail)', 'Noncarbonated energy drinks'] } ],
+                  note: 'Source: FRAC' } },
+            { source:'hr1', date: '2029-10-01', mark: 'carton', was: '2027-10-01', delay: '2 years', title: 'State Cost-Share Begins', desc: 'For the first time, Hawaiʻi must pay for a share of SNAP benefits, depending on the state’s payment error rate. The farm bill signed December 23, 2026, pushed the start back two years.<span class="callout"><span class="callout-title">Hawaiʻi’s payment error rate from FY25 is <mark class="hl">10.92%</mark></span><span class="callout-source">Source: <a href="https://fna-bwbufwdzbabpezgc.z01.azurefd.us/sites/default/files/resource-files/snap-qcfy25-per.pdf" target="_blank" rel="noopener">USDA</a></span></span>', moreContent: 'Hawaiʻi’s first share will be based on its FY27 payment error rate, which covers <strong>October 2026 through September 2027</strong>. Below 6%, the state would pay nothing. At 10% or higher, it would pay 15% of benefits, or around $104M a year.',
+              secondCard: { type: 'bars', title: 'Yearly Cost for Hawaiʻi by Error Rate', items: [
+                  { label: 'Under 6%', value: '$0', pct: 0 },
+                  { label: '6–8%', value: '$34.7M', pct: 33.3 },
+                  { label: '8–10%', value: '$69.5M', pct: 66.7 },
+                  { label: '10%+', value: '$104M', pct: 100, highlight: true, chip: 'Hawaiʻi FY25 · 10.92%' } ],
+                  note: 'Based on the $695 million in benefits Hawaiʻi DHS issued from July 2024 through June 2025' } },
+        ];
+
+        let itemElements = [];
+        let miniDotElements = [];
+        let activeTimeline = 'medicaid';
+        let activeIndex = 0;
+
+        const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+        function formatDate(dateStr) {
+            const [y, m, d] = dateStr.split('-');
+            return `${MONTHS[parseInt(m) - 1]} ${parseInt(d)}, ${y}`;
+        }
+
+        function formatShortDate(dateStr) {
+            const [y, m] = dateStr.split('-');
+            return `${MONTHS[parseInt(m) - 1]} ${y}`;
+        }
+
+        // display:none (the other track's events) has no offsetParent
+        function isShown(el) {
+            return !!el && el.offsetParent !== null;
+        }
+
+        function headerOffset() {
+            const header = document.querySelector('#snap-medicaid-timeline .timeline-header');
+            return header ? header.getBoundingClientRect().height : 0;
+        }
+
+        // Each change shows in full: the old rule as a compact grey line, the
+        // new one under it. Nothing hides behind a button.
+        // "What this means:" / "Why it matters:" at the end of an after-text
+        // becomes a third line under the before/after pair. A section marked
+        // aside goes in the panel column instead (see appendDetail).
+        const TAKEAWAY = /<br><br><strong>(What this means|Why it matters):<\/strong>\s*/;
+
+        function buildSectionsHTML(sections, title) {
+            return '<div class="changes">' + sections.filter(s => !s.aside).map(s => {
+                // a change named like its card would repeat the title right under it
+                const repeats = s.heading.toLowerCase().startsWith(title.toLowerCase());
+                let html = '<div class="change">' + (repeats ? '' : `<h4 class="change-title">${s.heading}</h4>`);
+                if (s.before && s.after) {
+                    const [after, label, takeaway] = s.after.split(TAKEAWAY);
+                    html += `<div class="before-after">`
+                        + `<div class="before-section"><p><span class="section-label">Before</span>${s.before}</p></div>`
+                        + `<div class="after-section"><p><span class="section-label">After</span>${after}</p></div>`
+                        + (takeaway ? `<div class="takeaway"><p><span class="section-label">${label}:</span>${takeaway}</p></div>` : '')
+                        + `</div>`;
+                } else if (s.note) {
+                    html += `<p class="change-note">${s.note}</p>`;
+                }
+                return html + `</div>`;
+            }).join('') + '</div>';
+        }
+
+        function sourceBadge(source) {
+            if (!source) return '';
+            const map = { hr1: 'H.R. 1', usda: 'USDA · Thrifty Food Plan', state: 'State waiver' };
+            return `<span class="source-tag source-${source}">${map[source] || source}</span>`;
+        }
+
+        function buildCardHTML(item) {
+            const was = item.was ? `<span class="was-date">Was <s>${formatDate(item.was)}</s></span>` : '';
+            let html = `<div class="card-when"><span class="date">${formatDate(item.date)}</span>${was}`
+                + `<button type="button" class="card-link" data-key="${item.key}" aria-label="Copy link to ${formatDate(item.date)}: ${item.title}"><span role="status"></span>${icon('link', 18)}</button></div>`
+                + `<div class="card-meta">${statusChip(item)}${sourceBadge(item.source)}</div><h3>${item.title}</h3>`;
+            if (item.sections) {
+                html += buildSectionsHTML(item.sections, item.title);
+            } else if (item.desc) {
+                html += `<p>${item.desc}</p>`;
+            }
+            if (item.moreContent) {
+                html += `<div class="more-detail">${item.moreContent}</div>`;
+            }
+            return html;
+        }
+
+        // ---- Detail panels ------------------------------------------------
+        // Two icon sets, both in currentColor: solid pictures (32px grid) and
+        // thin signs (24px grid) for arrows, ticks and notices.
+        const PICTURES = {
+            dollar: '<path fill-rule="evenodd" d="M4.500 7h23A2.500 2.500 0 0 1 30 9.500v13a2.500 2.500 0 0 1-2.500 2.500h-23A2.500 2.500 0 0 1 2 22.500v-13A2.500 2.500 0 0 1 4.500 7zM16 10.500a5.500 5.500 0 1 0 0 11 5.500 5.500 0 0 0 0-11zM6.500 14.500a1.500 1.500 0 1 0 0 3 1.500 1.500 0 0 0 0-3zM25.500 14.500a1.500 1.500 0 1 0 0 3 1.500 1.500 0 0 0 0-3z"/><circle cx="16" cy="16" r="2.800"/>',
+            person: '<circle cx="16" cy="9.500" r="5.800"/><path d="M5 27.500C5 21.200 9.900 17.500 16 17.500s11 3.700 11 10a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z"/>',
+            people: '<circle cx="11.500" cy="10.500" r="5"/><path d="M2 27c0-5.700 4.200-9 9.500-9s9.500 3.300 9.500 9a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1z"/><g opacity=".6"><path d="M18.200 14.400a5 5 0 1 0 .3-8.600 7.500 7.500 0 0 1-.3 8.600z"/><path d="M20.300 17.300c2 2 3.200 4.800 3.200 8.200V28H29a1 1 0 0 0 1-1c0-5.700-4-9.500-9.700-9.700z"/></g>',
+            work: '<path fill-rule="evenodd" d="M10.500 9V7.500A3.500 3.500 0 0 1 14 4h4a3.500 3.500 0 0 1 3.500 3.500V9H26a3 3 0 0 1 3 3v5H18.500v-1.500h-5V17H3v-5a3 3 0 0 1 3-3zM13 9h6V7.500a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1z"/><path d="M3 19h10.500v1.500h5V19H29v6a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3z"/>',
+            training: '<path d="M4.500 20.500c0-6 3.300-10.400 7.700-11.900v7.900h2.300V7.300A1.300 1.300 0 0 1 15.800 6h.4a1.300 1.300 0 0 1 1.300 1.300v9.200h2.300V8.600c4.400 1.500 7.700 5.900 7.700 11.900z"/><path d="M3 22.500h26a1 1 0 0 1 1 1v.500a2.500 2.500 0 0 1-2.500 2.500h-23A2.500 2.500 0 0 1 2 24v-.500a1 1 0 0 1 1-1z"/>',
+            school: '<path d="M16 5L1.500 11.800 16 18.600l14.500-6.800z"/><path d="M7.500 16.800v5.400c0 2 3.900 4.300 8.500 4.300s8.500-2.300 8.500-4.300v-5.400L16 20.800z"/><path d="M27.200 13.900h2v6.600a1.800 1.800 0 1 1-2 0z"/>',
+            service: '<path d="M16 15.200c-4-3-6.600-5.200-6.600-8.100C9.400 5 10.900 3.500 12.900 3.500c1.300 0 2.400.700 3.100 1.800.700-1.100 1.800-1.800 3.100-1.800 2 0 3.500 1.500 3.500 3.600 0 2.900-2.600 5.100-6.600 8.100z"/><rect x="1.500" y="17.500" width="5" height="11" rx="1.300"/><path d="M8.300 18.700c2-1.400 4.300-1.600 6.500-.800l4.300 1.500c1.300.500 1.700 1.600 1.300 2.600-.300.800-1.100 1.200-2 1.100l-3.900-.4v1l4 .700c1.100.200 2.100 0 3-.600l5-3.200c1.200-.800 2.700-.5 3.400.5.600.900.300 2.100-.7 2.800l-7.300 5c-1.400 1-3.100 1.300-4.700.8l-8.900-2.300z"/>',
+            basket: '<path d="M5 14.500h22l-1.300 13a1.600 1.600 0 0 1-1.600 1.500H7.900a1.600 1.600 0 0 1-1.600-1.500z"/><path d="M6.800 12.800V8.200L8.700 5h5l1.900 3.200v4.600zM8.700 3.800V2.500h5v1.300zM17.500 12.800l2.200-9.200a2.400 2.400 0 0 1 4.700 1.100l-1.900 8.100z"/>',
+            home: '<path d="M16 3L2 14.600l1.900 2.300L5.800 15.300V26a2.500 2.500 0 0 0 2.500 2.500h4.900v-8h5.600v8h4.900a2.500 2.500 0 0 0 2.500-2.500V15.300l1.900 1.600 1.900-2.300z"/>',
+            shield: '<path d="M16 2.500L4.500 6.800V15c0 7 5 11.800 11.500 14.500z"/><path opacity=".6" d="M16 2.500l11.500 4.300V15c0 7-5 11.800-11.500 14.500z"/>',
+            stethoscope: '<path fill="none" stroke="currentColor" stroke-width="2.700" stroke-linecap="round" d="M8 3.500C4.800 4 4.200 7.400 4.900 10.800 5.600 15 8.300 17.500 11.800 17.500s6.200-2.500 6.900-6.700c.7-3.400.1-6.800-3.100-7.300M11.800 17.500V22.500c0 4.400 3 6.500 6.700 6.500 4 0 6.200-2.700 6.200-6.300V19.500"/><circle cx="24.700" cy="15.800" r="4.300"/>',
+            flask: '<path d="M11 2.500h10a1.200 1.200 0 0 1 0 2.500H11a1.200 1.200 0 0 1 0-2.500z"/><path fill-rule="evenodd" d="M12 6.500h8v5.600l7 12.200a3 3 0 0 1-2.600 4.500H7.600A3 3 0 0 1 5 24.300l7-12.200zM14.300 6.500v6.200L11.200 18h9.600l-3.100-5.300V6.500z"/>',
+            sprout: '<path d="M17 19.500c0-7 5-11.500 12.500-11.500 0 7.500-4.500 11.500-12.500 11.500z"/><path d="M15 16.500C15 10 10.500 5.500 2.500 5.500c0 7 4.500 11 12.500 11z"/><path d="M14.700 15h2.600v13.500h-2.600z"/>'
+        };
+        const SIGNS = {
+            clock: '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',
+            link: '<path d="M10 13a5 5 0 0 0 7.540.540l3-3a5 5 0 0 0-7.070-7.070l-1.720 1.710"/><path d="M14 11a5 5 0 0 0-7.540-.540l-3 3a5 5 0 0 0 7.070 7.070l1.710-1.710"/>',
+            arrow: '<line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>',
+            no: '<line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/>',
+            yes: '<polyline points="20 6 9 17 4 12"/>',
+            alert: '<path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>'
+        };
+
+        function icon(name, size) {
+            const px = size || 24;
+            const look = PICTURES[name]
+                ? 'viewBox="0 0 32 32" fill="currentColor"'
+                : 'viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"';
+            return `<svg class="p-icon" width="${px}" height="${px}" ${look} aria-hidden="true">${PICTURES[name] || SIGNS[name] || ''}</svg>`;
+        }
+
+        function panelHead(p) {
+            return (p.title ? `<h3 class="p-title">${p.icon ? icon(p.icon, 22) : ''}${p.title}</h3>` : '')
+                + (p.subtitle ? `<div class="p-subtitle">${p.subtitle}</div>` : '');
+        }
+
+        function columnsHTML(p) {
+            const cols = p.columns.map((c, i) =>
+                (p.arrow && i > 0 ? `<div class="p-col-arrow">${icon('arrow', 22)}</div>` : '')
+                + `<div class="p-col${c.projected ? ' is-projected' : ''}${c.hl ? ' is-hl' : ''}">`
+                + `<div class="p-col-value">${c.value}</div>`
+                + `<div class="p-col-bar" style="height:${c.h}px"></div>`
+                + `<div class="p-col-label">${c.label}</div>`
+                + (c.icon ? icon(c.icon, 16) : '')
+                + `</div>`).join('');
+            return `<div class="p-columns${p.arrow ? ' has-arrow' : ''}" style="min-height:${(p.height || 100) + 60}px">${cols}</div>`;
+        }
+
+        // The people behind a number, one small figure per 100, in rows. `wide` and
+        // `narrow` are figures per row; `low` is how many are the low estimate.
+        const PEOPLE = {
+            '2400': { count: 24, low: 12, wide: 24, narrow: 12, alt: '24 figures for 2,400 people: 12 solid for the low estimate, 1,200, and 12 faded for the rest of the range' },
+            '6000': { count: 60, low: 60, wide: 30, narrow: 20, alt: '60 figures for 6,000 people' },
+            '16570': { count: 166, low: 166, wide: 30, narrow: 20, alt: '166 figures for 16,570 people' },
+            '38000': { count: 380, low: 190, wide: 76, narrow: 28, spill: true, alt: '380 figures for 38,000 people: 190 solid for the low estimate, 19,000, and 190 faded for the rest of the range' }
+        };
+        const PEOPLE_SCALE = '<div class="p-scale">One figure = 100 people</div>';
+
+        // One figure in a cell 10 wide and 19 tall: a head, then shoulders to feet
+        const FIGURE = 'm5 .6a2.1 2.1 0 1 1 0 4.2a2.1 2.1 0 1 1 0-4.2zm-3.1 8a3.1 3.1 0 0 1 6.2 0v4.2q0 .9-.9.9h-.5v3q0 .8-.8.8h-1.8q-.8 0-.8-.8v-3h-.5q-.9 0-.9-.9z';
+
+        function peopleRows(p, cols, className, full) {
+            const rows = Math.ceil(p.count / cols);
+            let low = '', rest = '';
+            for (let i = 0; i < p.count; i++) {
+                const col = i % cols, row = Math.floor(i / cols);
+                // the wide range splits left and right, to meet the marks under it
+                const inLow = p.spill && className === 'is-wide-set' ? col < cols / 2 : i < p.low;
+                const figure = `M${col * 10} ${row * 21}` + FIGURE;
+                if (inLow) low += figure; else rest += figure;
+            }
+            return `<svg class="${className}" style="--cols:${cols};--full:${full}" viewBox="0 0 ${cols * 10} ${rows * 21 - 3}" role="img" aria-label="${p.alt}"><path d="${low}"/>`
+                + (rest ? `<path class="rest" d="${rest}"/>` : '') + '</svg>';
+        }
+
+        function peopleHTML(key) {
+            const p = PEOPLE[key];
+            return '<div class="p-people">' + peopleRows(p, p.wide, 'is-wide-set', p.spill ? p.wide : 30)
+                + peopleRows(p, p.narrow, 'is-narrow', p.spill ? p.narrow : 20) + '</div>';
+        }
+
+        // The widest crowd runs under its card, with the range marked below it
+        function peopleSpill() {
+            const el = document.createElement('div');
+            el.className = 'people-spill';
+            el.innerHTML = peopleHTML('38000') + `<div class="spill-marks">${PEOPLE_SCALE}<strong style="--at:50%">19,000</strong><strong style="--at:100%">38,000</strong></div>`;
+            return el;
+        }
+
+        function buildPanel(p) {
+            if (typeof p === 'string') return p;
+            let html = panelHead(p);
+            if (p.type === 'stat') {
+                html += (p.stats || [p]).map(st => `<div class="p-stat"><div class="p-value">${st.value}</div><div class="p-label">${st.label}</div></div>`).join('');
+            } else if (p.type === 'list') {
+                html += '<ul class="p-list">' + p.items.map(it =>
+                    `<li><span class="p-list-mark">${it.num ? it.num : icon(it.icon)}</span><div class="p-list-body">`
+                    + `<div class="p-item-title">${it.title}</div>`
+                    + (it.value ? `<div class="p-item-stat"><span class="p-item-value">${it.value}</span> ${it.unit || ''}</div>` : '')
+                    + (it.text ? `<div class="p-item-text">${it.text}</div>` : '')
+                    + (it.chart ? `<div class="p-inset">${it.chart.icon ? icon(it.chart.icon, 28) : ''}<div class="p-inset-title">${it.chart.title}</div>${columnsHTML(it.chart)}</div>` : '')
+                    + `</div></li>`
+                    + (it.people ? `<li class="p-list-people">${PEOPLE_SCALE}${peopleHTML(it.people)}</li>` : '')).join('') + '</ul>';
+            } else if (p.type === 'icons') {
+                if (p.value) html += `<div class="p-value">${p.value}</div>`;
+                if (p.text) html += `<p class="p-text">${p.text}</p>`;
+                html += '<div class="p-icons">' + p.items.map(it => `<div class="p-icons-item"><div class="p-icons-well">${icon(it.icon, 34)}</div><span>${it.label}</span></div>`).join('') + '</div>';
+                if (p.callout) html += `<div class="p-callout">${icon(p.callout.icon, 20)}<div>${p.callout.text}</div></div>`;
+            } else if (p.type === 'compare') {
+                const box = (label, b, now) => `<div class="p-compare-box${now ? ' is-now' : ''}"><div class="p-compare-label">${label}</div><div class="p-compare-value"><span>${b.pre}</span> <strong>${b.value}</strong> <span>${b.post}</span></div></div>`;
+                html += `<div class="p-compare">${box('Before', p.before)}<div class="p-compare-arrow">${icon('arrow', 22)}</div>${box('After', p.after, true)}</div>`;
+            } else if (p.type === 'note') {
+                html += `<p class="p-text">${p.text}</p>`;
+            } else if (p.type === 'columns') {
+                html += columnsHTML(p);
+            } else if (p.type === 'bars') {
+                html += '<div class="p-bars">' + p.items.map(b =>
+                    `<div class="p-bar-row${b.highlight ? ' is-highlight' : ''}"><div class="p-bar-top"><span>${b.label}</span>${b.value ? `<strong>${b.value}</strong>` : ''}</div>`
+                    + `<div class="p-bar-track"><div class="p-bar-fill" style="width:${b.pct}%"></div></div>`
+                    + (b.chip ? `<span class="p-chip">${b.chip}</span>` : '') + `</div>`).join('') + '</div>';
+                if (p.total) html += `<div class="p-total"><strong>${p.total.value}</strong><span>${p.total.label}</span></div>`;
+            } else if (p.type === 'lists') {
+                html += '<div class="p-lists">' + p.groups.map(g =>
+                    `<div class="p-lists-group is-${g.kind}"><div class="p-lists-head">${icon(g.kind, 14)}${g.label}</div><ul>`
+                    + g.items.map(t => `<li>${t}</li>`).join('') + '</ul></div>').join('') + '</div>';
+            }
+            if (p.note) html += `<div class="p-note">${p.note}</div>`;
+            if (p.people) html += PEOPLE_SCALE + peopleHTML(p.people);
+            return html;
+        }
+
+        // ---- Where "today" falls --------------------------------------------
+        // The reader's local date. toISOString() is UTC, which in Hawai\u02BBi
+        // turns into tomorrow at 2pm.
+        const TODAY = (d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`)(new Date());
+
+        // A change whose start was pushed back says "Delayed" in place of
+        // "Upcoming" until the new date arrives.
+        function statusChip(item) {
+            if (item.date <= TODAY) return `<span class="status-chip is-past">${icon('yes', 12)}In effect</span>`;
+            return item.delay
+                ? `<span class="status-chip is-delayed">Delayed ${item.delay}</span>`
+                : '<span class="status-chip is-future">Upcoming</span>';
+        }
+
+        function todayMarker(trackClass, nextYear) {
+            const marker = document.createElement('div');
+            marker.className = 'today-marker ' + trackClass + (nextYear > TODAY.slice(0, 4) ? ' before-year' : '');
+            marker.innerHTML = `<span>Today · ${formatDate(TODAY)}</span>`;
+            return marker;
+        }
+
+        function getAllDates() {
+            const dateSet = new Set();
+            medicaidData.forEach(d => dateSet.add(d.date));
+            snapData.forEach(d => dateSet.add(d.date));
+            return Array.from(dateSet).sort();
+        }
+
+        function updateScrollProgress() {
+            const scrollTop = window.pageYOffset;
+            const allDates = getAllDates();
+            setReadAt();
+            const readingLine = scrollTop + readAt;
+
+            let current = -1;
+            let first = -1;
+            itemElements.forEach((el, i) => {
+                if (!isShown(el)) return;
+                if (first < 0) first = i;
+                if (el.getBoundingClientRect().top + scrollTop <= readingLine) current = i;
+            });
+            activeIndex = current >= 0 ? current : Math.max(first, 0);
+
+            miniDotElements.forEach(({ medDot, snapDot }, i) => {
+                medDot.classList.toggle('active', i === activeIndex);
+                snapDot.classList.toggle('active', i === activeIndex);
+                medDot.classList.toggle('reached', i <= activeIndex);
+                snapDot.classList.toggle('reached', i <= activeIndex);
+            });
+
+            if (allDates[activeIndex]) {
+                const now = formatDate(allDates[activeIndex]);
+                const nowDate = document.getElementById('now-date');
+                if (nowDate.textContent !== now) {
+                    nowDate.textContent = now;
+                    document.getElementById('now-chip').setAttribute('aria-label', `${now}. Go to another date`);
+                }
+            }
+
+            if (!itemElements.length) return;
+
+            updateStrip();
+            updateLine();
+
+            itemElements.forEach(el => {
+                if (!isShown(el)) return;
+                const rect = el.getBoundingClientRect();
+                if (rect.top < window.innerHeight * 0.85 && rect.bottom > 0) {
+                    el.querySelectorAll('.timeline-card, .people-spill').forEach(card => card.classList.add('visible'));
+                }
+            });
+        }
+
+        // The date strip: filled in step with the page, date by date
+        function updateStrip() {
+            const row = activeTimeline === 'snap' ? 'snapDot' : 'medDot';
+            const dates = getAllDates();
+            const shown = dates.map((date, i) => i).filter(i => isShown(itemElements[i]));
+            const line = miniDotElements[shown[0]][row].parentElement.querySelector('.strip-line');
+            const width = line.offsetWidth;
+            const along = i => {
+                const dot = miniDotElements[i][row];
+                return dot.offsetLeft + dot.offsetWidth / 2 - line.offsetLeft;
+            };
+            const top = i => itemElements[i].getBoundingClientRect().top;
+            const n = shown.indexOf(activeIndex), here = shown[n], next = shown[n + 1];
+            let read = along(here);
+            if (next !== undefined) {
+                const part = (readAt - top(here)) / (top(next) - top(here));
+                read += (along(next) - read) * Math.min(1, Math.max(0, part));
+            }
+            line.style.setProperty('--read', width ? (read / width).toFixed(4) : 0);
+
+            // Today, between the dates either side of it and clear of both marks
+            const before = shown.filter(i => dates[i] <= TODAY).pop(), after = shown.find(i => dates[i] > TODAY);
+            if (before !== undefined && after !== undefined) {
+                const from = along(before), to = along(after);
+                const part = (Date.parse(TODAY) - Date.parse(dates[before])) / (Date.parse(dates[after]) - Date.parse(dates[before]));
+                line.style.setProperty('--today', Math.min(to - 12, Math.max(from + 12, from + (to - from) * part)) + 'px');
+            }
+            document.getElementById('step-back').disabled = n <= 0;
+            document.getElementById('step-on').disabled = n >= shown.length - 1;
+        }
+
+        // The arrows: one date back or on
+        function step(by) {
+            const shown = itemElements.map((el, i) => i).filter(i => isShown(itemElements[i]));
+            const target = shown[shown.indexOf(stepTo >= 0 ? stepTo : activeIndex) + by];
+            if (target === undefined) return;
+            stepTo = target; // quick taps count on from here, not from wherever the scroll has got to
+            clearTimeout(stepTimer);
+            stepTimer = setTimeout(() => { stepTo = -1; }, 900);
+            scrollToItem(target);
+        }
+        let stepTo = -1, stepTimer = 0;
+
+        // A third of the way down the screen: an event is current, and its mark lit,
+        // once it gets there. Held steady while a phone's toolbar slides in and out,
+        // which would otherwise nudge the line mid-scroll.
+        let readAt = 0, readWidth = 0, readHeight = 0;
+        function setReadAt() {
+            const width = window.innerWidth, height = window.innerHeight;
+            if (width === readWidth && Math.abs(height - readHeight) < 140) return;
+            readWidth = width;
+            readHeight = height;
+            readAt = Math.round(height * 0.35);
+            document.getElementById('rail').style.setProperty('--read-at', readAt + 'px');
+        }
+
+        // The line: CSS moves the color (.rail-fill). This says where it starts and
+        // lights each mark as it is reached.
+        let fillFrom = -1;
+        function updateLine() {
+            const rail = document.getElementById('rail');
+            const firstShown = itemElements.find(isShown);
+            if (firstShown) {
+                const card = [...firstShown.querySelectorAll('.timeline-card')].find(isShown);
+                let top = 0; // offsets, not rects: the cards slide as they appear
+                for (let el = card.closest('[data-detail]') || card; // a pinned card's own offset moves
+                     el && el !== rail.offsetParent; el = el.offsetParent) top += el.offsetTop;
+                if (top !== fillFrom) {
+                    fillFrom = top;
+                    rail.style.setProperty('--fill-from', top + 'px');
+                }
+            }
+            document.querySelectorAll('#timeline-items .line-mark').forEach(mark => {
+                if (!isShown(mark)) return;
+                // reached once the liquid's edge gets to the top of its colored ring
+                const y = markHome(mark), reached = y <= readAt + 34 + mark.offsetWidth * .25;
+                if (reached === mark.classList.contains('reached')) return;
+                mark.classList.toggle('reached', reached);
+                mark.parentElement.classList.toggle('is-reached', reached);
+                if (!reached) stopPour(mark);
+                else if (!quietMarks && y > headerOffset()) pourInto(mark);
+            });
+        }
+
+        // The liquid enters a mark: it runs round the ring both ways, meets at the bottom,
+        // then rises inside the food shape (or closes in over the stethoscope's ridges).
+        // Plays once per arrival. With motion turned off, the color simply changes.
+        let quietMarks = true; // no show while the page loads or the programs switch
+        const pours = new Map();
+        function stopPour(mark) {
+            const pour = pours.get(mark);
+            if (!pour) return;
+            cancelAnimationFrame(pour.frame);
+            pours.delete(mark);
+            mark.classList.remove('is-pouring');
+            pour.el.style.opacity = 0;
+            setTimeout(() => pour.el.remove(), 420);
+        }
+        function pourInto(mark) {
+            stopPour(mark);
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            const el = document.createElement('div');
+            el.className = 'pour';
+            el.innerHTML = '<i></i><i></i><canvas></canvas>';
+            const [ring, face, canvas] = el.children, pen = canvas.getContext('2d');
+            if (!pen) return;
+            const w = mark.offsetWidth, c = w / 2, inner = w * .195, sharp = Math.min(window.devicePixelRatio || 1, 2);
+            canvas.width = canvas.height = Math.round(w * sharp);
+            const circle = r => `M${c - r} ${c}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0Z`;
+            const mask = (layer, image) => { layer.style.webkitMaskImage = image; layer.style.maskImage = image; };
+            const part = (t, from, length) => Math.min(1, Math.max(0, (t - from) / length));
+            const ease = x => x * x * (3 - 2 * x);
+            const light = liquidColors().light.map(v => Math.round(v * 255)).join(' ');
+            const glow = (x, y, r, a) => {
+                const g = pen.createRadialGradient(x, y, 0, x, y, r);
+                g.addColorStop(0, `rgb(255 255 255 / ${a})`); // design-lint: allow
+                g.addColorStop(.45, `rgb(${light} / ${a * .75})`);
+                g.addColorStop(1, `rgb(${light} / 0)`);
+                pen.fillStyle = g;
+                pen.beginPath();
+                pen.arc(x, y, r, 0, 7);
+                pen.fill();
+            };
+            ring.style.clipPath = `path(evenodd, "${circle(w * .32)}${circle(inner)}")`;
+            mask(face, `radial-gradient(circle, black ${inner - .5}px, transparent ${inner + .5}px)`);
+
+            const pour = { el, frame: 0 }, scope = mark.classList.contains('mark-scope');
+            let start = 0;
+            const step = now => {
+                start = start || now;
+                const t = (now - start) / 1000;
+                const round = ease(part(t, 0, .8)), turn = round * 181, up = ease(part(t, .62, 1.1));
+                mask(ring, round < 1 ? `conic-gradient(black ${turn}deg, transparent ${turn + 3}deg, transparent ${357 - turn}deg, black ${360 - turn}deg)` : 'none');
+
+                const level = c + inner - up * 2.12 * inner, wave = w * .016 * (1 - up);
+                let top = '';
+                for (let i = 0; i <= 16; i++) top += `${i ? 'L' : 'M'}${(c - inner + i / 8 * inner).toFixed(2)} ${(level + wave * Math.sin(i * .55 + t * 7)).toFixed(2)}`;
+                face.style.clipPath = `path("${top}L${c + inner} ${c + inner}L${c - inner} ${c + inner}Z")`;
+
+                pen.setTransform(sharp * w, 0, 0, sharp * w, sharp * c, sharp * c);
+                pen.clearRect(-.5, -.5, 1, 1);
+                if (round < 1) [1, -1].forEach(side => {
+                    const at = side * turn * Math.PI / 180;
+                    glow(Math.sin(at) * .225, -Math.cos(at) * .225, .05, .9);
+                });
+                const meet = 1 - Math.abs(t - .82) / .26;
+                if (meet > 0) glow(0, .225, .11, .75 * meet);
+                const close = part(t, .75, 1);
+                if (scope && close > 0 && close < 1) {
+                    pen.lineWidth = .022;
+                    pen.strokeStyle = `rgb(${light} / ${.75 * Math.sin(Math.PI * close)})`;
+                    pen.beginPath();
+                    pen.arc(0, 0, .19 * (1 - close), 0, 7);
+                    pen.stroke();
+                }
+                const shine = part(t, 1.55, .6);
+                if (shine > 0 && shine < 1) {
+                    pen.save();
+                    pen.beginPath();
+                    pen.arc(0, 0, .255, 0, 7);
+                    pen.clip();
+                    pen.rotate(.5);
+                    const g = pen.createLinearGradient(shine - .5, 0, shine - .3, 0);
+                    g.addColorStop(0, 'rgb(255 255 255 / 0)'); // design-lint: allow
+                    g.addColorStop(.5, `rgb(255 255 255 / ${.5 * Math.sin(Math.PI * shine)})`); // design-lint: allow
+                    g.addColorStop(1, 'rgb(255 255 255 / 0)'); // design-lint: allow
+                    pen.fillStyle = g;
+                    pen.fillRect(-.6, -.6, 1.2, 1.2);
+                    pen.restore();
+                }
+                if (t < 2.2) {
+                    pour.frame = requestAnimationFrame(step);
+                    return;
+                }
+                // hand over to the plain colored face, which fades in underneath first
+                mark.classList.remove('is-pouring');
+                pour.frame = 0;
+                setTimeout(() => { if (pours.get(mark) === pour) { pours.delete(mark); el.remove(); } }, 700);
+            };
+            pours.set(mark, pour);
+            mark.classList.add('is-pouring');
+            step(performance.now());
+            mark.appendChild(el);
+        }
+
+        // The current program's liquid, as 0 to 1 red, green, blue
+        function liquidColors() {
+            const style = getComputedStyle(document.getElementById('rail')), colors = {};
+            ['deep', 'body', 'light'].forEach(name => {
+                const hex = style.getPropertyValue('--liquid-' + name).trim();
+                colors[name] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255);
+            });
+            return colors;
+        }
+
+        // The liquid in the tube: a curved, lit surface, slow currents and small bubbles
+        // rising. Only the look is drawn here; CSS still holds the edge in place
+        // (.rail-fill), so a slow frame can never move it. Runs only while the line is
+        // on screen, and not at all with motion turned off.
+        const LIQUID = `precision highp float;
+            uniform vec2 size; uniform float dpr, time, place, speed, rail; uniform vec3 deep, body, light;
+            float hash(vec2 p) { p = fract(p * vec2(123.34, 345.45)); p += dot(p, p + 34.345); return fract(p.x * p.y); }
+            float noise(vec2 p) {
+                vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);
+                return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), f.x), f.y);
+            }
+            float currents(vec2 p) { return .55 * noise(p) + .28 * noise(p * 2.1 + 7.) + .17 * noise(p * 4.3 + 19.); }
+            void main() {
+                vec2 px = gl_FragCoord.xy / dpr;
+                float radius = rail * .107, t = (px.x - size.x / dpr * .5) / radius, u = t / .8; // -1 to 1 across the liquid
+                float d = px.y - 10., p = place - d;                                             // above the edge; down the page
+                float round = sqrt(max(0., 1. - u * u));
+                vec3 col = mix(deep, body, smoothstep(0., .95, round));
+                col = mix(col, deep * .9, smoothstep(.1, 1., u) * .55);
+                float edge = d - 2.6 * u * u + speed * u * 5. + .7 * sin(time * 2.2 + u * 2.) * (.3 + abs(speed));
+                float inside = clamp(edge + .5, 0., 1.);
+                col = mix(col, light, smoothstep(.45, .8, currents(vec2(u * 1.3 + .4 * sin(p * .012), p * .018 + time * .35))) * .42 * round);
+                col += light * .55 * exp(-edge / 16.) * round;
+                col = mix(col, vec3(1.), .8 * exp(-pow((edge - 1.1) / 1., 2.)));
+                for (int k = 0; k < 3; k++) {
+                    float f = float(k), gap = 46. + f * 31., q = p + time * (11. + f * 7.), id = floor(q / gap);
+                    vec2 at = vec2((hash(vec2(id, f + 3.)) - .5) * 1.15 + .1 * sin(time * 1.6 + id), (fract(q / gap) - .5) * gap);
+                    float r = .9 + 1.5 * hash(vec2(id, f + 9.)), l = length(vec2((u - at.x) * radius * .8, at.y));
+                    col = mix(col, vec3(1.), step(.35, hash(vec2(id, f + 21.))) * (.62 * smoothstep(1., 0., abs(l - r) / .7) + .16 * smoothstep(r, 0., l)));
+                }
+                float shine = .6 * exp(-pow((t + .5) / .085, 2.)) + .15 * exp(-pow((t + .38) / .28, 2.)) + .12 * exp(-pow((t - .6) / .1, 2.));
+                col = mix(col, vec3(1.), shine);
+                float a = inside * clamp((.8 - abs(t)) * radius + .5, 0., 1.);
+                gl_FragColor = vec4(clamp(col, 0., 1.) * a, a);
+            }`;
+        let drawLiquid = function () {}; // redraws now, in the current program's colors
+        function startLiquid() {
+            const rail = document.getElementById('rail'), fill = rail.querySelector('.rail-fill');
+            const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+            if (!window.IntersectionObserver) return;
+            const canvas = document.createElement('canvas');
+            const gl = canvas.getContext('webgl', { alpha: true, antialias: false, depth: false });
+            if (!gl) return;
+            let at = null, colors = null, ready = false, onScreen = false, frame = 0;
+            let width = 0, height = 0, dpr = 1, railWidth = 0;
+            let place = null, target = 0, speed = 0, last = 0, moved = 0;
+
+            function build() {
+                const program = gl.createProgram();
+                [[gl.VERTEX_SHADER, 'attribute vec2 a; void main() { gl_Position = vec4(a, 0., 1.); }'], [gl.FRAGMENT_SHADER, LIQUID]].forEach(([type, code]) => {
+                    const shader = gl.createShader(type);
+                    gl.shaderSource(shader, code);
+                    gl.compileShader(shader);
+                    gl.attachShader(program, shader);
+                });
+                gl.bindAttribLocation(program, 0, 'a');
+                gl.linkProgram(program);
+                if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return false;
+                gl.useProgram(program);
+                gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+                gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+                gl.enableVertexAttribArray(0);
+                gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+                at = {};
+                ['size', 'dpr', 'time', 'place', 'speed', 'rail', 'deep', 'body', 'light'].forEach(name => { at[name] = gl.getUniformLocation(program, name); });
+                return true;
+            }
+
+            function measure() {
+                railWidth = rail.offsetWidth;
+                dpr = Math.min(window.devicePixelRatio || 1, 2);
+                width = 2 * Math.ceil(railWidth * .1);
+                height = readAt + 34 + 200; // past the top of the screen, toolbar in or out
+                canvas.width = width * dpr;
+                canvas.height = height * dpr;
+                canvas.style.width = width + 'px';
+                canvas.style.height = height + 'px';
+                canvas.style.left = (railWidth - width) / 2 + 'px';
+                fill.style.setProperty('--liquid-h', height + 'px');
+                gl.viewport(0, 0, canvas.width, canvas.height);
+            }
+
+            function draw(now) {
+                const passed = Math.min(100, now - last);
+                last = now;
+                const next = fill.getBoundingClientRect().bottom - rail.getBoundingClientRect().top;
+                if (place === null || Math.abs(next - place) > 500) place = target = next;
+                if (Math.abs(next - target) > .5) moved = now;
+                const push = passed ? Math.max(-1, Math.min(1, (next - target) / passed * 1.2)) : 0;
+                target = next;
+                speed += (push - speed) * (1 - Math.exp(-passed / 85));
+                place += (next - place) * (1 - Math.exp(-passed / 60)); // the inside trails a little, as liquid does
+                gl.uniform2f(at.size, canvas.width, canvas.height);
+                gl.uniform1f(at.dpr, dpr);
+                gl.uniform1f(at.time, now / 1000 % 3600);
+                gl.uniform1f(at.place, place);
+                gl.uniform1f(at.speed, speed);
+                gl.uniform1f(at.rail, railWidth);
+                Object.keys(colors).forEach(name => gl.uniform3fv(at[name], colors[name]));
+                gl.drawArrays(gl.TRIANGLES, 0, 3);
+            }
+
+            function tick(now) {
+                frame = requestAnimationFrame(tick);
+                if (now - moved > 400 && now - last < 30) return; // half the frames when nobody is scrolling
+                draw(now);
+            }
+
+            function run() {
+                const on = ready && !still.matches;
+                fill.classList.toggle('is-liquid', on);
+                cancelAnimationFrame(frame);
+                frame = on && onScreen ? requestAnimationFrame(tick) : 0;
+            }
+
+            canvas.addEventListener('webglcontextlost', event => { event.preventDefault(); ready = false; run(); });
+            canvas.addEventListener('webglcontextrestored', () => { ready = build(); measure(); run(); });
+            if (!(ready = build())) return;
+            fill.appendChild(canvas);
+            colors = liquidColors();
+            measure();
+            drawLiquid = function () {
+                colors = liquidColors();
+                if (ready && !still.matches) draw(performance.now());
+            };
+            window.addEventListener('resize', () => {
+                if (rail.offsetWidth === railWidth && height === readAt + 234) return;
+                measure();
+                drawLiquid();
+            });
+            if (still.addEventListener) still.addEventListener('change', run);
+            new IntersectionObserver(entries => { onScreen = entries[entries.length - 1].isIntersecting; run(); }).observe(rail);
+        }
+
+        // Where a mark sits on screen, level with its date
+        function markHome(mark) {
+            return mark.parentElement.getBoundingClientRect().top + mark.offsetTop;
+        }
+
+        // Detail panels (secondCard/thirdCard) are position:absolute, so they don't add
+        // height to their group. Reserve room equal to the *visible* panel for each group,
+        // recomputed per active track (a hidden panel measures 0). Desktop only.
+        function equalizeDetailHeights() {
+            const isDesktop = window.innerWidth > 740;
+            document.querySelectorAll('#snap-medicaid-timeline [data-detail]').forEach(function (g) {
+                g.style.minHeight = '';
+                if (!isDesktop) return;
+                const d = g.querySelector(':scope > .stacked-cards, :scope > .second-card');
+                if (d && d.offsetParent !== null) {
+                    g.style.minHeight = (Math.ceil(d.getBoundingClientRect().height) + 24) + 'px';
+                }
+            });
+            if (isDesktop) setStick();
+        }
+
+        // Where the shorter side of each pair waits while the longer one scrolls by
+        function setStick() {
+            const under = headerOffset() + 14;
+            document.querySelectorAll('#timeline-items [data-detail] > :not(.line-mark)').forEach(side => {
+                const height = side.offsetHeight;
+                if (height) side.style.setProperty('--stick', Math.min(under, window.innerHeight - height - 24) + 'px');
+            });
+        }
+
+        // Squarespace sets html { scroll-behavior: smooth }, which turns even an
+        // 'auto' scrollTo into a long animated sweep after a track switch.
+        function jumpBy(distance) {
+            const root = document.documentElement;
+            const previous = root.style.scrollBehavior;
+            root.style.scrollBehavior = 'auto';
+            window.scrollTo(0, Math.max(0, window.pageYOffset + distance));
+            root.style.scrollBehavior = previous;
+        }
+
+        // Bring an event up to just under the sticky header
+        function scrollToItem(index, instant) {
+            scrollToElement(itemElements[index], instant);
+        }
+        function scrollToElement(el, instant) {
+            if (!isShown(el)) return;
+            const top = Math.max(0, el.getBoundingClientRect().top + window.pageYOffset - headerOffset() - 12);
+            const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if (instant || reduced) {
+                jumpBy(top - window.pageYOffset);
+            } else {
+                window.scrollTo({ top: top, behavior: 'smooth' });
+            }
+        }
+
+        // Where the reader is on the line: the height on screen of the current event's mark
+        function markOf(index) {
+            return itemElements[index] && [...itemElements[index].querySelectorAll('.line-mark')].find(isShown);
+        }
+        function markInView(index) {
+            const mark = markOf(index);
+            return mark ? markHome(mark) : null;
+        }
+        // The one mark that carries over from one program to the other
+        function setReadMark(index) {
+            document.querySelectorAll('.is-read-mark').forEach(mark => mark.classList.remove('is-read-mark'));
+            const mark = index >= 0 && markOf(index);
+            if (!mark) return;
+            const y = markHome(mark);
+            if (y > headerOffset() && y < window.innerHeight) mark.classList.add('is-read-mark');
+        }
+
+        // Switching programs is one soft fade. The line stays where it is, and the
+        // mark being read stays put while its face changes.
+        function setActiveTimeline(timeline, keepPlace) {
+            const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if (timeline === activeTimeline || still || !document.startViewTransition || !itemElements.length) {
+                showTimeline(timeline, keepPlace);
+                return;
+            }
+            const root = document.documentElement;
+            setReadMark(activeIndex);
+            root.classList.add('timeline-switching');
+            const fade = document.startViewTransition(() => {
+                showTimeline(timeline, keepPlace);
+                setReadMark(activeIndex);
+            });
+            fade.finished.finally(() => {
+                root.classList.remove('timeline-switching');
+                setReadMark(-1);
+            });
+        }
+
+        function showTimeline(timeline, keepPlace) {
+            const container = document.getElementById('timeline-container');
+            const wrapper = document.getElementById('snap-medicaid-timeline');
+            // Switching mid-page hides one track's events and shows the other's,
+            // which would drop the reader somewhere arbitrary. Land on the same
+            // point in time instead.
+            const readingAt = (keepPlace !== false && timeline !== activeTimeline && itemElements.length &&
+                container.getBoundingClientRect().top < headerOffset()) ? activeIndex : -1;
+
+            const markAt = readingAt >= 0 ? markInView(readingAt) : null;
+
+            activeTimeline = timeline;
+            container.classList.toggle('snap-active', timeline === 'snap');
+            wrapper.classList.toggle('snap-active', timeline === 'snap');
+
+            const btnMedicaid = document.getElementById('btn-medicaid');
+            const btnSnap = document.getElementById('btn-snap');
+            btnMedicaid.classList.toggle('active', timeline === 'medicaid');
+            btnSnap.classList.toggle('active', timeline === 'snap');
+            btnMedicaid.setAttribute('aria-pressed', String(timeline === 'medicaid'));
+            btnSnap.setAttribute('aria-pressed', String(timeline === 'snap'));
+
+            equalizeDetailHeights();
+            if (readingAt >= 0) {
+                // The other program's event nearest in time
+                const dates = getAllDates().map(date => Date.parse(date));
+                let target = -1;
+                itemElements.forEach((el, i) => {
+                    if (!isShown(el)) return;
+                    if (target < 0 || Math.abs(dates[i] - dates[readingAt]) < Math.abs(dates[target] - dates[readingAt])) target = i;
+                });
+                if (target >= 0) {
+                    const now = markInView(target);
+                    const highest = headerOffset() + 70, lowest = window.innerHeight * 0.5;
+                    if (markAt === null || now === null) scrollToItem(target, true);
+                    else jumpBy(now - Math.min(lowest, Math.max(highest, markAt)));
+                }
+            }
+
+            // Re-reserve panel room for the now-visible track. The toggled track's panels
+            // were display:none and need a layout pass before they measure correctly, so run
+            // after the next paint (double rAF) plus a timeout fallback for late layout.
+            requestAnimationFrame(function () { requestAnimationFrame(equalizeDetailHeights); });
+            quietMarks = true;
+            setTimeout(function () { equalizeDetailHeights(); updateScrollProgress(); quietMarks = false; }, 200);
+            updateScrollProgress();
+            drawLiquid();
+        }
+
+        // Date strip: a hovered or focused dot shows its month
+        function peek(button, on) {
+            button.classList.toggle('peek', on);
+        }
+
+        function miniDot(track, date, index, items) {
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'mini-dot';
+            button.dataset.date = formatShortDate(date);
+            const mark = document.createElement('span');
+            mark.className = track === 'medicaid' ? 'mini-dot-med' : 'mini-dot-snap';
+            button.appendChild(mark);
+            if (!items.length) {
+                // No event on this track that day
+                button.disabled = true;
+                button.setAttribute('aria-hidden', 'true');
+                return button;
+            }
+            const more = items.length > 1 ? ` and ${items.length - 1} more` : '';
+            button.setAttribute('aria-label',
+                `${track === 'medicaid' ? 'Medicaid' : 'SNAP'}, ${formatDate(date)}: ${items[0].title}${more}`);
+            button.onclick = () => { setActiveTimeline(track, false); scrollToItem(index); };
+            button.onmouseenter = button.onfocus = () => peek(button, true);
+            button.onmouseleave = button.onblur = () => peek(button, false);
+            return button;
+        }
+
+        function yearMarker(year, trackClass) {
+            const marker = document.createElement('h2');
+            marker.className = 'year-marker ' + trackClass;
+            marker.textContent = year;
+            return marker;
+        }
+
+        // secondCard, thirdCard, any aside sections, then fourthCard: beside the card on desktop, below it on mobile
+        function appendDetail(group, item, trackClass) {
+            if (!item.secondCard) return;
+            const panel = spec => {
+                const el = document.createElement('div');
+                el.className = 'timeline-card second-card ' + trackClass + (spec.type ? ' panel-' + spec.type : '');
+                el.innerHTML = buildPanel(spec);
+                return el;
+            };
+            const asides = (item.sections || []).filter(s => s.aside)
+                .map(s => ({ type: 'note', title: s.heading, text: s.note, icon: s.warn ? 'alert' : '' }));
+            const specs = [item.secondCard, item.thirdCard, ...asides, item.fourthCard].filter(Boolean);
+            if (specs.length > 1) {
+                const stack = document.createElement('div');
+                stack.className = 'stacked-cards';
+                specs.forEach(spec => stack.appendChild(panel(spec)));
+                group.appendChild(stack);
+            } else {
+                group.appendChild(panel(item.secondCard));
+            }
+            group.dataset.detail = '1';
+        }
+
+        function renderItems() {
+            const container = document.getElementById('timeline-items');
+            const miniDotsMed = document.getElementById('mini-dots-med');
+            const miniDotsSnap = document.getElementById('mini-dots-snap');
+
+            container.innerHTML = '';
+            miniDotsMed.innerHTML = '';
+            miniDotsSnap.innerHTML = '';
+            itemElements = [];
+            miniDotElements = [];
+
+            [miniDotsMed, miniDotsSnap].forEach(group => {
+                const line = document.createElement('span');
+                line.className = 'strip-line';
+                group.appendChild(line);
+            });
+
+            const lastYear = { medicaid: null, snap: null };
+            const todayShown = { medicaid: false, snap: false };
+
+            getAllDates().forEach((date, i) => {
+                const medItems = medicaidData.filter(m => m.date === date);
+                const snapItems = snapData.filter(s => s.date === date);
+                const year = date.slice(0, 4);
+
+                const medDot = miniDot('medicaid', date, i, medItems);
+                const snapDot = miniDot('snap', date, i, snapItems);
+                if (medItems.length && lastYear.medicaid !== year) Object.assign(medDot.dataset, { year, short: '’' + year.slice(2) });
+                if (snapItems.length && lastYear.snap !== year) Object.assign(snapDot.dataset, { year, short: '’' + year.slice(2) });
+                miniDotsMed.appendChild(medDot);
+                miniDotsSnap.appendChild(snapDot);
+                miniDotElements.push({ medDot, snapDot });
+
+                const itemDiv = document.createElement('div');
+                let itemClass = 'timeline-item';
+                if (medItems.length && !snapItems.length) itemClass += ' medicaid-only';
+                if (snapItems.length && !medItems.length) itemClass += ' snap-only';
+                itemDiv.className = itemClass;
+
+                // A year marker on each track's first event of the year
+                if (medItems.length && lastYear.medicaid !== year) {
+                    itemDiv.appendChild(yearMarker(year, 'for-med'));
+                    lastYear.medicaid = year;
+                }
+                if (snapItems.length && lastYear.snap !== year) {
+                    itemDiv.appendChild(yearMarker(year, 'for-snap'));
+                    lastYear.snap = year;
+                }
+                // "Today" sits just above each track's first upcoming event
+                if (date > TODAY) {
+                    if (medItems.length && !todayShown.medicaid) { itemDiv.appendChild(todayMarker('for-med', year)); todayShown.medicaid = true; }
+                    if (snapItems.length && !todayShown.snap) { itemDiv.appendChild(todayMarker('for-snap', year)); todayShown.snap = true; }
+                }
+
+                // === Medicaid Card(s) — one or more events can share a date ===
+                medItems.forEach((medItem, mi) => {
+                    const medGroup = document.createElement('div');
+                    medGroup.dataset.key = medItem.key;
+                    medGroup.className = 'track-group' + (snapItems.length ? ' shared-date-med' : '') + (medItem.secondCard ? '' : ' is-wide');
+                    if (mi > 0) medGroup.style.marginTop = '28px';
+
+                    const mark = document.createElement('div');
+                    mark.className = 'line-mark mark-scope';
+                    mark.setAttribute('aria-hidden', 'true');
+                    medGroup.appendChild(mark);
+
+                    const card = document.createElement('div');
+                    card.className = 'timeline-card medicaid-card';
+                    card.innerHTML = buildCardHTML(medItem);
+                    medGroup.appendChild(card);
+
+                    appendDetail(medGroup, medItem, 'medicaid-card');
+                    itemDiv.appendChild(medGroup);
+                    if (medItem.secondCard && medItem.secondCard.spill) {
+                        medGroup.classList.add('has-spill');
+                        itemDiv.appendChild(peopleSpill());
+                    }
+                });
+
+                // === SNAP Card(s) — one or more events can share a date ===
+                snapItems.forEach((snapItem, si) => {
+                    const snapGroup = document.createElement('div');
+                    snapGroup.dataset.key = snapItem.key;
+                    snapGroup.className = 'track-group' + (medItems.length ? ' shared-date-snap' : '') + (snapItem.secondCard ? '' : ' is-wide');
+                    // Separate stacked SNAP cards that share a date
+                    if (si > 0) snapGroup.style.marginTop = '28px';
+
+                    // Its plate on the line
+                    const mark = document.createElement('div');
+                    mark.className = 'line-mark mark-' + (snapItem.mark || 'loaf');
+                    mark.setAttribute('aria-hidden', 'true');
+                    snapGroup.appendChild(mark);
+
+                    const snapCard = document.createElement('div');
+                    snapCard.className = 'timeline-card snap-card';
+                    snapCard.innerHTML = buildCardHTML(snapItem);
+                    snapGroup.appendChild(snapCard);
+
+                    appendDetail(snapGroup, snapItem, 'snap-card');
+                    itemDiv.appendChild(snapGroup);
+                });
+
+                container.appendChild(itemDiv);
+                itemElements.push(itemDiv);
+            });
+
+            // Reserve room for absolutely-positioned detail panels (see equalizeDetailHeights).
+            // Re-run once fonts load (text height shifts) and shortly after, then again on
+            // every track switch / resize.
+            equalizeDetailHeights();
+            document.fonts.ready.then(function () { equalizeDetailHeights(); updateScrollProgress(); });
+
+            setTimeout(function () { equalizeDetailHeights(); updateScrollProgress(); }, 120);
+        }
+
+        // ---- Links to one card ---------------------------------------------
+        // Every card has an address: #medicaid-2027-01-01, with -2 for the second
+        // card on a date. #snap alone opens that program, so a reload keeps it.
+        [['medicaid', medicaidData], ['snap', snapData]].forEach(([track, items]) => {
+            const seen = {};
+            items.forEach(item => {
+                seen[item.date] = (seen[item.date] || 0) + 1;
+                item.key = `${track}-${item.date}` + (seen[item.date] > 1 ? `-${seen[item.date]}` : '');
+            });
+        });
+
+        function goToCard(key, instant) {
+            const group = document.querySelector(`#timeline-items [data-key="${key}"]`);
+            if (!group) return;
+            // the first card on a date brings its year marker along
+            const first = !/-\d{4}-\d{2}-\d{2}-/.test(key);
+            scrollToElement(first ? group.closest('.timeline-item') : group, instant);
+        }
+
+        function setAddress(hash) {
+            try {
+                history.replaceState(history.state, '', location.pathname + location.search + hash);
+            } catch (e) { /* some previews don't allow it */ }
+        }
+
+        // Follow the address. `place` false: only the program (a reload keeps its own place)
+        function openAddress(place) {
+            const [, track, date] = location.hash.match(/^#(medicaid|snap)(-\d{4}-\d{2}-\d{2}(?:-\d+)?)?$/) || [];
+            if (!track) return;
+            if (track !== activeTimeline) showTimeline(track, false);
+            if (!date || !place) return;
+            // Again as fonts and panels settle, unless the reader has moved on
+            let moved = false;
+            ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(type =>
+                window.addEventListener(type, () => { moved = true; }, { once: true, passive: true }));
+            const go = () => { if (!moved) goToCard(track + date, true); };
+            go();
+            [250, 700].forEach(wait => setTimeout(go, wait));
+            document.fonts.ready.then(() => requestAnimationFrame(go));
+            window.addEventListener('load', go);
+        }
+
+        async function copyLink(button) {
+            const link = location.href.split('#')[0] + '#' + button.dataset.key;
+            let copied = true;
+            try {
+                await navigator.clipboard.writeText(link);
+            } catch (e) {
+                const field = document.createElement('textarea');
+                field.value = link;
+                field.style.cssText = 'position:fixed;opacity:0';
+                document.body.appendChild(field);
+                field.select();
+                copied = document.execCommand('copy');
+                field.remove();
+                button.focus({ preventScroll: true });
+            }
+            const status = button.querySelector('[role="status"]');
+            setAddress('#' + button.dataset.key); // so it can also be copied from the address bar
+            status.textContent = copied ? 'Copied' : 'In address bar';
+            button.parentElement.classList.add('is-copied');
+            clearTimeout(button.timer);
+            button.timer = setTimeout(() => {
+                status.textContent = '';
+                button.parentElement.classList.remove('is-copied');
+            }, 2200);
+        }
+
+        // ---- The list of dates ----------------------------------------------
+        const nowChip = document.getElementById('now-chip');
+        const dateMenu = document.getElementById('date-menu');
+
+        function statusWords(item) {
+            return item.date <= TODAY ? 'In effect' : item.delay ? `Delayed ${item.delay}` : 'Upcoming';
+        }
+
+        function openDates() {
+            const items = activeTimeline === 'snap' ? snapData : medicaidData;
+            const current = getAllDates()[activeIndex];
+            let today = false;
+            dateMenu.innerHTML = items.map(item => {
+                const line = !today && item.date > TODAY ? '<li class="date-menu-today">Today</li>' : '';
+                if (line) today = true;
+                const looks = (item.date <= TODAY ? 'is-past' : '') + (item.date === current ? ' is-current' : '');
+                return line + `<li><button type="button" class="${looks}" data-key="${item.key}"${item.date === current ? ' aria-current="true"' : ''}>`
+                    + `<strong>${formatDate(item.date)}</strong><span>${item.title}</span><small>${statusWords(item)}</small></button></li>`;
+            }).join('');
+            // Below the header, or above it when the header is still low on the screen
+            const box = nowChip.getBoundingClientRect();
+            const below = window.innerHeight - box.bottom - 26, above = box.top - 26;
+            const up = below < 380 && above > below;
+            dateMenu.classList.toggle('is-up', up);
+            dateMenu.style.maxHeight = Math.max(180, up ? above : below) + 'px';
+            dateMenu.hidden = false;
+            nowChip.setAttribute('aria-expanded', 'true');
+            const at = dateMenu.querySelector('.is-current') || dateMenu.querySelector('button');
+            at.focus({ preventScroll: true });
+            dateMenu.scrollTop = at.offsetTop - dateMenu.clientHeight / 2;
+        }
+
+        function closeDates(refocus) {
+            if (dateMenu.hidden) return;
+            dateMenu.hidden = true;
+            nowChip.setAttribute('aria-expanded', 'false');
+            if (refocus) nowChip.focus({ preventScroll: true });
+        }
+
+        nowChip.onclick = () => dateMenu.hidden ? openDates() : closeDates(true);
+        dateMenu.onclick = event => {
+            const row = event.target.closest('button');
+            if (!row) return;
+            closeDates(true);
+            goToCard(row.dataset.key);
+        };
+        dateMenu.onkeydown = event => {
+            const rows = [...dateMenu.querySelectorAll('button')], at = rows.indexOf(document.activeElement);
+            const to = { ArrowDown: at + 1, ArrowUp: at - 1, Home: 0, End: rows.length - 1 }[event.key];
+            if (to === undefined) return;
+            event.preventDefault();
+            rows[Math.min(rows.length - 1, Math.max(0, to))].focus();
+        };
+        document.addEventListener('keydown', event => { if (event.key === 'Escape') closeDates(true); });
+        document.addEventListener('pointerdown', event => { if (!event.target.closest('.now-picker')) closeDates(); });
+        dateMenu.addEventListener('focusout', event => {
+            if (event.relatedTarget && !event.relatedTarget.closest('.now-picker')) closeDates();
+        });
+
+        // ---- On paper: every date on one page, in place of the whole site -----
+        function buildPrintPage() {
+            const wrapper = document.getElementById('snap-medicaid-timeline');
+            const old = document.getElementById('snap-medicaid-timeline-print');
+            if (old) old.remove();
+            const page = document.createElement('div');
+            page.id = 'snap-medicaid-timeline-print';
+            page.setAttribute('aria-hidden', 'true');
+            const looks = getComputedStyle(wrapper);
+            ['--ink', '--ink-muted', '--medicaid-ink', '--snap-ink', '--ash', '--font-head', '--font-body']
+                .forEach(name => page.style.setProperty(name, looks.getPropertyValue(name)));
+            const table = items => '<table>' + items.map(item =>
+                `<tr><th>${formatDate(item.date)}</th><td>${item.title}</td><td>${statusWords(item)}</td></tr>`).join('') + '</table>';
+            page.innerHTML = '<h1>SNAP-Medicaid Timeline</h1>'
+                + `<h2 class="is-medicaid">Medicaid</h2>${table(medicaidData)}<h2 class="is-snap">SNAP</h2>${table(snapData)}`
+                + `<p>${wrapper.querySelector('.sources-updated').textContent} · hiappleseed.org/snap-medicaid-timeline</p>`;
+            document.body.appendChild(page);
+        }
+
+        // Initialize
+        document.getElementById('btn-medicaid').onclick = () => { setAddress(''); setActiveTimeline('medicaid'); };
+        document.getElementById('btn-snap').onclick = () => { setAddress('#snap'); setActiveTimeline('snap'); };
+        document.getElementById('step-back').onclick = () => step(-1);
+        document.getElementById('step-on').onclick = () => step(1);
+        document.getElementById('timeline-items').addEventListener('click', event => {
+            const button = event.target.closest('.card-link');
+            if (button) copyLink(button);
+        });
+        window.addEventListener('hashchange', () => openAddress(true));
+
+        window.addEventListener('scroll', updateScrollProgress, { passive: true });
+        // Nothing needs a rebuild on resize. Rebuilding also fired whenever a
+        // phone's browser toolbar collapsed mid-scroll.
+        window.addEventListener('resize', () => { equalizeDetailHeights(); updateScrollProgress(); });
+
+        window.onload = () => {
+            setActiveTimeline('medicaid');
+            renderItems();
+            const visit = performance.getEntriesByType('navigation')[0];
+            openAddress(!visit || visit.type === 'navigate');
+            buildPrintPage();
+            startLiquid();
+        };
+
+    </script>
+</div>
+</div>
+</body>
+</html>
