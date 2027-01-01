@@ -361,14 +361,12 @@ def _payload_present(body, live):
 # the reason. Without this they show up as "absent" drift forever, which reads
 # like a backlog when it isn't one.
 #
-# The three collections are a structural limit, not a gap in this tool: a
+# The two collections are a structural limit, not a gap in this tool: a
 # Squarespace blog collection has no block to paste into, and converting one to
 # a regular page would break every /blog/<post> URL and the way staff publish.
-# Their repo versions render publications.json / news.json for the GitHub Pages
+# Their repo versions render news.json / the blog feed for the GitHub Pages
 # mirror, which is why they're still maintained.
 NOT_PASTE_TARGETS = {
-    "squarespace-ready/publications.html":
-        "live /publications is a blog collection (blog-basic-grid); Pages mirror only",
     "squarespace-ready/in-the-news.html":
         "live /in-the-news is a blog collection (blog-side-by-side); Pages mirror only",
     "squarespace-ready/blog.html":
@@ -380,7 +378,10 @@ NOT_PASTE_TARGETS = {
 
 # Live paths for payloads INTERNAL_LINK_MAP doesn't cover (it only lists the
 # pages that are link targets). Generic injects fall out of the rule below.
+# publications.html is pasted at /research (an ordinary page); /publications is
+# the separate blog collection that site links point to.
 LIVE_PATH_EXTRA = {
+    "squarespace-ready/publications.html": "/research",
     "squarespace-ready/ufsm.html": "/universal-free-school-meals",
 }
 
@@ -1230,7 +1231,7 @@ PAGE_TITLES = {
     "housing": "Affordable Housing",
     "transportation": "Transportation Equity",
     "wages-labor": "Wages & Labor",
-    "publications": "Publications",
+    "publications": "Research",
     "in-the-news": "In the News",
     "support": "Support",
 }

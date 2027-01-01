@@ -300,87 +300,86 @@ body { font-family:OkinaPoppins, 'Poppins',system-ui,-apple-system,Arial,sans-se
 .ha-pub__view { display:none; }
 .ha-pub__view.active { display:block; }
 
-/* ===== Data cards ===== */
-.ha-pub__data-grid {
-  max-width:1200px; margin:0 auto;
-  padding:36px 36px 80px;
-  display:grid;
-  grid-template-columns:repeat(auto-fill, minmax(340px, 1fr));
-  gap:32px;
-}
-@media (max-width:700px) {
-  .ha-pub__data-grid { padding:28px 20px 64px; grid-template-columns:1fr; gap:24px; }
-}
-.ha-pub__data-card {
+/* ===== Interactive Data tab =====
+   One featured tool, then open tiles: picture on top, words below, no box,
+   border or stripe. Each tile's title link stretches over the whole tile, so
+   it is one tab stop and one big tap target. */
+.ha-pub__feature { background:var(--ha-ash-light); }
+.ha-pub__feature-inner {
   position:relative;
-  display:flex; flex-direction:column;
-  border:1px solid var(--ha-rule);
-  border-radius:4px; overflow:hidden;
-  background:rgba(132,169,140,.06);
-  transition:box-shadow .2s, transform .2s, border-color .2s;
+  max-width:1272px; margin:0 auto;
+  padding:var(--ha-space-4xl) var(--ha-gutter);
+  display:grid; grid-template-columns:1.35fr 1fr;
+  gap:var(--ha-space-3xl); align-items:center;
 }
-.ha-pub__data-card::before {
-  content:""; position:absolute; top:0; left:0; right:0;
-  height:4px; background:var(--ha-teal-deep);
-  z-index:2;
+.ha-pub__tools {
+  max-width:1272px; margin:0 auto;
+  padding:var(--ha-section-y) var(--ha-gutter) 0;
 }
-.ha-pub__data-card:hover {
-  box-shadow:0 10px 32px rgba(47,62,70,.12);
-  transform:translateY(-2px);
-  border-color:var(--ha-teal);
+.ha-pub__tools:last-child { padding-bottom:var(--ha-space-6xl); }
+.ha-pub__tools-title {
+  font-family:var(--ha-font-display); font-weight:800;
+  font-size:var(--ha-fs-h2); line-height:var(--ha-lh-heading);
+  letter-spacing:var(--ha-track-display); color:var(--ha-charcoal);
+  margin:0 0 var(--ha-space-xl);
 }
-.ha-pub__data-card-thumb {
-  aspect-ratio:16/10;
-  overflow:hidden;
-  background:var(--ha-bg);
-  border-bottom:1px solid var(--ha-rule);
+.ha-pub__tools-grid {
+  display:grid; grid-template-columns:repeat(2, minmax(0,1fr));
+  gap:var(--ha-space-4xl) var(--ha-space-2xl);
 }
-.ha-pub__data-card-thumb img {
-  width:100%; height:100%;
-  object-fit:cover; object-position:top center;
-  transition:transform .4s ease;
+.ha-pub__tools-grid--3 {
+  grid-template-columns:repeat(3, minmax(0,1fr));
+  column-gap:var(--ha-space-xl);
 }
-.ha-pub__data-card:hover .ha-pub__data-card-thumb img { transform:scale(1.02); }
-.ha-pub__data-card-body {
-  padding:22px 24px 26px;
-  display:flex; flex-direction:column; gap:10px; flex:1;
+.ha-pub__tool { position:relative; }
+.ha-pub__tool-shot {
+  aspect-ratio:16/10; overflow:hidden;
+  border-radius:14px; background:var(--ha-bg);
+  box-shadow:0 2px 6px rgba(47,62,70,.10), 0 18px 40px -14px rgba(47,62,70,.28); /* soft lift; no shadow token. design-lint: allow */
+  transition:transform var(--ha-dur-base) var(--ha-ease-out);
 }
-.ha-pub__data-card-eyebrow {
-  font-family:OkinaPoppins, 'Poppins',sans-serif;
-  font-size:10.5px; font-weight:600; letter-spacing:.22em;
-  text-transform:uppercase; color:var(--ha-teal-deep);
+.ha-pub__tool-shot img { width:100%; height:100%; object-fit:cover; object-position:top; }
+.ha-pub__tool:hover .ha-pub__tool-shot { transform:translateY(-6px); }
+.ha-pub__tool-title {
+  font-family:var(--ha-font-display); font-weight:800;
+  font-size:var(--ha-fs-h3); line-height:var(--ha-lh-heading);
+  letter-spacing:var(--ha-track-display); color:var(--ha-charcoal);
+  margin:var(--ha-space-lg) 0 var(--ha-space-xs);
 }
-.ha-pub__data-card-title {
-  font-family:OkinaManrope, 'Manrope',sans-serif; font-weight:700;
-  font-size:25px; line-height:1.2; color:var(--ha-charcoal);
-  letter-spacing:-.01em;
+.ha-pub__tool-title a::after { content:""; position:absolute; inset:0; }
+.ha-pub__tool-desc {
+  font-family:var(--ha-font-body); font-weight:400;
+  font-size:var(--ha-fs-h5); line-height:var(--ha-lh-small);
+  color:var(--ha-charcoal);
   margin:0;
 }
-.ha-pub__data-card-desc {
-  font-size:15px; line-height:1.6; color:rgba(47,62,70,.85);
-  margin:0;
+.ha-pub__tool-go {
+  display:inline-flex; align-items:center; gap:10px;
+  margin-top:var(--ha-space-sm);
+  font-family:var(--ha-font-display); font-weight:700;
+  font-size:var(--ha-fs-h5); color:var(--ha-teal-deep);
+  transition:gap var(--ha-dur-fast);
 }
-.ha-pub a.ha-pub__data-card-link {
-  display:inline-flex; align-items:center; gap:8px;
-  margin-top:14px; align-self:flex-start;
-  padding:11px 22px;
+.ha-pub__tool-go svg { width:15px; height:15px; }
+.ha-pub__tool:hover .ha-pub__tool-go { gap:15px; }
+.ha-pub__feature .ha-pub__tool-title {
+  font-size:var(--ha-fs-h2-lg); margin:0 0 var(--ha-space-sm);
+}
+.ha-pub__feature .ha-pub__tool-go {
+  margin-top:var(--ha-space-lg); padding:15px 30px;
+  border-radius:var(--ha-radius-pill);
   background:var(--ha-teal-deep); color:var(--ha-white);
-  border-radius:3px;
-  font-family:OkinaPoppins, 'Poppins',sans-serif; font-size:14px; font-weight:600;
-  letter-spacing:.02em;
-  transition:background .18s, gap .18s, transform .18s;
 }
-.ha-pub a.ha-pub__data-card-link:hover {
-  background:var(--ha-slate); color:var(--ha-white); gap:11px;
+@media (max-width:960px) {
+  .ha-pub__feature-inner { grid-template-columns:1fr; gap:var(--ha-space-lg); padding-top:var(--ha-space-2xl); padding-bottom:var(--ha-space-2xl); }
+  .ha-pub__tools-grid--3 { grid-template-columns:repeat(2, minmax(0,1fr)); }
 }
-.ha-pub__data-card-link svg { width:14px; height:14px; }
 @media (max-width:700px) {
-  .ha-pub__data-card-title { font-size:22px; }
-  .ha-pub__data-card-link { padding:10px 18px; font-size:13.5px; }
-  /* Body padding wasn't reduced for mobile like every other card type on this
-     page (.ha-pub__card-body, .ha-focus-card, etc. all drop to ~18-20px) —
-     left at the desktop 24px it ate extra width on the narrowest screens. */
-  .ha-pub__data-card-body { padding:18px 18px 20px; }
+  .ha-pub__tools-grid, .ha-pub__tools-grid--3 { grid-template-columns:1fr; gap:var(--ha-space-2xl); }
+  .ha-pub__tools-title { margin-bottom:var(--ha-space-lg); }
+  .ha-pub__tool-title { margin-top:var(--ha-space-md); }
+  .ha-pub__feature-inner { padding-top:var(--ha-space-lg); }
+  .ha-pub__tool-shot { border-radius:10px; }
 }
 
 /* ===== Filter / search toolbar ===== */
@@ -590,14 +589,8 @@ body { font-family:OkinaPoppins, 'Poppins',system-ui,-apple-system,Arial,sans-se
     0 16px 28px -12px rgba(47,62,70,.10),
     0 30px 50px -28px rgba(47,62,70,.10);
 }
-/* Left accent stripe — 6px vertical gradient from teal to teal-deep.
-   Sits above content via z-index so the gradient bg can't bleed over it. */
-.ha-pub__spotlight::before {
-  content:''; position:absolute;
-  left:0; top:0; bottom:0; width:6px;
-  background:linear-gradient(180deg, var(--ha-teal) 0%, var(--ha-teal-deep) 100%);
-  z-index:1;
-}
+/* Publications tab only: the Interactive Data tab has its own feature. */
+.ha-pub.is-view-data .ha-pub__spotlight { display:none; }
 .ha-pub__spotlight-inner {
   max-width:1140px; margin:0 auto;
   display:grid; grid-template-columns:1.08fr .92fr;
@@ -665,7 +658,7 @@ body { font-family:OkinaPoppins, 'Poppins',system-ui,-apple-system,Arial,sans-se
 
 /* ===== Compact spotlight — applied only on the Publications/Research tab
    so the search bar + first row of cards stay above the fold on desktop.
-   The Interactive Data tab keeps the full-size featured band. ===== */
+   The Interactive Data tab hides this band and shows its own feature. ===== */
 .ha-pub.is-view-publications .ha-pub__spotlight { padding:20px 36px; }
 .ha-pub.is-view-publications .ha-pub__spotlight-inner {
   grid-template-columns:200px 1fr; gap:28px; align-items:center;
@@ -770,7 +763,7 @@ body { font-family:OkinaPoppins, 'Poppins',system-ui,-apple-system,Arial,sans-se
     <div class="ha-pub__spotlight-inner">
       <div class="ha-pub__spotlight-media">
         <a class="ha-pub__spotlight-media-link" href="https://hiappleseed.org/hibudget" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
-          <img src="assets/data/hawaii-budget-tracker.webp" alt="" loading="eager">
+          <img src="assets/data/tools/budget-tracker.webp" alt="" loading="eager">
         </a>
         <a class="ha-pub__spotlight-overlay-btn" href="https://hiappleseed.org/hibudget" target="_blank" rel="noopener" aria-label="Open the tracker">
           Open the tracker
@@ -785,7 +778,7 @@ body { font-family:OkinaPoppins, 'Poppins',system-ui,-apple-system,Arial,sans-se
           <h2 class="ha-pub__spotlight-title">Hawaiʻi Budget Tracker</h2>
         </div>
         <p class="ha-pub__spotlight-desc">
-          Compare the Governor's budget proposal against House and Senate versions — program by program, department by department. Track funding changes across FY2026–27 for all 700+ state programs.
+          Compare what the Governor requested, what the House and Senate drafted and what became law, program by program. Now with the Governor’s request for fiscal years 2028–29.
         </p>
         <a class="ha-pub__spotlight-link" href="https://hiappleseed.org/hibudget" target="_blank" rel="noopener">
           Open the tracker
@@ -840,55 +833,72 @@ body { font-family:OkinaPoppins, 'Poppins',system-ui,-apple-system,Arial,sans-se
 
   <!-- ============ DATA VIEW ============ -->
   <section class="ha-pub__view" id="ha-pub-view-data" role="tabpanel" hidden>
-    <div class="ha-pub__data-grid">
 
-      <article class="ha-pub__data-card">
-        <a href="https://hiappleseed.org/data-dashboard" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
-          <div class="ha-pub__data-card-thumb">
-            <img src="assets/data/economic-justice-dashboard.webp" alt="" loading="lazy">
-          </div>
-        </a>
-        <div class="ha-pub__data-card-body">
-          <span class="ha-pub__data-card-eyebrow">Interactive Tool</span>
-          <h2 class="ha-pub__data-card-title">
-            <a href="https://hiappleseed.org/data-dashboard" target="_blank" rel="noopener">Economic Justice Data Dashboard</a>
-          </h2>
-          <p class="ha-pub__data-card-desc">
-            See how Hawaiʻi families are doing on economic security: income, affordable housing, access to transportation, and food security — broken down by county and district.
-          </p>
-          <a class="ha-pub__data-card-link" href="https://hiappleseed.org/data-dashboard" target="_blank" rel="noopener">
-            Open dashboard
-            <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8">
-              <path d="M1 6h10M7 2l4 4-4 4"/>
-            </svg>
-          </a>
+    <div class="ha-pub__feature">
+      <article class="ha-pub__tool ha-pub__feature-inner">
+        <div class="ha-pub__tool-shot"><img src="assets/data/tools/budget-tracker.webp" alt="" width="1400" height="875" loading="eager"></div>
+        <div>
+          <h2 class="ha-pub__tool-title"><a href="https://hiappleseed.org/hibudget" target="_blank" rel="noopener">Hawaiʻi Budget Tracker</a></h2>
+          <p class="ha-pub__tool-desc">See what the Governor requested, what the House and Senate changed and what became law, across more than 700 state programs. Now with the Governor’s request for fiscal years 2028–29, enacted budgets by department and actual spending.</p>
+          <span class="ha-pub__tool-go" aria-hidden="true">Open the tracker <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 6h10M7 2l4 4-4 4"/></svg></span>
         </div>
       </article>
-
-      <article class="ha-pub__data-card">
-        <a href="snap-medicaid-timeline/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
-          <div class="ha-pub__data-card-thumb">
-            <img src="assets/data/snap-medicaid-timeline.webp" alt="" loading="lazy">
-          </div>
-        </a>
-        <div class="ha-pub__data-card-body">
-          <span class="ha-pub__data-card-eyebrow">Interactive Timeline</span>
-          <h2 class="ha-pub__data-card-title">
-            <a href="snap-medicaid-timeline/" target="_blank" rel="noopener">SNAP &amp; Medicaid Federal Cuts Timeline</a>
-          </h2>
-          <p class="ha-pub__data-card-desc">
-            Follow the unfolding federal cuts to Medicaid ($330M–$550M/yr) and SNAP ($52M–$156M/yr) in Hawaiʻi — event by event, with estimated costs and the populations affected at each stage.
-          </p>
-          <a class="ha-pub__data-card-link" href="snap-medicaid-timeline/" target="_blank" rel="noopener">
-            View timeline
-            <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8">
-              <path d="M1 6h10M7 2l4 4-4 4"/>
-            </svg>
-          </a>
-        </div>
-      </article>
-
     </div>
+
+    <div class="ha-pub__tools">
+      <h2 class="ha-pub__tools-title">Explore the Data</h2>
+      <div class="ha-pub__tools-grid">
+        <article class="ha-pub__tool">
+          <div class="ha-pub__tool-shot"><img src="assets/data/tools/economic-justice-dashboard.webp" alt="" width="1400" height="875" loading="lazy"></div>
+          <h3 class="ha-pub__tool-title"><a href="https://hiappleseed.org/data-dashboard" target="_blank" rel="noopener">Economic Justice Data Dashboard</a></h3>
+          <p class="ha-pub__tool-desc">Map income, housing, food security, transportation and health across Hawaiʻi, by county or by House and Senate district.</p>
+          <span class="ha-pub__tool-go" aria-hidden="true">Open the dashboard <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 6h10M7 2l4 4-4 4"/></svg></span>
+        </article>
+        <article class="ha-pub__tool">
+          <div class="ha-pub__tool-shot"><img src="assets/data/tools/snap-medicaid-timeline.webp" alt="" width="1400" height="875" loading="lazy"></div>
+          <h3 class="ha-pub__tool-title"><a href="snap-medicaid-timeline/" target="_blank" rel="noopener">SNAP &amp; Medicaid Federal Cuts Timeline</a></h3>
+          <p class="ha-pub__tool-desc">Follow each federal cut as it reaches Hawaiʻi and the people it affects. Hawaiʻi stands to lose an average of $293 million to $488 million a year in federal Medicaid funds. SNAP changes cost Hawaiʻi $15 million a year now, and up to $119 million from October 2029.</p>
+          <span class="ha-pub__tool-go" aria-hidden="true">View the timeline <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 6h10M7 2l4 4-4 4"/></svg></span>
+        </article>
+        <article class="ha-pub__tool">
+          <div class="ha-pub__tool-shot"><img src="assets/data/tools/cost-of-living.webp" alt="" width="1400" height="875" loading="lazy"></div>
+          <h3 class="ha-pub__tool-title"><a href="https://hawaii-appleseed.github.io/Cost-of-Living-Tracker/" target="_blank" rel="noopener">Hawaiʻi Cost of Living Tracker</a></h3>
+          <p class="ha-pub__tool-desc">Track home prices, rent, groceries and gas by county, and see how far a typical income goes.</p>
+          <span class="ha-pub__tool-go" aria-hidden="true">Open the tracker <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 6h10M7 2l4 4-4 4"/></svg></span>
+        </article>
+        <article class="ha-pub__tool">
+          <div class="ha-pub__tool-shot"><img src="assets/data/tools/estimates.webp" alt="" width="1400" height="875" loading="lazy"></div>
+          <h3 class="ha-pub__tool-title"><a href="https://hawaii-appleseed.github.io/Census-Forecaster/" target="_blank" rel="noopener">Tax and Budget Policy Estimates</a></h3>
+          <p class="ha-pub__tool-desc">See what Hawaiʻi’s tax laws, and proposals to change them, raise or cost and who is affected, using our open-source models.</p>
+          <span class="ha-pub__tool-go" aria-hidden="true">See the estimates <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 6h10M7 2l4 4-4 4"/></svg></span>
+        </article>
+      </div>
+    </div>
+
+    <div class="ha-pub__tools">
+      <h2 class="ha-pub__tools-title">Run Your Own Numbers</h2>
+      <div class="ha-pub__tools-grid ha-pub__tools-grid--3">
+        <article class="ha-pub__tool">
+          <div class="ha-pub__tool-shot"><img src="assets/data/tools/afford-to-stay.webp" alt="" width="1400" height="875" loading="lazy"></div>
+          <h3 class="ha-pub__tool-title"><a href="https://hawaii-appleseed.github.io/Census-Forecaster/afford/" target="_blank" rel="noopener">Can I Afford to Stay?</a></h3>
+          <p class="ha-pub__tool-desc">Enter your household and its wages. See what is left each month after taxes, rent, groceries and other basics in your county.</p>
+          <span class="ha-pub__tool-go" aria-hidden="true">Check your budget <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 6h10M7 2l4 4-4 4"/></svg></span>
+        </article>
+        <article class="ha-pub__tool">
+          <div class="ha-pub__tool-shot"><img src="assets/data/tools/tax-receipt.webp" alt="" width="1400" height="875" loading="lazy"></div>
+          <h3 class="ha-pub__tool-title"><a href="https://hawaii-appleseed.github.io/Census-Forecaster/tax-receipt/" target="_blank" rel="noopener">Your Hawaiʻi Tax Receipt</a></h3>
+          <p class="ha-pub__tool-desc">Enter your income. See roughly what you pay in state taxes, what it buys and your part of the cost of tax breaks.</p>
+          <span class="ha-pub__tool-go" aria-hidden="true">Get your receipt <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 6h10M7 2l4 4-4 4"/></svg></span>
+        </article>
+        <article class="ha-pub__tool">
+          <div class="ha-pub__tool-shot"><img src="assets/data/tools/tax-simulator.webp" alt="" width="1400" height="875" loading="lazy"></div>
+          <h3 class="ha-pub__tool-title"><a href="https://hawaii-appleseed.github.io/Census-Forecaster/tax-simulator/" target="_blank" rel="noopener">Tax Simulator</a></h3>
+          <p class="ha-pub__tool-desc">Change the brackets, rates and credits. See what your version of Hawaiʻi’s income tax would raise and who would pay.</p>
+          <span class="ha-pub__tool-go" aria-hidden="true">Build a tax plan <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 6h10M7 2l4 4-4 4"/></svg></span>
+        </article>
+      </div>
+    </div>
+
   </section>
 
 </div>
@@ -1098,8 +1108,8 @@ body { font-family:OkinaPoppins, 'Poppins',system-ui,-apple-system,Arial,sans-se
       t.classList.toggle('active', isActive);
       t.setAttribute('aria-selected', isActive ? 'true' : 'false');
     });
-    // Toggle a root class so the spotlight band renders compact on the
-    // Publications/Research tab and full-size on the Interactive Data tab.
+    // Toggle a root class: the spotlight band shows on the Publications tab
+    // and is hidden on the Interactive Data tab, which has its own feature.
     const root = document.querySelector('.ha-pub');
     if (root) {
       root.classList.remove('is-view-publications', 'is-view-data');
